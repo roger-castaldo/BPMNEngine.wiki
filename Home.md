@@ -9,4 +9,4 @@ Welcome to BPMEngine a library designed to execute BPMN 2.0 compliant diagrams (
 # Interfaces
 - [IElement](https://github.com/roger-castaldo/BPMEngine/wiki/IElement)
 - [IStepElement](https://github.com/roger-castaldo/BPMEngine/wiki/IStepElement)
-# Exceptions
+# [Exceptions](https://github.com/roger-castaldo/BPMEngine/wiki/Exceptions)
