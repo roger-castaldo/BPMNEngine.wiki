@@ -7,4 +7,6 @@ Welcome to BPMEngine a library designed to execute BPMN 2.0 compliant diagrams (
 # [Event Delegates](https://github.com/roger-castaldo/BPMEngine/wiki/Event-Delegates)
 # [Execution Delegates](https://github.com/roger-castaldo/BPMEngine/wiki/Execution-Delegates)
 # Interfaces
+- [IElement](https://github.com/roger-castaldo/BPMEngine/wiki/IElement)
+- [IStepElement](https://github.com/roger-castaldo/BPMEngine/wiki/IStepElement)
 # Exceptions
