@@ -2,6 +2,8 @@ Welcome to BPMEngine a library designed to execute BPMN 2.0 compliant diagrams (
 
 # [Business Process](https://github.com/roger-castaldo/BPMEngine/wiki/Business-Process)
 # Process Variables
+- [Process Variables Container](https://github.com/roger-castaldo/BPMEngine/wiki/Process-Variables-Container)
+- [Read Only Process Variables Container](https://github.com/roger-castaldo/BPMEngine/wiki/Read-Only-Process-Variables-Container)
 # Event Delegates
 # Execution Delegates
 # Interfaces
