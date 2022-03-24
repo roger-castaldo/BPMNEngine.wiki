@@ -1,1185 +1,2661 @@
 Welcome to BPMEngine a library designed to execute BPMN 2.0 compliant diagrams (XML Documents) and execute them in software.  The execution of a business process can be extended by creating xml elements inside of the bpmn:extensionElements item inside BPMN (which is the compliant method).  When executing a process and intercepting the tasks and elements, you can write code to access the elements inside of the item to perform appropriate steps based on the extension that has been written.
 
-#BpmEngine
+## Contents
 
+- [BeginManualTask](#T-Org-Reddragonit-BpmEngine-BeginManualTask 'Org.Reddragonit.BpmEngine.BeginManualTask')
+- [BeginUserTask](#T-Org-Reddragonit-BpmEngine-BeginUserTask 'Org.Reddragonit.BpmEngine.BeginUserTask')
+- [BusinessProcess](#T-Org-Reddragonit-BpmEngine-BusinessProcess 'Org.Reddragonit.BpmEngine.BusinessProcess')
+  - [#ctor(doc)](#M-Org-Reddragonit-BpmEngine-BusinessProcess-#ctor-System-Xml-XmlDocument- 'Org.Reddragonit.BpmEngine.BusinessProcess.#ctor(System.Xml.XmlDocument)')
+  - [#ctor(doc,logLine)](#M-Org-Reddragonit-BpmEngine-BusinessProcess-#ctor-System-Xml-XmlDocument,Org-Reddragonit-BpmEngine-LogLine- 'Org.Reddragonit.BpmEngine.BusinessProcess.#ctor(System.Xml.XmlDocument,Org.Reddragonit.BpmEngine.LogLine)')
+  - [#ctor(doc,constants)](#M-Org-Reddragonit-BpmEngine-BusinessProcess-#ctor-System-Xml-XmlDocument,Org-Reddragonit-BpmEngine-sProcessRuntimeConstant[]- 'Org.Reddragonit.BpmEngine.BusinessProcess.#ctor(System.Xml.XmlDocument,Org.Reddragonit.BpmEngine.sProcessRuntimeConstant[])')
+  - [#ctor(doc,constants,logLine)](#M-Org-Reddragonit-BpmEngine-BusinessProcess-#ctor-System-Xml-XmlDocument,Org-Reddragonit-BpmEngine-sProcessRuntimeConstant[],Org-Reddragonit-BpmEngine-LogLine- 'Org.Reddragonit.BpmEngine.BusinessProcess.#ctor(System.Xml.XmlDocument,Org.Reddragonit.BpmEngine.sProcessRuntimeConstant[],Org.Reddragonit.BpmEngine.LogLine)')
+  - [#ctor(doc,stateLogLevel)](#M-Org-Reddragonit-BpmEngine-BusinessProcess-#ctor-System-Xml-XmlDocument,Org-Reddragonit-BpmEngine-LogLevels- 'Org.Reddragonit.BpmEngine.BusinessProcess.#ctor(System.Xml.XmlDocument,Org.Reddragonit.BpmEngine.LogLevels)')
+  - [#ctor(doc,stateLogLevel,logLine)](#M-Org-Reddragonit-BpmEngine-BusinessProcess-#ctor-System-Xml-XmlDocument,Org-Reddragonit-BpmEngine-LogLevels,Org-Reddragonit-BpmEngine-LogLine- 'Org.Reddragonit.BpmEngine.BusinessProcess.#ctor(System.Xml.XmlDocument,Org.Reddragonit.BpmEngine.LogLevels,Org.Reddragonit.BpmEngine.LogLine)')
+  - [#ctor(doc,stateLogLevel,constants)](#M-Org-Reddragonit-BpmEngine-BusinessProcess-#ctor-System-Xml-XmlDocument,Org-Reddragonit-BpmEngine-LogLevels,Org-Reddragonit-BpmEngine-sProcessRuntimeConstant[]- 'Org.Reddragonit.BpmEngine.BusinessProcess.#ctor(System.Xml.XmlDocument,Org.Reddragonit.BpmEngine.LogLevels,Org.Reddragonit.BpmEngine.sProcessRuntimeConstant[])')
+  - [#ctor(doc,stateLogLevel,constants,logLine)](#M-Org-Reddragonit-BpmEngine-BusinessProcess-#ctor-System-Xml-XmlDocument,Org-Reddragonit-BpmEngine-LogLevels,Org-Reddragonit-BpmEngine-sProcessRuntimeConstant[],Org-Reddragonit-BpmEngine-LogLine- 'Org.Reddragonit.BpmEngine.BusinessProcess.#ctor(System.Xml.XmlDocument,Org.Reddragonit.BpmEngine.LogLevels,Org.Reddragonit.BpmEngine.sProcessRuntimeConstant[],Org.Reddragonit.BpmEngine.LogLine)')
+  - [BeginManualTask](#P-Org-Reddragonit-BpmEngine-BusinessProcess-BeginManualTask 'Org.Reddragonit.BpmEngine.BusinessProcess.BeginManualTask')
+  - [BeginUserTask](#P-Org-Reddragonit-BpmEngine-BusinessProcess-BeginUserTask 'Org.Reddragonit.BpmEngine.BusinessProcess.BeginUserTask')
+  - [Current](#P-Org-Reddragonit-BpmEngine-BusinessProcess-Current 'Org.Reddragonit.BpmEngine.BusinessProcess.Current')
+  - [Document](#P-Org-Reddragonit-BpmEngine-BusinessProcess-Document 'Org.Reddragonit.BpmEngine.BusinessProcess.Document')
+  - [IsEventStartValid](#P-Org-Reddragonit-BpmEngine-BusinessProcess-IsEventStartValid 'Org.Reddragonit.BpmEngine.BusinessProcess.IsEventStartValid')
+  - [IsFlowValid](#P-Org-Reddragonit-BpmEngine-BusinessProcess-IsFlowValid 'Org.Reddragonit.BpmEngine.BusinessProcess.IsFlowValid')
+  - [IsProcessStartValid](#P-Org-Reddragonit-BpmEngine-BusinessProcess-IsProcessStartValid 'Org.Reddragonit.BpmEngine.BusinessProcess.IsProcessStartValid')
+  - [Item](#P-Org-Reddragonit-BpmEngine-BusinessProcess-Item-System-String- 'Org.Reddragonit.BpmEngine.BusinessProcess.Item(System.String)')
+  - [Keys](#P-Org-Reddragonit-BpmEngine-BusinessProcess-Keys 'Org.Reddragonit.BpmEngine.BusinessProcess.Keys')
+  - [LogException](#P-Org-Reddragonit-BpmEngine-BusinessProcess-LogException 'Org.Reddragonit.BpmEngine.BusinessProcess.LogException')
+  - [LogLine](#P-Org-Reddragonit-BpmEngine-BusinessProcess-LogLine 'Org.Reddragonit.BpmEngine.BusinessProcess.LogLine')
+  - [OnEventCompleted](#P-Org-Reddragonit-BpmEngine-BusinessProcess-OnEventCompleted 'Org.Reddragonit.BpmEngine.BusinessProcess.OnEventCompleted')
+  - [OnEventError](#P-Org-Reddragonit-BpmEngine-BusinessProcess-OnEventError 'Org.Reddragonit.BpmEngine.BusinessProcess.OnEventError')
+  - [OnEventStarted](#P-Org-Reddragonit-BpmEngine-BusinessProcess-OnEventStarted 'Org.Reddragonit.BpmEngine.BusinessProcess.OnEventStarted')
+  - [OnGatewayCompleted](#P-Org-Reddragonit-BpmEngine-BusinessProcess-OnGatewayCompleted 'Org.Reddragonit.BpmEngine.BusinessProcess.OnGatewayCompleted')
+  - [OnGatewayError](#P-Org-Reddragonit-BpmEngine-BusinessProcess-OnGatewayError 'Org.Reddragonit.BpmEngine.BusinessProcess.OnGatewayError')
+  - [OnGatewayStarted](#P-Org-Reddragonit-BpmEngine-BusinessProcess-OnGatewayStarted 'Org.Reddragonit.BpmEngine.BusinessProcess.OnGatewayStarted')
+  - [OnMessageFlowCompleted](#P-Org-Reddragonit-BpmEngine-BusinessProcess-OnMessageFlowCompleted 'Org.Reddragonit.BpmEngine.BusinessProcess.OnMessageFlowCompleted')
+  - [OnProcessCompleted](#P-Org-Reddragonit-BpmEngine-BusinessProcess-OnProcessCompleted 'Org.Reddragonit.BpmEngine.BusinessProcess.OnProcessCompleted')
+  - [OnProcessError](#P-Org-Reddragonit-BpmEngine-BusinessProcess-OnProcessError 'Org.Reddragonit.BpmEngine.BusinessProcess.OnProcessError')
+  - [OnProcessStarted](#P-Org-Reddragonit-BpmEngine-BusinessProcess-OnProcessStarted 'Org.Reddragonit.BpmEngine.BusinessProcess.OnProcessStarted')
+  - [OnSequenceFlowCompleted](#P-Org-Reddragonit-BpmEngine-BusinessProcess-OnSequenceFlowCompleted 'Org.Reddragonit.BpmEngine.BusinessProcess.OnSequenceFlowCompleted')
+  - [OnStateChange](#P-Org-Reddragonit-BpmEngine-BusinessProcess-OnStateChange 'Org.Reddragonit.BpmEngine.BusinessProcess.OnStateChange')
+  - [OnSubProcessCompleted](#P-Org-Reddragonit-BpmEngine-BusinessProcess-OnSubProcessCompleted 'Org.Reddragonit.BpmEngine.BusinessProcess.OnSubProcessCompleted')
+  - [OnSubProcessError](#P-Org-Reddragonit-BpmEngine-BusinessProcess-OnSubProcessError 'Org.Reddragonit.BpmEngine.BusinessProcess.OnSubProcessError')
+  - [OnSubProcessStarted](#P-Org-Reddragonit-BpmEngine-BusinessProcess-OnSubProcessStarted 'Org.Reddragonit.BpmEngine.BusinessProcess.OnSubProcessStarted')
+  - [OnTaskCompleted](#P-Org-Reddragonit-BpmEngine-BusinessProcess-OnTaskCompleted 'Org.Reddragonit.BpmEngine.BusinessProcess.OnTaskCompleted')
+  - [OnTaskError](#P-Org-Reddragonit-BpmEngine-BusinessProcess-OnTaskError 'Org.Reddragonit.BpmEngine.BusinessProcess.OnTaskError')
+  - [OnTaskStarted](#P-Org-Reddragonit-BpmEngine-BusinessProcess-OnTaskStarted 'Org.Reddragonit.BpmEngine.BusinessProcess.OnTaskStarted')
+  - [ProcessBusinessRuleTask](#P-Org-Reddragonit-BpmEngine-BusinessProcess-ProcessBusinessRuleTask 'Org.Reddragonit.BpmEngine.BusinessProcess.ProcessBusinessRuleTask')
+  - [ProcessRecieveTask](#P-Org-Reddragonit-BpmEngine-BusinessProcess-ProcessRecieveTask 'Org.Reddragonit.BpmEngine.BusinessProcess.ProcessRecieveTask')
+  - [ProcessScriptTask](#P-Org-Reddragonit-BpmEngine-BusinessProcess-ProcessScriptTask 'Org.Reddragonit.BpmEngine.BusinessProcess.ProcessScriptTask')
+  - [ProcessSendTask](#P-Org-Reddragonit-BpmEngine-BusinessProcess-ProcessSendTask 'Org.Reddragonit.BpmEngine.BusinessProcess.ProcessSendTask')
+  - [ProcessServiceTask](#P-Org-Reddragonit-BpmEngine-BusinessProcess-ProcessServiceTask 'Org.Reddragonit.BpmEngine.BusinessProcess.ProcessServiceTask')
+  - [ProcessTask](#P-Org-Reddragonit-BpmEngine-BusinessProcess-ProcessTask 'Org.Reddragonit.BpmEngine.BusinessProcess.ProcessTask')
+  - [State](#P-Org-Reddragonit-BpmEngine-BusinessProcess-State 'Org.Reddragonit.BpmEngine.BusinessProcess.State')
+  - [StateLogLevel](#P-Org-Reddragonit-BpmEngine-BusinessProcess-StateLogLevel 'Org.Reddragonit.BpmEngine.BusinessProcess.StateLogLevel')
+  - [Animate(outputVariables)](#M-Org-Reddragonit-BpmEngine-BusinessProcess-Animate-System-Boolean- 'Org.Reddragonit.BpmEngine.BusinessProcess.Animate(System.Boolean)')
+  - [BeginProcess(variables)](#M-Org-Reddragonit-BpmEngine-BusinessProcess-BeginProcess-Org-Reddragonit-BpmEngine-ProcessVariablesContainer- 'Org.Reddragonit.BpmEngine.BusinessProcess.BeginProcess(Org.Reddragonit.BpmEngine.ProcessVariablesContainer)')
+  - [Clone(includeState,includeDelegates)](#M-Org-Reddragonit-BpmEngine-BusinessProcess-Clone-System-Boolean,System-Boolean- 'Org.Reddragonit.BpmEngine.BusinessProcess.Clone(System.Boolean,System.Boolean)')
+  - [CompleteManualTask(taskID,variables)](#M-Org-Reddragonit-BpmEngine-BusinessProcess-CompleteManualTask-System-String,Org-Reddragonit-BpmEngine-ProcessVariablesContainer- 'Org.Reddragonit.BpmEngine.BusinessProcess.CompleteManualTask(System.String,Org.Reddragonit.BpmEngine.ProcessVariablesContainer)')
+  - [CompleteUserTask(taskID,variables,completedByID)](#M-Org-Reddragonit-BpmEngine-BusinessProcess-CompleteUserTask-System-String,Org-Reddragonit-BpmEngine-ProcessVariablesContainer,System-String- 'Org.Reddragonit.BpmEngine.BusinessProcess.CompleteUserTask(System.String,Org.Reddragonit.BpmEngine.ProcessVariablesContainer,System.String)')
+  - [Diagram(outputVariables)](#M-Org-Reddragonit-BpmEngine-BusinessProcess-Diagram-System-Boolean- 'Org.Reddragonit.BpmEngine.BusinessProcess.Diagram(System.Boolean)')
+  - [Dispose()](#M-Org-Reddragonit-BpmEngine-BusinessProcess-Dispose 'Org.Reddragonit.BpmEngine.BusinessProcess.Dispose')
+  - [Equals(obj)](#M-Org-Reddragonit-BpmEngine-BusinessProcess-Equals-System-Object- 'Org.Reddragonit.BpmEngine.BusinessProcess.Equals(System.Object)')
+  - [ErrorManualTask(taskID,ex)](#M-Org-Reddragonit-BpmEngine-BusinessProcess-ErrorManualTask-System-String,System-Exception- 'Org.Reddragonit.BpmEngine.BusinessProcess.ErrorManualTask(System.String,System.Exception)')
+  - [ErrorUserTask(taskID,ex)](#M-Org-Reddragonit-BpmEngine-BusinessProcess-ErrorUserTask-System-String,System-Exception- 'Org.Reddragonit.BpmEngine.BusinessProcess.ErrorUserTask(System.String,System.Exception)')
+  - [GetHashCode()](#M-Org-Reddragonit-BpmEngine-BusinessProcess-GetHashCode 'Org.Reddragonit.BpmEngine.BusinessProcess.GetHashCode')
+  - [LoadState(doc)](#M-Org-Reddragonit-BpmEngine-BusinessProcess-LoadState-System-Xml-XmlDocument- 'Org.Reddragonit.BpmEngine.BusinessProcess.LoadState(System.Xml.XmlDocument)')
+  - [LoadState(doc,autoResume)](#M-Org-Reddragonit-BpmEngine-BusinessProcess-LoadState-System-Xml-XmlDocument,System-Boolean- 'Org.Reddragonit.BpmEngine.BusinessProcess.LoadState(System.Xml.XmlDocument,System.Boolean)')
+  - [Resume()](#M-Org-Reddragonit-BpmEngine-BusinessProcess-Resume 'Org.Reddragonit.BpmEngine.BusinessProcess.Resume')
+  - [Suspend()](#M-Org-Reddragonit-BpmEngine-BusinessProcess-Suspend 'Org.Reddragonit.BpmEngine.BusinessProcess.Suspend')
+  - [WaitForCompletion()](#M-Org-Reddragonit-BpmEngine-BusinessProcess-WaitForCompletion 'Org.Reddragonit.BpmEngine.BusinessProcess.WaitForCompletion')
+  - [WaitForCompletion(millisecondsTimeout)](#M-Org-Reddragonit-BpmEngine-BusinessProcess-WaitForCompletion-System-Int32- 'Org.Reddragonit.BpmEngine.BusinessProcess.WaitForCompletion(System.Int32)')
+  - [WaitForCompletion(timeout)](#M-Org-Reddragonit-BpmEngine-BusinessProcess-WaitForCompletion-System-TimeSpan- 'Org.Reddragonit.BpmEngine.BusinessProcess.WaitForCompletion(System.TimeSpan)')
+  - [WaitForCompletion(millisecondsTimeout,exitContext)](#M-Org-Reddragonit-BpmEngine-BusinessProcess-WaitForCompletion-System-Int32,System-Boolean- 'Org.Reddragonit.BpmEngine.BusinessProcess.WaitForCompletion(System.Int32,System.Boolean)')
+  - [WaitForCompletion(timeout,exitContext)](#M-Org-Reddragonit-BpmEngine-BusinessProcess-WaitForCompletion-System-TimeSpan,System-Boolean- 'Org.Reddragonit.BpmEngine.BusinessProcess.WaitForCompletion(System.TimeSpan,System.Boolean)')
+- [CompleteManualTask](#T-Org-Reddragonit-BpmEngine-CompleteManualTask 'Org.Reddragonit.BpmEngine.CompleteManualTask')
+- [CompleteUserTask](#T-Org-Reddragonit-BpmEngine-CompleteUserTask 'Org.Reddragonit.BpmEngine.CompleteUserTask')
+- [ErrorManualTask](#T-Org-Reddragonit-BpmEngine-ErrorManualTask 'Org.Reddragonit.BpmEngine.ErrorManualTask')
+- [ErrorUserTask](#T-Org-Reddragonit-BpmEngine-ErrorUserTask 'Org.Reddragonit.BpmEngine.ErrorUserTask')
+- [GifEncoder](#T-Org-Reddragonit-BpmEngine-Drawing-GifEncoder 'Org.Reddragonit.BpmEngine.Drawing.GifEncoder')
+  - [#ctor(stream)](#M-Org-Reddragonit-BpmEngine-Drawing-GifEncoder-#ctor-System-IO-Stream- 'Org.Reddragonit.BpmEngine.Drawing.GifEncoder.#ctor(System.IO.Stream)')
+  - [AddFrame(img)](#M-Org-Reddragonit-BpmEngine-Drawing-GifEncoder-AddFrame-System-Drawing-Image- 'Org.Reddragonit.BpmEngine.Drawing.GifEncoder.AddFrame(System.Drawing.Image)')
+- [IElement](#T-Org-Reddragonit-BpmEngine-Interfaces-IElement 'Org.Reddragonit.BpmEngine.Interfaces.IElement')
+  - [ExtensionElement](#P-Org-Reddragonit-BpmEngine-Interfaces-IElement-ExtensionElement 'Org.Reddragonit.BpmEngine.Interfaces.IElement.ExtensionElement')
+  - [Item](#P-Org-Reddragonit-BpmEngine-Interfaces-IElement-Item-System-String- 'Org.Reddragonit.BpmEngine.Interfaces.IElement.Item(System.String)')
+  - [SubNodes](#P-Org-Reddragonit-BpmEngine-Interfaces-IElement-SubNodes 'Org.Reddragonit.BpmEngine.Interfaces.IElement.SubNodes')
+  - [id](#P-Org-Reddragonit-BpmEngine-Interfaces-IElement-id 'Org.Reddragonit.BpmEngine.Interfaces.IElement.id')
+- [IStepElement](#T-Org-Reddragonit-BpmEngine-Interfaces-IStepElement 'Org.Reddragonit.BpmEngine.Interfaces.IStepElement')
+  - [Lane](#P-Org-Reddragonit-BpmEngine-Interfaces-IStepElement-Lane 'Org.Reddragonit.BpmEngine.Interfaces.IStepElement.Lane')
+  - [Process](#P-Org-Reddragonit-BpmEngine-Interfaces-IStepElement-Process 'Org.Reddragonit.BpmEngine.Interfaces.IStepElement.Process')
+- [InvalidAttributeValueException](#T-Org-Reddragonit-BpmEngine-InvalidAttributeValueException 'Org.Reddragonit.BpmEngine.InvalidAttributeValueException')
+- [InvalidElementException](#T-Org-Reddragonit-BpmEngine-InvalidElementException 'Org.Reddragonit.BpmEngine.InvalidElementException')
+- [InvalidProcessDefinitionException](#T-Org-Reddragonit-BpmEngine-InvalidProcessDefinitionException 'Org.Reddragonit.BpmEngine.InvalidProcessDefinitionException')
+  - [ProcessExceptions](#P-Org-Reddragonit-BpmEngine-InvalidProcessDefinitionException-ProcessExceptions 'Org.Reddragonit.BpmEngine.InvalidProcessDefinitionException.ProcessExceptions')
+- [IsEventStartValid](#T-Org-Reddragonit-BpmEngine-IsEventStartValid 'Org.Reddragonit.BpmEngine.IsEventStartValid')
+- [IsFlowValid](#T-Org-Reddragonit-BpmEngine-IsFlowValid 'Org.Reddragonit.BpmEngine.IsFlowValid')
+- [IsProcessStartValid](#T-Org-Reddragonit-BpmEngine-IsProcessStartValid 'Org.Reddragonit.BpmEngine.IsProcessStartValid')
+- [LogException](#T-Org-Reddragonit-BpmEngine-LogException 'Org.Reddragonit.BpmEngine.LogException')
+- [LogLevels](#T-Org-Reddragonit-BpmEngine-LogLevels 'Org.Reddragonit.BpmEngine.LogLevels')
+  - [Debug](#F-Org-Reddragonit-BpmEngine-LogLevels-Debug 'Org.Reddragonit.BpmEngine.LogLevels.Debug')
+  - [Error](#F-Org-Reddragonit-BpmEngine-LogLevels-Error 'Org.Reddragonit.BpmEngine.LogLevels.Error')
+  - [Fatal](#F-Org-Reddragonit-BpmEngine-LogLevels-Fatal 'Org.Reddragonit.BpmEngine.LogLevels.Fatal')
+  - [Info](#F-Org-Reddragonit-BpmEngine-LogLevels-Info 'Org.Reddragonit.BpmEngine.LogLevels.Info')
+  - [None](#F-Org-Reddragonit-BpmEngine-LogLevels-None 'Org.Reddragonit.BpmEngine.LogLevels.None')
+- [LogLine](#T-Org-Reddragonit-BpmEngine-LogLine 'Org.Reddragonit.BpmEngine.LogLine')
+- [MT19937](#T-Org-Reddragonit-BpmEngine-MT19937 'Org.Reddragonit.BpmEngine.MT19937')
+  - [#ctor(seed)](#M-Org-Reddragonit-BpmEngine-MT19937-#ctor-System-Int32- 'Org.Reddragonit.BpmEngine.MT19937.#ctor(System.Int32)')
+  - [#ctor()](#M-Org-Reddragonit-BpmEngine-MT19937-#ctor 'Org.Reddragonit.BpmEngine.MT19937.#ctor')
+  - [#ctor(initKey)](#M-Org-Reddragonit-BpmEngine-MT19937-#ctor-System-Int32[]- 'Org.Reddragonit.BpmEngine.MT19937.#ctor(System.Int32[])')
+  - [GenerateUInt32()](#M-Org-Reddragonit-BpmEngine-MT19937-GenerateUInt32 'Org.Reddragonit.BpmEngine.MT19937.GenerateUInt32')
+  - [Next()](#M-Org-Reddragonit-BpmEngine-MT19937-Next 'Org.Reddragonit.BpmEngine.MT19937.Next')
+  - [Next(maxValue)](#M-Org-Reddragonit-BpmEngine-MT19937-Next-System-Int32- 'Org.Reddragonit.BpmEngine.MT19937.Next(System.Int32)')
+  - [Next(minValue,maxValue)](#M-Org-Reddragonit-BpmEngine-MT19937-Next-System-Int32,System-Int32- 'Org.Reddragonit.BpmEngine.MT19937.Next(System.Int32,System.Int32)')
+  - [NextBytes(buffer)](#M-Org-Reddragonit-BpmEngine-MT19937-NextBytes-System-Byte[]- 'Org.Reddragonit.BpmEngine.MT19937.NextBytes(System.Byte[])')
+  - [NextDouble()](#M-Org-Reddragonit-BpmEngine-MT19937-NextDouble 'Org.Reddragonit.BpmEngine.MT19937.NextDouble')
+  - [NextDouble(includeOne)](#M-Org-Reddragonit-BpmEngine-MT19937-NextDouble-System-Boolean- 'Org.Reddragonit.BpmEngine.MT19937.NextDouble(System.Boolean)')
+  - [NextDoublePositive()](#M-Org-Reddragonit-BpmEngine-MT19937-NextDoublePositive 'Org.Reddragonit.BpmEngine.MT19937.NextDoublePositive')
+  - [NextSingle()](#M-Org-Reddragonit-BpmEngine-MT19937-NextSingle 'Org.Reddragonit.BpmEngine.MT19937.NextSingle')
+  - [NextSingle(includeOne)](#M-Org-Reddragonit-BpmEngine-MT19937-NextSingle-System-Boolean- 'Org.Reddragonit.BpmEngine.MT19937.NextSingle(System.Boolean)')
+  - [NextSinglePositive()](#M-Org-Reddragonit-BpmEngine-MT19937-NextSinglePositive 'Org.Reddragonit.BpmEngine.MT19937.NextSinglePositive')
+  - [NextUInt32()](#M-Org-Reddragonit-BpmEngine-MT19937-NextUInt32 'Org.Reddragonit.BpmEngine.MT19937.NextUInt32')
+  - [NextUInt32(maxValue)](#M-Org-Reddragonit-BpmEngine-MT19937-NextUInt32-System-UInt32- 'Org.Reddragonit.BpmEngine.MT19937.NextUInt32(System.UInt32)')
+  - [NextUInt32(minValue,maxValue)](#M-Org-Reddragonit-BpmEngine-MT19937-NextUInt32-System-UInt32,System-UInt32- 'Org.Reddragonit.BpmEngine.MT19937.NextUInt32(System.UInt32,System.UInt32)')
+- [MissingAttributeException](#T-Org-Reddragonit-BpmEngine-MissingAttributeException 'Org.Reddragonit.BpmEngine.MissingAttributeException')
+- [NotSuspendedException](#T-Org-Reddragonit-BpmEngine-NotSuspendedException 'Org.Reddragonit.BpmEngine.NotSuspendedException')
+- [OnEventCompleted](#T-Org-Reddragonit-BpmEngine-OnEventCompleted 'Org.Reddragonit.BpmEngine.OnEventCompleted')
+- [OnEventError](#T-Org-Reddragonit-BpmEngine-OnEventError 'Org.Reddragonit.BpmEngine.OnEventError')
+- [OnEventStarted](#T-Org-Reddragonit-BpmEngine-OnEventStarted 'Org.Reddragonit.BpmEngine.OnEventStarted')
+- [OnGatewayCompleted](#T-Org-Reddragonit-BpmEngine-OnGatewayCompleted 'Org.Reddragonit.BpmEngine.OnGatewayCompleted')
+- [OnGatewayError](#T-Org-Reddragonit-BpmEngine-OnGatewayError 'Org.Reddragonit.BpmEngine.OnGatewayError')
+- [OnGatewayStarted](#T-Org-Reddragonit-BpmEngine-OnGatewayStarted 'Org.Reddragonit.BpmEngine.OnGatewayStarted')
+- [OnMessageFlowCompleted](#T-Org-Reddragonit-BpmEngine-OnMessageFlowCompleted 'Org.Reddragonit.BpmEngine.OnMessageFlowCompleted')
+- [OnProcessCompleted](#T-Org-Reddragonit-BpmEngine-OnProcessCompleted 'Org.Reddragonit.BpmEngine.OnProcessCompleted')
+- [OnProcessError](#T-Org-Reddragonit-BpmEngine-OnProcessError 'Org.Reddragonit.BpmEngine.OnProcessError')
+- [OnProcessStarted](#T-Org-Reddragonit-BpmEngine-OnProcessStarted 'Org.Reddragonit.BpmEngine.OnProcessStarted')
+- [OnSequenceFlowCompleted](#T-Org-Reddragonit-BpmEngine-OnSequenceFlowCompleted 'Org.Reddragonit.BpmEngine.OnSequenceFlowCompleted')
+- [OnStateChange](#T-Org-Reddragonit-BpmEngine-OnStateChange 'Org.Reddragonit.BpmEngine.OnStateChange')
+- [OnSubProcessCompleted](#T-Org-Reddragonit-BpmEngine-OnSubProcessCompleted 'Org.Reddragonit.BpmEngine.OnSubProcessCompleted')
+- [OnSubProcessError](#T-Org-Reddragonit-BpmEngine-OnSubProcessError 'Org.Reddragonit.BpmEngine.OnSubProcessError')
+- [OnSubProcessStarted](#T-Org-Reddragonit-BpmEngine-OnSubProcessStarted 'Org.Reddragonit.BpmEngine.OnSubProcessStarted')
+- [OnTaskCompleted](#T-Org-Reddragonit-BpmEngine-OnTaskCompleted 'Org.Reddragonit.BpmEngine.OnTaskCompleted')
+- [OnTaskError](#T-Org-Reddragonit-BpmEngine-OnTaskError 'Org.Reddragonit.BpmEngine.OnTaskError')
+- [OnTaskStarted](#T-Org-Reddragonit-BpmEngine-OnTaskStarted 'Org.Reddragonit.BpmEngine.OnTaskStarted')
+- [ProcessBusinessRuleTask](#T-Org-Reddragonit-BpmEngine-ProcessBusinessRuleTask 'Org.Reddragonit.BpmEngine.ProcessBusinessRuleTask')
+- [ProcessRecieveTask](#T-Org-Reddragonit-BpmEngine-ProcessRecieveTask 'Org.Reddragonit.BpmEngine.ProcessRecieveTask')
+- [ProcessScriptTask](#T-Org-Reddragonit-BpmEngine-ProcessScriptTask 'Org.Reddragonit.BpmEngine.ProcessScriptTask')
+- [ProcessSendTask](#T-Org-Reddragonit-BpmEngine-ProcessSendTask 'Org.Reddragonit.BpmEngine.ProcessSendTask')
+- [ProcessServiceTask](#T-Org-Reddragonit-BpmEngine-ProcessServiceTask 'Org.Reddragonit.BpmEngine.ProcessServiceTask')
+- [ProcessTask](#T-Org-Reddragonit-BpmEngine-ProcessTask 'Org.Reddragonit.BpmEngine.ProcessTask')
+- [ProcessVariablesContainer](#T-Org-Reddragonit-BpmEngine-ProcessVariablesContainer 'Org.Reddragonit.BpmEngine.ProcessVariablesContainer')
+  - [#ctor()](#M-Org-Reddragonit-BpmEngine-ProcessVariablesContainer-#ctor 'Org.Reddragonit.BpmEngine.ProcessVariablesContainer.#ctor')
+  - [FullKeys](#P-Org-Reddragonit-BpmEngine-ProcessVariablesContainer-FullKeys 'Org.Reddragonit.BpmEngine.ProcessVariablesContainer.FullKeys')
+  - [Item](#P-Org-Reddragonit-BpmEngine-ProcessVariablesContainer-Item-System-String- 'Org.Reddragonit.BpmEngine.ProcessVariablesContainer.Item(System.String)')
+  - [Keys](#P-Org-Reddragonit-BpmEngine-ProcessVariablesContainer-Keys 'Org.Reddragonit.BpmEngine.ProcessVariablesContainer.Keys')
+- [ReadOnlyProcessVariablesContainer](#T-Org-Reddragonit-BpmEngine-ReadOnlyProcessVariablesContainer 'Org.Reddragonit.BpmEngine.ReadOnlyProcessVariablesContainer')
+  - [Error](#P-Org-Reddragonit-BpmEngine-ReadOnlyProcessVariablesContainer-Error 'Org.Reddragonit.BpmEngine.ReadOnlyProcessVariablesContainer.Error')
+  - [FullKeys](#P-Org-Reddragonit-BpmEngine-ReadOnlyProcessVariablesContainer-FullKeys 'Org.Reddragonit.BpmEngine.ReadOnlyProcessVariablesContainer.FullKeys')
+  - [Item](#P-Org-Reddragonit-BpmEngine-ReadOnlyProcessVariablesContainer-Item-System-String- 'Org.Reddragonit.BpmEngine.ReadOnlyProcessVariablesContainer.Item(System.String)')
+  - [Keys](#P-Org-Reddragonit-BpmEngine-ReadOnlyProcessVariablesContainer-Keys 'Org.Reddragonit.BpmEngine.ReadOnlyProcessVariablesContainer.Keys')
+- [sFile](#T-Org-Reddragonit-BpmEngine-sFile 'Org.Reddragonit.BpmEngine.sFile')
+  - [#ctor(name,extension)](#M-Org-Reddragonit-BpmEngine-sFile-#ctor-System-String,System-String- 'Org.Reddragonit.BpmEngine.sFile.#ctor(System.String,System.String)')
+  - [#ctor(name,extension,content)](#M-Org-Reddragonit-BpmEngine-sFile-#ctor-System-String,System-String,System-Byte[]- 'Org.Reddragonit.BpmEngine.sFile.#ctor(System.String,System.String,System.Byte[])')
+  - [#ctor(name,extension,contentType,content)](#M-Org-Reddragonit-BpmEngine-sFile-#ctor-System-String,System-String,System-String,System-Byte[]- 'Org.Reddragonit.BpmEngine.sFile.#ctor(System.String,System.String,System.String,System.Byte[])')
+  - [Content](#P-Org-Reddragonit-BpmEngine-sFile-Content 'Org.Reddragonit.BpmEngine.sFile.Content')
+  - [ContentType](#P-Org-Reddragonit-BpmEngine-sFile-ContentType 'Org.Reddragonit.BpmEngine.sFile.ContentType')
+  - [Extension](#P-Org-Reddragonit-BpmEngine-sFile-Extension 'Org.Reddragonit.BpmEngine.sFile.Extension')
+  - [Name](#P-Org-Reddragonit-BpmEngine-sFile-Name 'Org.Reddragonit.BpmEngine.sFile.Name')
+- [sProcessRuntimeConstant](#T-Org-Reddragonit-BpmEngine-sProcessRuntimeConstant 'Org.Reddragonit.BpmEngine.sProcessRuntimeConstant')
+  - [#ctor(name,value)](#M-Org-Reddragonit-BpmEngine-sProcessRuntimeConstant-#ctor-System-String,System-Object- 'Org.Reddragonit.BpmEngine.sProcessRuntimeConstant.#ctor(System.String,System.Object)')
+  - [Name](#P-Org-Reddragonit-BpmEngine-sProcessRuntimeConstant-Name 'Org.Reddragonit.BpmEngine.sProcessRuntimeConstant.Name')
+  - [Value](#P-Org-Reddragonit-BpmEngine-sProcessRuntimeConstant-Value 'Org.Reddragonit.BpmEngine.sProcessRuntimeConstant.Value')
 
-##Reddragonit.BpmEngine.BusinessProcess
-            
-This class is the primary class for the library. It implements a Business Process by constructing the object using a BPMN 2.0 compliant definition. This is followed by assigning delegates for handling the specific process events and then starting the process. A process can also be suspended and the suspended state loaded and resumed. It can also be cloned, including the current state and delegates in order to have more than once instance of the given process executing.
-        
-###Properties
+<a name='T-Org-Reddragonit-BpmEngine-BeginManualTask'></a>
+## BeginManualTask `type`
 
-####Document
-The XML Document that was supplied to the constructor containing the BPMN 2.0 definition
-####Item(System.String)
-This is used to access the values of the process runtime and definition constants The name of the variable The value of the variable
-###Methods
+##### Namespace
 
+Org.Reddragonit.BpmEngine
 
-####Constructor
+##### Summary
+
+This delegate is implemented to be called when a Manual Task needs to be executed.  Here you can process additional Extension Elements that have been placed into the task.  The idea for this delegate is to allow a manual task to be completed outside the system, then using the delegates,
+indicate its completion or indicate an error occured.  The process itself will suspend this path until the task has been completed.  As this type of task is defined to require manual intervention of a user, a sample code is not included because this type of task would typically mark 
+something somewhere to advise a user of the task and then use the BusinessProcess.CompleteManualTask or BusinessProcess.ErrorManualTask call back in order to indicate what has happened to the task within the process.
+
+##### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| task | [T:Org.Reddragonit.BpmEngine.BeginManualTask](#T-T-Org-Reddragonit-BpmEngine-BeginManualTask 'T:Org.Reddragonit.BpmEngine.BeginManualTask') | The Manual Task to execute |
+
+<a name='T-Org-Reddragonit-BpmEngine-BeginUserTask'></a>
+## BeginUserTask `type`
+
+##### Namespace
+
+Org.Reddragonit.BpmEngine
+
+##### Summary
+
+This delegate is implemented to be called when a Process User Task needs to be executed.  Here you can process additional Extension Elements that have been placed into the task.  The idea for this delegate is to allow a user task to be completed outside the system, then using the delegates,
+indicate its completion or indicate an error occured.  The process itself will suspend this path until the task has been completed.  As this type of task is defined to require intervention of a user, a sample code is not included because this type of task would typically mark 
+something somewhere to advise a user of the task and then use the BusinessProcess.CompleteUserTask or BusinessProcess.ErrorUserTask call back in order to indicate what has happened to the task within the process.
+
+##### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| task | [T:Org.Reddragonit.BpmEngine.BeginUserTask](#T-T-Org-Reddragonit-BpmEngine-BeginUserTask 'T:Org.Reddragonit.BpmEngine.BeginUserTask') | The User Task to be executed |
+
+<a name='T-Org-Reddragonit-BpmEngine-BusinessProcess'></a>
+## BusinessProcess `type`
+
+##### Namespace
+
+Org.Reddragonit.BpmEngine
+
+##### Summary
+
+This class is the primary class for the library.  It implements a Business Process by constructing the object using a BPMN 2.0 compliant definition.
+This is followed by assigning delegates for handling the specific process events and then starting the process.  A process can also be suspended and 
+the suspended state loaded and resumed.  It can also be cloned, including the current state and delegates in order to have more than once instance 
+of the given process executing.
+
+<a name='M-Org-Reddragonit-BpmEngine-BusinessProcess-#ctor-System-Xml-XmlDocument-'></a>
+### #ctor(doc) `constructor`
+
+##### Summary
+
+Creates a new instance of the BusinessProcess passing it the definition only
+
+##### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| doc | [System.Xml.XmlDocument](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Xml.XmlDocument 'System.Xml.XmlDocument') | The Xml Document containing the BPMN 2.0 definition |
+
+<a name='M-Org-Reddragonit-BpmEngine-BusinessProcess-#ctor-System-Xml-XmlDocument,Org-Reddragonit-BpmEngine-LogLine-'></a>
+### #ctor(doc,logLine) `constructor`
+
+##### Summary
+
+Creates a new instance of the BusinessProcess passing it the definition and LogLine delegate
+
+##### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| doc | [System.Xml.XmlDocument](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Xml.XmlDocument 'System.Xml.XmlDocument') | The Xml Document containing the BPMN 2.0 definition |
+| logLine | [Org.Reddragonit.BpmEngine.LogLine](#T-Org-Reddragonit-BpmEngine-LogLine 'Org.Reddragonit.BpmEngine.LogLine') | The LogLine delegate |
+
+<a name='M-Org-Reddragonit-BpmEngine-BusinessProcess-#ctor-System-Xml-XmlDocument,Org-Reddragonit-BpmEngine-sProcessRuntimeConstant[]-'></a>
+### #ctor(doc,constants) `constructor`
+
+##### Summary
+
+Creates a new instance of the BusinessProcess passing it the definition and runtime constants
+
+##### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| doc | [System.Xml.XmlDocument](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Xml.XmlDocument 'System.Xml.XmlDocument') | The Xml Document containing the BPMN 2.0 definition |
+| constants | [Org.Reddragonit.BpmEngine.sProcessRuntimeConstant[]](#T-Org-Reddragonit-BpmEngine-sProcessRuntimeConstant[] 'Org.Reddragonit.BpmEngine.sProcessRuntimeConstant[]') | An array of runtime constants that are set for this particular instance of the process |
+
+<a name='M-Org-Reddragonit-BpmEngine-BusinessProcess-#ctor-System-Xml-XmlDocument,Org-Reddragonit-BpmEngine-sProcessRuntimeConstant[],Org-Reddragonit-BpmEngine-LogLine-'></a>
+### #ctor(doc,constants,logLine) `constructor`
+
+##### Summary
+
+Creates a new instance of the BusinessProcess passing it the definition, runtime constants and the LogLine delegate
+
+##### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| doc | [System.Xml.XmlDocument](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Xml.XmlDocument 'System.Xml.XmlDocument') | The Xml Document containing the BPMN 2.0 definition |
+| constants | [Org.Reddragonit.BpmEngine.sProcessRuntimeConstant[]](#T-Org-Reddragonit-BpmEngine-sProcessRuntimeConstant[] 'Org.Reddragonit.BpmEngine.sProcessRuntimeConstant[]') | An array of runtime constants that are set for this particular instance of the process |
+| logLine | [Org.Reddragonit.BpmEngine.LogLine](#T-Org-Reddragonit-BpmEngine-LogLine 'Org.Reddragonit.BpmEngine.LogLine') | The LogLine delegate |
+
+<a name='M-Org-Reddragonit-BpmEngine-BusinessProcess-#ctor-System-Xml-XmlDocument,Org-Reddragonit-BpmEngine-LogLevels-'></a>
+### #ctor(doc,stateLogLevel) `constructor`
+
+##### Summary
+
+Creates a new instance of the BusinessProcess passing it the definition and StateLogLevel
+
+##### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| doc | [System.Xml.XmlDocument](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Xml.XmlDocument 'System.Xml.XmlDocument') | The Xml Document containing the BPMN 2.0 definition |
+| stateLogLevel | [Org.Reddragonit.BpmEngine.LogLevels](#T-Org-Reddragonit-BpmEngine-LogLevels 'Org.Reddragonit.BpmEngine.LogLevels') | The log level to use for logging data into the process state |
+
+<a name='M-Org-Reddragonit-BpmEngine-BusinessProcess-#ctor-System-Xml-XmlDocument,Org-Reddragonit-BpmEngine-LogLevels,Org-Reddragonit-BpmEngine-LogLine-'></a>
+### #ctor(doc,stateLogLevel,logLine) `constructor`
+
+##### Summary
+
+Creates a new instance of the BusinessProcess passing it the definition, the StateLogLevel and the LogLine delegate
+
+##### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| doc | [System.Xml.XmlDocument](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Xml.XmlDocument 'System.Xml.XmlDocument') | The Xml Document containing the BPMN 2.0 definition |
+| stateLogLevel | [Org.Reddragonit.BpmEngine.LogLevels](#T-Org-Reddragonit-BpmEngine-LogLevels 'Org.Reddragonit.BpmEngine.LogLevels') | The log level to use for logging data into the process state |
+| logLine | [Org.Reddragonit.BpmEngine.LogLine](#T-Org-Reddragonit-BpmEngine-LogLine 'Org.Reddragonit.BpmEngine.LogLine') | The LogLine delegate |
+
+<a name='M-Org-Reddragonit-BpmEngine-BusinessProcess-#ctor-System-Xml-XmlDocument,Org-Reddragonit-BpmEngine-LogLevels,Org-Reddragonit-BpmEngine-sProcessRuntimeConstant[]-'></a>
+### #ctor(doc,stateLogLevel,constants) `constructor`
+
+##### Summary
+
+Creates a new instance of the BusinessProcess passing it the definition, the StateLogLevel and runtime constants
+
+##### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| doc | [System.Xml.XmlDocument](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Xml.XmlDocument 'System.Xml.XmlDocument') | The Xml Document containing the BPMN 2.0 definition |
+| stateLogLevel | [Org.Reddragonit.BpmEngine.LogLevels](#T-Org-Reddragonit-BpmEngine-LogLevels 'Org.Reddragonit.BpmEngine.LogLevels') | The log level to use for logging data into the process state |
+| constants | [Org.Reddragonit.BpmEngine.sProcessRuntimeConstant[]](#T-Org-Reddragonit-BpmEngine-sProcessRuntimeConstant[] 'Org.Reddragonit.BpmEngine.sProcessRuntimeConstant[]') | An array of runtime constants that are set for this particular instance of the process |
+
+<a name='M-Org-Reddragonit-BpmEngine-BusinessProcess-#ctor-System-Xml-XmlDocument,Org-Reddragonit-BpmEngine-LogLevels,Org-Reddragonit-BpmEngine-sProcessRuntimeConstant[],Org-Reddragonit-BpmEngine-LogLine-'></a>
+### #ctor(doc,stateLogLevel,constants,logLine) `constructor`
+
+##### Summary
+
 Creates a new instance of the BusinessProcess passing it the definition, StateLogLevel, runtime constants and LogLine delegate
-> #####Parameters
-> **doc:** The Xml Document containing the BPMN 2.0 definition
 
-> **stateLogLevel:** The log level to use for logging data into the process state
+##### Parameters
 
-> **constants:** An array of runtime constants that are set for this particular instance of the process
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| doc | [System.Xml.XmlDocument](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Xml.XmlDocument 'System.Xml.XmlDocument') | The Xml Document containing the BPMN 2.0 definition |
+| stateLogLevel | [Org.Reddragonit.BpmEngine.LogLevels](#T-Org-Reddragonit-BpmEngine-LogLevels 'Org.Reddragonit.BpmEngine.LogLevels') | The log level to use for logging data into the process state |
+| constants | [Org.Reddragonit.BpmEngine.sProcessRuntimeConstant[]](#T-Org-Reddragonit-BpmEngine-sProcessRuntimeConstant[] 'Org.Reddragonit.BpmEngine.sProcessRuntimeConstant[]') | An array of runtime constants that are set for this particular instance of the process |
+| logLine | [Org.Reddragonit.BpmEngine.LogLine](#T-Org-Reddragonit-BpmEngine-LogLine 'Org.Reddragonit.BpmEngine.LogLine') | The LogLine delegate |
 
-> **logLine:** The LogLine delegate called to append a log line entry from the process
+<a name='P-Org-Reddragonit-BpmEngine-BusinessProcess-BeginManualTask'></a>
+### BeginManualTask `property`
 
-> **logException:** The LogException delegate called to append a logged exception from the process
+##### Summary
 
-> **onEventStarted:** The OnEventStarted delegate called when an event starts public void OnEventStarted(IStepElement Event, IReadonlyVariables variables);{ Console.WriteLine("Event {0} inside process {1} has been started with the following variables:",Event.id,Event.Process.id); foreach (string key in variables.FullKeys){ Console.WriteLine("\t{0}:{1}",key,variables[key]); } }
+Used to define the Begin Manual Task delegate
 
-> **onEventCompleted:** The OnEventCompleted delegate called when an event completes public void OnEventCompleted(IStepElement Event, IReadonlyVariables variables){ Console.WriteLine("Event {0} inside process {1} has completed with the following variables:",Event.id,Event.Process.id); foreach (string key in variables.FullKeys){ Console.WriteLine("\t{0}:{1}",key,variables[key]); } }
+<a name='P-Org-Reddragonit-BpmEngine-BusinessProcess-BeginUserTask'></a>
+### BeginUserTask `property`
 
-> **onEventError:** The OnEventError delegate called when an Event has an error public void OnEventError(IStepElement Event, IReadonlyVariables variables){ Console.WriteLine("Event {0} inside process {1} had the error {2} occur with the following variables:",new object[]{Event.id,Event.Process.id,variables.Error.Message}); foreach (string key in variables.FullKeys){ Console.WriteLine("\t{0}:{1}",key,variables[key]); } }
+##### Summary
 
-> **onTaskStarted:** The OnTaskStarted delegate called when an Task starts public void OnTaskStarted(IStepElement task, IReadonlyVariables variables){ Console.WriteLine("Task {0} inside process {1} has been started with the following variables:",task.id,task.Process.id); foreach (string key in variables.FullKeys){ Console.WriteLine("\t{0}:{1}",key,variables[key]); } }
+Used to define the Begin User Task delegate
 
-> **onTaskCompleted:** The OnTaskCompleted delegate called when an Task completes public void OnTaskCompleted(IStepElement task, IReadonlyVariables variables) Console.WriteLine("Task {0} inside process {1} has completed with the following variables:",task.id,task.Process.id); foreach (string key in variables.FullKeys){ Console.WriteLine("\t{0}:{1}",key,variables[key]); } }
+<a name='P-Org-Reddragonit-BpmEngine-BusinessProcess-Current'></a>
+### Current `property`
 
-> **onTaskError:** The OnTaskError delegate called when an Task has an error public void OnTaskError(IStepElement task, IReadonlyVariables variables){ Console.WriteLine("Task {0} inside process {1} had the error {2} occur with the following variables:",new object[]{task.id,Event.task.id,variables.Error.Message}); foreach (string key in variables.FullKeys){ Console.WriteLine("\t{0}:{1}",key,variables[key]); } }
+##### Summary
 
-> **onProcessStarted:** The OnProcessStarted delegate called when an Process starts public void OnProcessStarted(IElement process, IReadonlyVariables variables){ Console.WriteLine("Process {0} has been started with the following variables:",process.id); foreach (string key in variables.FullKeys){ Console.WriteLine("\t{0}:{1}",key,variables[key]); } }
+The current Business Process inside the current thread
 
-> **onProcessCompleted:** The OnProcessCompleted delegate called when an Process completes public void OnProcessCompleted(IElement process, IReadonlyVariables variables){ Console.WriteLine("Process {0} has completed with the following variables:",process.id); foreach (string key in variables.FullKeys){ Console.WriteLine("\t{0}:{1}",key,variables[key]); } }
+<a name='P-Org-Reddragonit-BpmEngine-BusinessProcess-Document'></a>
+### Document `property`
 
-> **onProcessError:** The OnProcessError delegate called when an Process has an error public void OnProcessError(IElement process, IElement sourceElement, IReadonlyVariables variables){ Console.WriteLine("Element {0} inside process {1} had the error {2} occur with the following variables:",new object[]{sourceElement.id,process.id,variables.Error.Message}); foreach (string key in variables.FullKeys){ Console.WriteLine("\t{0}:{1}",key,variables[key]); } }
+##### Summary
 
-> **onSequenceFlowCompleted:** The OnSequenceFlowCompleted delegate called when a sequence flow completes public void OnSequenceFlowCompleted(IElement flow, IReadonlyVariables variables){ Console.WriteLine("Sequence Flow {0} has been completed with the following variables:",flow.id); foreach (string key in variables.FullKeys){ Console.WriteLine("\t{0}:{1}",key,variables[key]); } }
+The XML Document that was supplied to the constructor containing the BPMN 2.0 definition
 
-> **onMessageFlowCompleted:** The OnMessageFlowCompleted delegate called when a message flow completes public void OnMessageFlowCompleted(IElement flow, IReadonlyVariables variables){ Console.WriteLine("Message Flow {0} has been completed with the following variables:",flow.id); foreach (string key in variables.FullKeys){ Console.WriteLine("\t{0}:{1}",key,variables[key]); } }
+<a name='P-Org-Reddragonit-BpmEngine-BusinessProcess-IsEventStartValid'></a>
+### IsEventStartValid `property`
 
-> **onGatewayStarted:** The OnGatewayStarted delegate called when an Gateway starts public void OnGatewayStarted(IStepElement gateway, IReadonlyVariables variables){ Console.WriteLine("Gateway {0} inside process {1} has been started with the following variables:",gateway.id,gateway.Process.id); foreach (string key in variables.FullKeys){ Console.WriteLine("\t{0}:{1}",key,variables[key]); } }
+##### Summary
 
-> **onGatewayCompleted:** The OnGatewayCompleted delegate called when an Gateway completes public void OnGatewayCompleted(IStepElement gateway, IReadonlyVariables variables){ Console.WriteLine("Gateway {0} inside process {1} has completed with the following variables:",gateway.id,gateway.Process.id); foreach (string key in variables.FullKeys){ Console.WriteLine("\t{0}:{1}",key,variables[key]); } }
+Used to define the Is Event Start Valid delegate
 
-> **onGatewayError:** The OnGatewayError delegate called when an Gateway has an error public void OnGatewayError(IStepElement gateway, IReadonlyVariables variables){ Console.WriteLine("Gateway {0} inside process {1} had the error {2} occur with the following variables:",new object[]{gateway.id,gateway.Process.id,variables.Error.Message}); foreach (string key in variables.FullKeys){ Console.WriteLine("\t{0}:{1}",key,variables[key]); } }
+<a name='P-Org-Reddragonit-BpmEngine-BusinessProcess-IsFlowValid'></a>
+### IsFlowValid `property`
 
-> **onSubProcessStarted:** The OnSubProcessStarted delegate called when an SubProcess starts public void OnSubProcessStarted(IStepElement SubProcess, IReadonlyVariables variables){ Console.WriteLine("Sub Process {0} inside process {1} has been started with the following variables:",SubProcess.id,SubProcess.Process.id); foreach (string key in variables.FullKeys){ Console.WriteLine("\t{0}:{1}",key,variables[key]); } }
+##### Summary
 
-> **onSubProcessCompleted:** The OnSubProcessCompleted delegate called when an SubProcess completes public void OnSubProcessCompleted(IStepElement SubProcess, IReadonlyVariables variables){ Console.WriteLine("Sub Process {0} inside process {1} has completed with the following variables:",SubProcess.id,SubProcess.Process.id); foreach (string key in variables.FullKeys){ Console.WriteLine("\t{0}:{1}",key,variables[key]); } }
+Used to define the Is Flow Valid delegate
 
-> **onSubProcessError:** The OnSubProcessError delegate called when an SubProcess has an error public void OnSubProcessError(IStepElement SubProcess, IReadonlyVariables variables){ Console.WriteLine("Sub Process {0} inside process {1} had the error {2} occur with the following variables:",new object[]{SubProcess.id,SubProcess.Process.id,variables.Error.Message}); foreach (string key in variables.FullKeys){ Console.WriteLine("\t{0}:{1}",key,variables[key]); } }
+<a name='P-Org-Reddragonit-BpmEngine-BusinessProcess-IsProcessStartValid'></a>
+### IsProcessStartValid `property`
 
-> **onStateChange:** The OnStateChange delegate called when the process state document has changed public void OnStateChange(XmlDocument stateDocument){ Console.WriteLine("Current Process State: \n{0}",stateDocument.OuterXML); }
+##### Summary
 
-> **onElementAborted:** The OnElementAborted delegate called when an element is aborted within the process public void OnStepAborted(IElement element, IElement source, IReadonlyVariables variables){ Console.WriteLine("Element {0} inside process {1} has been aborted by {2} with the following variables:",element.id,element.Process.id,source.id); foreach (string key in variables.FullKeys){ Console.WriteLine("\t{0}:{1}",key,variables[key]); } }
+Used to define the Is Process Start Valid delegate
 
-> **isEventStartValid:** The IsEventStartValid delegate called to validate if an event can start XML: <bpmn:startEvent id="StartEvent_0ikjhwl"> <bpmn:extensionElements> <DateRange start="2020-01-01 00:00:00" end="2020-12-31 11:59:59"/> </bpmn:extensionElements> <bpmn:outgoing>SequenceFlow_1kh3jxa</bpmn:outgoing> </bpmn:startEvent> public bool IsEventStartValid(IStepElement Event, IVariables variables){ if (Event.ExtensionElement != null){ foreach (XmlNode xn in Event.ExtensionElement.SubNodes){ if (xn.NodeType == XmlNodeType.Element) { if (xn.Name=="DateRange"){ return DateTime.Now.Ticks >= DateTime.Parse(xn.Attributes["start"].Value) && DateTime.Now.Ticks <= DateTime.Parse(xn.Attributes["end"].Value); } } } } return true; }
+<a name='P-Org-Reddragonit-BpmEngine-BusinessProcess-Item-System-String-'></a>
+### Item `property`
 
-> **isProcessStartValid:** The IsProcessStartValid delegate called to validate if a process is valid to start XML: <bpmn:process id="Process_1" isExecutable="false"> ... <bpmn:extensionElements> <DateRange start="2020-01-01 00:00:00" end="2020-12-31 11:59:59"/> </bpmn:extensionElements> </bpmn:process> public bool IsProcessStartValid(IElement process, IVariables variables){ if (process.ExtensionElement != null){ foreach (XmlNode xn in process.ExtensionElement.SubNodes){ if (xn.NodeType == XmlNodeType.Element) { if (xn.Name=="DateRange"){ return DateTime.Now.Ticks >= DateTime.Parse(xn.Attributes["start"].Value) && DateTime.Now.Ticks <= DateTime.Parse(xn.Attributes["end"].Value); } } } } return true; }
+##### Summary
 
-> **isFlowValid:** The IsFlowValid delegate called to validate if a flow is valid to run XML: <bpmn:outgoing>SequenceFlow_1jma3bu <bpmn:extensionElements> <DateRange start="2020-01-01 00:00:00" end="2020-12-31 11:59:59"/> </bpmn:extensionElements> </bpmn:outgoing> public bool IsFlowValid(IElement flow, IVariables variables){ if (flow.ExtensionElement != null){ foreach (XmlNode xn in flow.ExtensionElement.SubNodes){ if (xn.NodeType == XmlNodeType.Element) { if (xn.Name=="DateRange"){ return DateTime.Now.Ticks >= DateTime.Parse(xn.Attributes["start"].Value) && DateTime.Now.Ticks <= DateTime.Parse(xn.Attributes["end"].Value); } } } } return true; }
+This is used to access the values of the process runtime and definition constants
 
-> **processBusinessRuleTask:** The ProcessBusinessRuleTask delegate called to execute a Business Rule Task XML: <bpmn:businessRuleTask id="BusinessRule_0ikjhwl"> <bpmn:extensionElements> <Analysis outputVariable="averageCost" inputs="Cost" formula="Average"/> <Analysis outputVariable="totalQuantity" inputs="Quantity" formula="Sum"/> </bpmn:extensionElements> <bpmn:outgoing>SequenceFlow_1kh3jxa</bpmn:outgoing> </bpmn:startEvent> public void ProcessBusinessRuleTask(ITask task) if (task.ExtensionElement != null){ foreach (XmlNode xn in task.ExtensionElement.SubNodes){ if (xn.NodeType == XmlNodeType.Element) { if (xn.Name=="Analysis"){ switch(xn.Attributes["formula"].Value){ case "Average": decimal avgSum=0; decimal avgCount=0; foreach (Hashtable item in task["Items"]){ if (item.ContainsKey(xn.Attributes["inputs"].Value)){ avgSum+=(decimal)item[xn.Attributes["inputs"].Value]; avgCount++; } } task[xn.Attriubtes["outputVariable"].Value] = avgSum/avgCount; break; case "Sum": decimal sum=0; foreach (Hashtable item in task["Items"]){ if (item.ContainsKey(xn.Attributes["inputs"].Value)){ sum+=(decimal)item[xn.Attributes["inputs"].Value]; } } task[xn.Attriubtes["outputVariable"].Value] = sum; break; } } } } } }
+##### Returns
 
-> **beginManualTask:** The BeginManualTask delegate called to start a Manual Task XML: <bpmn:manualTask id="ManualTask_0ikjhwl"> <bpmn:extensionElements> <Question prompt="What is the answer to the life, universe and everything" answer_property="answer"/> </bpmn:extensionElements> <bpmn:outgoing>SequenceFlow_1kh3jxa</bpmn:outgoing> </bpmn:startEvent> public void BeginManualTask(IManualTask task) if (task.ExtensionElement != null){ foreach (XmlNode xn in task.ExtensionElement.SubNodes){ if (xn.NodeType == XmlNodeType.Element) { if (xn.Name=="Question"){ Console.WriteLine(string.format("{0}?",xn.Attributes["prompt"].Value)); task[xn.Attributes["answer_property"].Value] = Console.ReadLine(); } } } } task.MarkComplete(); }
+The value of the variable
 
-> **processRecieveTask:** The ProcessRecieveTask delegate called to execute a Recieve Task
+##### Parameters
 
-> **processScriptTask:** The ProcessScriptTask delegate called to execute a Script Task. This is called after any internal script extension elements have been processed.
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| name | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | The name of the variable |
 
-> **processSendTask:** The ProcessSendTask delegate called to exeucte a Send Task.
+<a name='P-Org-Reddragonit-BpmEngine-BusinessProcess-Keys'></a>
+### Keys `property`
 
-> **processServiceTask:** The ProcessServiceTask delegate called to execute a Service Task
+##### Summary
 
-> **processTask:** The ProcessTask delegate called to execute a Task
+Called to obtain the names of all process runtime and definition constants
 
-> **beginUserTask:** The BeginUserTask delegate called to start a User Task XML: <bpmn:userTask id="UserTask_0ikjhwl"> <bpmn:extensionElements> <Question prompt="What is the answer to the life, universe and everything" answer_property="answer"/> </bpmn:extensionElements> <bpmn:outgoing>SequenceFlow_1kh3jxa</bpmn:outgoing> </bpmn:startEvent> public void BeginUserTask(IUserTask task) if (task.ExtensionElement != null){ foreach (XmlNode xn in task.ExtensionElement.SubNodes){ if (xn.NodeType == XmlNodeType.Element) { if (xn.Name=="Question"){ Console.WriteLine(string.format("{0}?",xn.Attributes["prompt"].Value)); task[xn.Attributes["answer_property"].Value] = Console.ReadLine(); Console.WriteLine("Who Are You?"); task.UserID = Console.ReadLine(); } } } } task.MarkComplete(); }
+<a name='P-Org-Reddragonit-BpmEngine-BusinessProcess-LogException'></a>
+### LogException `property`
 
+##### Summary
 
-####LoadState(System.Xml.XmlDocument,System.Boolean,Org.Reddragonit.BpmEngine.LogLine,Org.Reddragonit.BpmEngine.LogException,Org.Reddragonit.BpmEngine.OnElementEvent,Org.Reddragonit.BpmEngine.OnElementEvent,Org.Reddragonit.BpmEngine.OnElementEvent,Org.Reddragonit.BpmEngine.OnElementEvent,Org.Reddragonit.BpmEngine.OnElementEvent,Org.Reddragonit.BpmEngine.OnElementEvent,Org.Reddragonit.BpmEngine.OnProcessEvent,Org.Reddragonit.BpmEngine.OnProcessEvent,Org.Reddragonit.BpmEngine.OnProcessErrorEvent,Org.Reddragonit.BpmEngine.OnFlowComplete,Org.Reddragonit.BpmEngine.OnFlowComplete,Org.Reddragonit.BpmEngine.OnElementEvent,Org.Reddragonit.BpmEngine.OnElementEvent,Org.Reddragonit.BpmEngine.OnElementEvent,Org.Reddragonit.BpmEngine.OnElementEvent,Org.Reddragonit.BpmEngine.OnElementEvent,Org.Reddragonit.BpmEngine.OnElementEvent,Org.Reddragonit.BpmEngine.OnStateChange,Org.Reddragonit.BpmEngine.OnElementAborted,Org.Reddragonit.BpmEngine.IsEventStartValid,Org.Reddragonit.BpmEngine.IsProcessStartValid,Org.Reddragonit.BpmEngine.IsFlowValid,Org.Reddragonit.BpmEngine.ProcessTask,Org.Reddragonit.BpmEngine.StartManualTask,Org.Reddragonit.BpmEngine.ProcessTask,Org.Reddragonit.BpmEngine.ProcessTask,Org.Reddragonit.BpmEngine.ProcessTask,Org.Reddragonit.BpmEngine.ProcessTask,Org.Reddragonit.BpmEngine.ProcessTask,Org.Reddragonit.BpmEngine.StartUserTask,Org.Reddragonit.BpmEngine.LogLevels)
-Called to load a Process Instance from a stored State Document
-> #####Parameters
-> **doc:** The process state document
+Used to define the Log Exception delegate
 
-> **autoResume:** set true if the process was suspended and needs to resume once loaded
+<a name='P-Org-Reddragonit-BpmEngine-BusinessProcess-LogLine'></a>
+### LogLine `property`
 
-> **logLine:** Used to replace existing process delegate specific for this instance
+##### Summary
 
-> **logException:** Used to replace existing process delegate specific for this instance
+Used to define the Log Line delegate
 
-> **onEventStarted:** Used to replace existing process delegate specific for this instance
+<a name='P-Org-Reddragonit-BpmEngine-BusinessProcess-OnEventCompleted'></a>
+### OnEventCompleted `property`
 
-> **onEventCompleted:** Used to replace existing process delegate specific for this instance
+##### Summary
 
-> **onEventError:** Used to replace existing process delegate specific for this instance
+Used to define the Event Completed delegate
 
-> **onTaskStarted:** Used to replace existing process delegate specific for this instance
+<a name='P-Org-Reddragonit-BpmEngine-BusinessProcess-OnEventError'></a>
+### OnEventError `property`
 
-> **onTaskCompleted:** Used to replace existing process delegate specific for this instance
+##### Summary
 
-> **onTaskError:** Used to replace existing process delegate specific for this instance
+Used to define the Event Error delegate
 
-> **onProcessStarted:** Used to replace existing process delegate specific for this instance
+<a name='P-Org-Reddragonit-BpmEngine-BusinessProcess-OnEventStarted'></a>
+### OnEventStarted `property`
 
-> **onProcessCompleted:** Used to replace existing process delegate specific for this instance
+##### Summary
 
-> **onProcessError:** Used to replace existing process delegate specific for this instance
+Used to define the Event Started delegate
 
-> **onSequenceFlowCompleted:** Used to replace existing process delegate specific for this instance
+<a name='P-Org-Reddragonit-BpmEngine-BusinessProcess-OnGatewayCompleted'></a>
+### OnGatewayCompleted `property`
 
-> **onMessageFlowCompleted:** Used to replace existing process delegate specific for this instance
+##### Summary
 
-> **onGatewayStarted:** Used to replace existing process delegate specific for this instance
+Used to define the Gateway Completed delegate
 
-> **onGatewayCompleted:** Used to replace existing process delegate specific for this instance
+<a name='P-Org-Reddragonit-BpmEngine-BusinessProcess-OnGatewayError'></a>
+### OnGatewayError `property`
 
-> **onGatewayError:** Used to replace existing process delegate specific for this instance
+##### Summary
 
-> **onSubProcessStarted:** Used to replace existing process delegate specific for this instance
+Used to define the Gateway Error delegate
 
-> **onSubProcessCompleted:** Used to replace existing process delegate specific for this instance
+<a name='P-Org-Reddragonit-BpmEngine-BusinessProcess-OnGatewayStarted'></a>
+### OnGatewayStarted `property`
 
-> **onSubProcessError:** Used to replace existing process delegate specific for this instance
+##### Summary
 
-> **onStateChange:** Used to replace existing process delegate specific for this instance
+Used to define the Gateway Started delegate
 
-> **onElementAborted:** Used to replace existing process delegate specific for this instance
+<a name='P-Org-Reddragonit-BpmEngine-BusinessProcess-OnMessageFlowCompleted'></a>
+### OnMessageFlowCompleted `property`
 
-> **isEventStartValid:** Used to replace existing process delegate specific for this instance
+##### Summary
 
-> **isProcessStartValid:** Used to replace existing process delegate specific for this instance
+Used to define the Message Flow Complete delegate
 
-> **isFlowValid:** Used to replace existing process delegate specific for this instance
+<a name='P-Org-Reddragonit-BpmEngine-BusinessProcess-OnProcessCompleted'></a>
+### OnProcessCompleted `property`
 
-> **processBusinessRuleTask:** Used to replace existing process delegate specific for this instance
+##### Summary
 
-> **beginManualTask:** Used to replace existing process delegate specific for this instance
+Used to define the Process Completed delegate
 
-> **processRecieveTask:** Used to replace existing process delegate specific for this instance
+<a name='P-Org-Reddragonit-BpmEngine-BusinessProcess-OnProcessError'></a>
+### OnProcessError `property`
 
-> **processScriptTask:** Used to replace existing process delegate specific for this instance
+##### Summary
 
-> **processSendTask:** Used to replace existing process delegate specific for this instance
+Used to define the Process Error delegate
 
-> **processServiceTask:** Used to replace existing process delegate specific for this instance
+<a name='P-Org-Reddragonit-BpmEngine-BusinessProcess-OnProcessStarted'></a>
+### OnProcessStarted `property`
 
-> **processTask:** Used to replace existing process delegate specific for this instance
+##### Summary
 
-> **beginUserTask:** Used to replace existing process delegate specific for this instance
+Used to define the Process Started delegate
 
-> #####Return value
-> an instance of IProcessInstance if successful or null it failed
+<a name='P-Org-Reddragonit-BpmEngine-BusinessProcess-OnSequenceFlowCompleted'></a>
+### OnSequenceFlowCompleted `property`
 
-####Diagram(Org.Reddragonit.BpmEngine.ImageOuputTypes)
-Called to render a PNG image of the process
-> #####Parameters
-> **outputVariables:** Set true to include outputting variables into the image
+##### Summary
 
-> #####Return value
-> A Bitmap containing a rendered image of the process
+Used to define the Sequence Flow Complete delegate
 
-####BeginProcess(System.Collections.Generic.Dictionary{System.String,System.Object},Org.Reddragonit.BpmEngine.LogLine,Org.Reddragonit.BpmEngine.LogException,Org.Reddragonit.BpmEngine.OnElementEvent,Org.Reddragonit.BpmEngine.OnElementEvent,Org.Reddragonit.BpmEngine.OnElementEvent,Org.Reddragonit.BpmEngine.OnElementEvent,Org.Reddragonit.BpmEngine.OnElementEvent,Org.Reddragonit.BpmEngine.OnElementEvent,Org.Reddragonit.BpmEngine.OnProcessEvent,Org.Reddragonit.BpmEngine.OnProcessEvent,Org.Reddragonit.BpmEngine.OnProcessErrorEvent,Org.Reddragonit.BpmEngine.OnFlowComplete,Org.Reddragonit.BpmEngine.OnFlowComplete,Org.Reddragonit.BpmEngine.OnElementEvent,Org.Reddragonit.BpmEngine.OnElementEvent,Org.Reddragonit.BpmEngine.OnElementEvent,Org.Reddragonit.BpmEngine.OnElementEvent,Org.Reddragonit.BpmEngine.OnElementEvent,Org.Reddragonit.BpmEngine.OnElementEvent,Org.Reddragonit.BpmEngine.OnStateChange,Org.Reddragonit.BpmEngine.OnElementAborted,Org.Reddragonit.BpmEngine.IsEventStartValid,Org.Reddragonit.BpmEngine.IsProcessStartValid,Org.Reddragonit.BpmEngine.IsFlowValid,Org.Reddragonit.BpmEngine.ProcessTask,Org.Reddragonit.BpmEngine.StartManualTask,Org.Reddragonit.BpmEngine.ProcessTask,Org.Reddragonit.BpmEngine.ProcessTask,Org.Reddragonit.BpmEngine.ProcessTask,Org.Reddragonit.BpmEngine.ProcessTask,Org.Reddragonit.BpmEngine.ProcessTask,Org.Reddragonit.BpmEngine.StartUserTask,Org.Reddragonit.BpmEngine.LogLevels)
-Called to start and instance of the defined BusinessProcess
-> #####Parameters
-> **pars:** The variables to start the process with
+<a name='P-Org-Reddragonit-BpmEngine-BusinessProcess-OnStateChange'></a>
+### OnStateChange `property`
 
-> **logLine:** Used to replace existing process delegate specific for this instance
+##### Summary
 
-> **logException:** Used to replace existing process delegate specific for this instance
+Used to define the State Change delegate
 
-> **onEventStarted:** Used to replace existing process delegate specific for this instance
+<a name='P-Org-Reddragonit-BpmEngine-BusinessProcess-OnSubProcessCompleted'></a>
+### OnSubProcessCompleted `property`
 
-> **onEventCompleted:** Used to replace existing process delegate specific for this instance
+##### Summary
 
-> **onEventError:** Used to replace existing process delegate specific for this instance
+Used to define the Sub Process Completed delegate
 
-> **onTaskStarted:** Used to replace existing process delegate specific for this instance
+<a name='P-Org-Reddragonit-BpmEngine-BusinessProcess-OnSubProcessError'></a>
+### OnSubProcessError `property`
 
-> **onTaskCompleted:** Used to replace existing process delegate specific for this instance
+##### Summary
 
-> **onTaskError:** Used to replace existing process delegate specific for this instance
+Used to define the Sub Process Error delegate
 
-> **onProcessStarted:** Used to replace existing process delegate specific for this instance
+<a name='P-Org-Reddragonit-BpmEngine-BusinessProcess-OnSubProcessStarted'></a>
+### OnSubProcessStarted `property`
 
-> **onProcessCompleted:** Used to replace existing process delegate specific for this instance
+##### Summary
 
-> **onProcessError:** Used to replace existing process delegate specific for this instance
+Used to define the Sub Process Started delegate
 
-> **onSequenceFlowCompleted:** Used to replace existing process delegate specific for this instance
+<a name='P-Org-Reddragonit-BpmEngine-BusinessProcess-OnTaskCompleted'></a>
+### OnTaskCompleted `property`
 
-> **onMessageFlowCompleted:** Used to replace existing process delegate specific for this instance
+##### Summary
 
-> **onGatewayStarted:** Used to replace existing process delegate specific for this instance
+Used to define the Task Completed delegate
 
-> **onGatewayCompleted:** Used to replace existing process delegate specific for this instance
+<a name='P-Org-Reddragonit-BpmEngine-BusinessProcess-OnTaskError'></a>
+### OnTaskError `property`
 
-> **onGatewayError:** Used to replace existing process delegate specific for this instance
+##### Summary
 
-> **onSubProcessStarted:** Used to replace existing process delegate specific for this instance
+Used to define the Task Error delegate
 
-> **onSubProcessCompleted:** Used to replace existing process delegate specific for this instance
+<a name='P-Org-Reddragonit-BpmEngine-BusinessProcess-OnTaskStarted'></a>
+### OnTaskStarted `property`
 
-> **onSubProcessError:** Used to replace existing process delegate specific for this instance
+##### Summary
 
-> **onStateChange:** Used to replace existing process delegate specific for this instance
+Used to define the Task Started delegate
 
-> **onElementAborted:** Used to replace existing process delegate specific for this instance
+<a name='P-Org-Reddragonit-BpmEngine-BusinessProcess-ProcessBusinessRuleTask'></a>
+### ProcessBusinessRuleTask `property`
 
-> **isEventStartValid:** Used to replace existing process delegate specific for this instance
+##### Summary
 
-> **isProcessStartValid:** Used to replace existing process delegate specific for this instance
+Used to define the Process Business Rule Task delegate
 
-> **isFlowValid:** Used to replace existing process delegate specific for this instance
+<a name='P-Org-Reddragonit-BpmEngine-BusinessProcess-ProcessRecieveTask'></a>
+### ProcessRecieveTask `property`
 
-> **processBusinessRuleTask:** Used to replace existing process delegate specific for this instance
+##### Summary
 
-> **beginManualTask:** Used to replace existing process delegate specific for this instance
+Used to define the Process Recieve Task delegate
 
-> **processRecieveTask:** Used to replace existing process delegate specific for this instance
+<a name='P-Org-Reddragonit-BpmEngine-BusinessProcess-ProcessScriptTask'></a>
+### ProcessScriptTask `property`
 
-> **processScriptTask:** Used to replace existing process delegate specific for this instance
+##### Summary
 
-> **processSendTask:** Used to replace existing process delegate specific for this instance
+Used to define the Process Script Task delegate
 
-> **processServiceTask:** Used to replace existing process delegate specific for this instance
+<a name='P-Org-Reddragonit-BpmEngine-BusinessProcess-ProcessSendTask'></a>
+### ProcessSendTask `property`
 
-> **processTask:** Used to replace existing process delegate specific for this instance
+##### Summary
 
-> **beginUserTask:** Used to replace existing process delegate specific for this instance
+Used to define the Process Send Task delegate
 
-> #####Return value
-> a process instance if the process was successfully started
+<a name='P-Org-Reddragonit-BpmEngine-BusinessProcess-ProcessServiceTask'></a>
+### ProcessServiceTask `property`
 
-####Dispose
+##### Summary
+
+Used to define the Process Service Task delegate
+
+<a name='P-Org-Reddragonit-BpmEngine-BusinessProcess-ProcessTask'></a>
+### ProcessTask `property`
+
+##### Summary
+
+Used to define the Process Task delegate
+
+<a name='P-Org-Reddragonit-BpmEngine-BusinessProcess-State'></a>
+### State `property`
+
+##### Summary
+
+The Process State of the current process
+
+<a name='P-Org-Reddragonit-BpmEngine-BusinessProcess-StateLogLevel'></a>
+### StateLogLevel `property`
+
+##### Summary
+
+The log level to use inside the state document for logging
+
+<a name='M-Org-Reddragonit-BpmEngine-BusinessProcess-Animate-System-Boolean-'></a>
+### Animate(outputVariables) `method`
+
+##### Summary
+
+Called to render an animated version of the process (output in GIF format).  This will animate each step of the process using the current state.
+
+##### Returns
+
+a binary array of data containing the animated GIF
+
+##### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| outputVariables | [System.Boolean](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Boolean 'System.Boolean') | Set true to output the variables into the diagram |
+
+<a name='M-Org-Reddragonit-BpmEngine-BusinessProcess-BeginProcess-Org-Reddragonit-BpmEngine-ProcessVariablesContainer-'></a>
+### BeginProcess(variables) `method`
+
+##### Summary
+
+Called to start this instance of the defined BusinessProcess
+
+##### Returns
+
+true if the process was successfully started
+
+##### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| variables | [Org.Reddragonit.BpmEngine.ProcessVariablesContainer](#T-Org-Reddragonit-BpmEngine-ProcessVariablesContainer 'Org.Reddragonit.BpmEngine.ProcessVariablesContainer') | The variables to start the process with |
+
+<a name='M-Org-Reddragonit-BpmEngine-BusinessProcess-Clone-System-Boolean,System-Boolean-'></a>
+### Clone(includeState,includeDelegates) `method`
+
+##### Summary
+
+Called to clone a new instance of the process.  This would be used for efficincy when executing multiple instances since this will have already read and loaded the definition.
+
+##### Returns
+
+A new instance of the current BusinessProcess with the process defintion already loaded
+
+##### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| includeState | [System.Boolean](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Boolean 'System.Boolean') | Set true to include the current process state |
+| includeDelegates | [System.Boolean](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Boolean 'System.Boolean') | Set true to include all the delegates |
+
+<a name='M-Org-Reddragonit-BpmEngine-BusinessProcess-CompleteManualTask-System-String,Org-Reddragonit-BpmEngine-ProcessVariablesContainer-'></a>
+### CompleteManualTask(taskID,variables) `method`
+
+##### Summary
+
+This function is used to indicate the completion of a Manual Task within the given process instance.
+
+##### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| taskID | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | The ID of the Manual Task element completed. |
+| variables | [Org.Reddragonit.BpmEngine.ProcessVariablesContainer](#T-Org-Reddragonit-BpmEngine-ProcessVariablesContainer 'Org.Reddragonit.BpmEngine.ProcessVariablesContainer') | The variables associated with the completion of the task.  Supplying values here will update the given process variables for the next step, or it can remain empty if there are no changes to be made. |
+
+<a name='M-Org-Reddragonit-BpmEngine-BusinessProcess-CompleteUserTask-System-String,Org-Reddragonit-BpmEngine-ProcessVariablesContainer,System-String-'></a>
+### CompleteUserTask(taskID,variables,completedByID) `method`
+
+##### Summary
+
+This function is used to indicate the completion of a User Task within the given process instance.
+
+##### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| taskID | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | The ID of the User Task element completed. |
+| variables | [Org.Reddragonit.BpmEngine.ProcessVariablesContainer](#T-Org-Reddragonit-BpmEngine-ProcessVariablesContainer 'Org.Reddragonit.BpmEngine.ProcessVariablesContainer') | The variables associated with the completion of the task.  Supplying values here will update the given process variables for the next step, or it can remain empty if there are no changes to be made. |
+| completedByID | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | Optional to specify a User ID that will show up in the state for indicating the user that completed the task. |
+
+<a name='M-Org-Reddragonit-BpmEngine-BusinessProcess-Diagram-System-Boolean-'></a>
+### Diagram(outputVariables) `method`
+
+##### Summary
+
+Called to render a PNG image of the process at its current state
+
+##### Returns
+
+A Bitmap containing a rendered image of the process at its current state
+
+##### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| outputVariables | [System.Boolean](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Boolean 'System.Boolean') | Set true to include outputting variables into the image |
+
+<a name='M-Org-Reddragonit-BpmEngine-BusinessProcess-Dispose'></a>
+### Dispose() `method`
+
+##### Summary
+
 Called to Dispose of the given process instance.
 
-####Equals(System.Object)
+##### Parameters
+
+This method has no parameters.
+
+<a name='M-Org-Reddragonit-BpmEngine-BusinessProcess-Equals-System-Object-'></a>
+### Equals(obj) `method`
+
+##### Summary
+
 Compares a given process instance to this instance to see if they are the same.
-> #####Parameters
-> **obj:** The Business Process instance to compare this one to.
 
-> #####Return value
-> true if they are the same, false if they are not.
+##### Returns
 
-####GetHashCode
+true if they are the same, false if they are not.
+
+##### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| obj | [System.Object](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Object 'System.Object') | The Business Process instance to compare this one to. |
+
+<a name='M-Org-Reddragonit-BpmEngine-BusinessProcess-ErrorManualTask-System-String,System-Exception-'></a>
+### ErrorManualTask(taskID,ex) `method`
+
+##### Summary
+
+This function is used to indicate an error occured completing a Manual Task within the given process instance.
+
+##### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| taskID | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | The ID of the Manual Task element that had the error. |
+| ex | [System.Exception](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Exception 'System.Exception') | The error that occured on the Manual Task. |
+
+<a name='M-Org-Reddragonit-BpmEngine-BusinessProcess-ErrorUserTask-System-String,System-Exception-'></a>
+### ErrorUserTask(taskID,ex) `method`
+
+##### Summary
+
+This function is used to indicate an error occured completing a User Task within the given process instance.
+
+##### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| taskID | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | The ID of the User Task element that had the error. |
+| ex | [System.Exception](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Exception 'System.Exception') | The error that occured on the User Task. |
+
+<a name='M-Org-Reddragonit-BpmEngine-BusinessProcess-GetHashCode'></a>
+### GetHashCode() `method`
+
+##### Summary
+
 Returns the HashCode of the Business Process instance.
-> #####Return value
-> 
-
-##Reddragonit.BpmEngine.OnElementEvent
-            
-This delegate is implemented to get triggered when a process element has been started, completed or errored.
-            
-As it is an event driven delegate, the process will continue on without waiting for the delegate to finish.
-            
-> **element:** The process element that is starting, has completed or has errored.
-
-            
-> **variables:** The process variables being provided to the event when it started,completed or errored.
-
-            
-                public void _OnElementStarted(IStepElement element,IReadonlyVariables variables){
-                    Console.WriteLine("Element {0} inside process {1} has been started with the following variables:",element.id,element.Process.id);
-                    foreach (string key in variables.FullKeys){
-                        Console.WriteLine("\t{0}:{1}",key,variables[key]);
-                    }
-                }
-            
-        
-
-##Reddragonit.BpmEngine.OnElementAborted
-            
-This delegate is implemented to get triggered when a process element has been aborted.
-            
-As it is an event driven delegate, the process will continue on without waiting for the delegate to finish.
-            
-> **element:** The process element that is being aborted.
-
-            
-> **source:** The process element that is causing the abort.
-
-            
-> **variables:** The process variables being provided to the event it is being aborted.
-
-            
-                public void _OnElementAborted(IElement element,IElement source,IReadonlyVariables variables){
-                    Console.WriteLine("Element {0} inside process {1} has been aborted by {2} with the following variables:",element.id,element.Process.id,source.id);
-                    foreach (string key in variables.FullKeys){
-                        Console.WriteLine("\t{0}:{1}",key,variables[key]);
-                    }
-                }
-            
-        
-
-##Reddragonit.BpmEngine.OnProcessEvent
-            
-This delegate is implemented to get triggered when a Process has been started or completed.
-            
-As it is an event driven delegate, the process will continue on without waiting for the delegate to finish.
-            
-> **process:** The Process being started or completed
-
-            
-> **variables:** The process variables at the the time of the Process Start or Completion
-
-            
-                public void _ProcessStarted(IElement process,IReadonlyVariables variables){
-                    Console.WriteLine("Process {0} has been started with the following variables:",process.id);
-                    foreach (string key in variables.FullKeys){
-                        Console.WriteLine("\t{0}:{1}",key,variables[key]);
-                    }
-                }
-            
-        
-
-##Reddragonit.BpmEngine.OnFlowComplete
-            
-This delegate is implemented to get triggered when a process flow has been completed.
-            
-As it is an event driven delegate, the process will continue on without waiting for the delegate to finish.
-            
-> **element:** The process flow that has been completed.
-
-            
-> **variables:** The process variables being provided to the event when it completed.
-
-            
-                public void _OnFlowCompleted(IElement element,IReadonlyVariables variables){
-                    Console.WriteLine("Flow {0} inside process {1} has been started with the following variables:",element.id,element.Process.id);
-                    foreach (string key in variables.FullKeys){
-                        Console.WriteLine("\t{0}:{1}",key,variables[key]);
-                    }
-                }
-            
-        
-
-##Reddragonit.BpmEngine.OnProcessErrorEvent
-            
-This delegate is implemented to get triggered when a Process has an Error
-            
-As it is an event driven delegate, the process will continue on without waiting for the delegate to finish. As well as the variables container will have Error set to the Exception that occured.
-            
-> **process:** The process that the error is contained in
-
-            
-> **sourceElement:** The Process Element that is the source of the error
-
-            
-> **variables:** The process variables at the time of the Error
-
-            
-                public void _ProcessError(IElement process,IElement sourceElement, IReadonlyVariables variables){
-                    Console.WriteLine("Element {0} inside process {1} had the error {2} occur with the following variables:",new object[]{sourceElement.id,process.id,variables.Error.Message});
-                    foreach (string key in variables.FullKeys){
-                        Console.WriteLine("\t{0}:{1}",key,variables[key]);
-                    }
-                }
-            
-        
-
-##Reddragonit.BpmEngine.OnStateChange
-            
-This delegate is implemented to get triggered when the Process State changes. The state may not be usable externally without understanding its structure, however, capturing these events allows for the storage of a process state externally to be brought back in on a process restart.
-            
-> **stateDocument:** The XML Document containing the Process State
-
-            
-                public void _StateChange(XmlDocument stateDocument){
-                    Console.WriteLine("Current Process State: \n{0}",stateDocument.OuterXML);
-                }
-            
-        
-
-##Reddragonit.BpmEngine.IsEventStartValid
-            
-This delegate is implemented to get triggered when determining if an Event Start is valid (i.e. can this event start)
-            
-This delegate is useful when adding additional elements through the extension element that are custom to your code. It will be called with the given starting element that can be checked against additional components to decide if the start event is valid for a process. If valid, return true to initiate the containing process.
-            
-> **Event:** The Start Event that is being checked
-
-            
-> **variables:** The process variables at the time of the check
-
-            
-> 
-            
-            
-            XML:
-            <bpmn:startEvent id="StartEvent_0ikjhwl">
-             <bpmn:extensionElements>
-               <DateRange start="2020-01-01 00:00:00" end="2020-12-31 11:59:59"/>
-             </bpmn:extensionElements>
-             <bpmn:outgoing>SequenceFlow_1kh3jxa</bpmn:outgoing>
-            </bpmn:startEvent>
-            
-            
-            public bool _EventStartValid(IStepElement Event, IVariables variables){
-                if (Event.ExtensionElement != null){
-                    foreach (XmlNode xn in Event.ExtensionElement.SubNodes){
-                        if (xn.NodeType == XmlNodeType.Element)
-                        {
-                            if (xn.Name=="DateRange"){
-                                return DateTime.Now.Ticks >= DateTime.Parse(xn.Attributes["start"].Value) && DateTime.Now.Ticks <= DateTime.Parse(xn.Attributes["end"].Value);
-                            }
-                        }
-                    }
-                }
-                return true;
-            }
-            
-            
-        
-
-##Reddragonit.BpmEngine.IsProcessStartValid
-            
-This delegate is implemented to get triggered when determining if a Process is valid to Start
-            
-This delegate is useful when adding additional elements through the extension element that are custom to your code.It will be called with the given process element that can be checked against additional components to decide if the start is valid for a process. If valid, return true to allow the system to continue to locate a valid start event within that process.
-            
-> **process:** The Process that is being checked
-
-            
-> **variables:** The process variables at the time of the check
-
-            
-> 
-            
-            
-            XML:
-            <bpmn:process id="Process_1" isExecutable="false">
-             ...
-             <bpmn:extensionElements>
-               <DateRange start="2020-01-01 00:00:00" end="2020-12-31 11:59:59"/>
-             </bpmn:extensionElements>
-            </bpmn:process>
-            
-            
-            public bool _ProcessStartValid(IElement process, IVariables variables){
-                if (process.ExtensionElement != null){
-                    foreach (XmlNode xn in process.ExtensionElement.SubNodes){
-                        if (xn.NodeType == XmlNodeType.Element)
-                        {
-                            if (xn.Name=="DateRange"){
-                                return DateTime.Now.Ticks >= DateTime.Parse(xn.Attributes["start"].Value) && DateTime.Now.Ticks <= DateTime.Parse(xn.Attributes["end"].Value);
-                            }
-                        }
-                    }
-                }
-                return true;
-            }
-            
-            
-        
-
-##Reddragonit.BpmEngine.IsFlowValid
-            
-This delegate is implemented to get triggered when determining if a Flow is a valid path
-            
-This delegate is useful when adding additional elements through the extension element that are custom to your code.It will be called with the given flow element that can be checked against additional components to decide if the flow is a valid next step in the process. If valid, return true to allow the system to continue along the supplied flow.
-            
-> **flow:** The process Flow that is being checked
-
-            
-> **variables:** The process variables at the time of the check
-
-            
-> 
-            
-            
-            XML:
-            <bpmn:outgoing>SequenceFlow_1jma3bu
-             <bpmn:extensionElements>
-               <DateRange start="2020-01-01 00:00:00" end="2020-12-31 11:59:59"/>
-             </bpmn:extensionElements>
-            </bpmn:outgoing>
-            
-            
-            public bool _FlowValid(IElement flow, IVariables variables){
-                if (flow.ExtensionElement != null){
-                    foreach (XmlNode xn in flow.ExtensionElement.SubNodes){
-                        if (xn.NodeType == XmlNodeType.Element)
-                        {
-                            if (xn.Name=="DateRange"){
-                                return DateTime.Now.Ticks >= DateTime.Parse(xn.Attributes["start"].Value) && DateTime.Now.Ticks <= DateTime.Parse(xn.Attributes["end"].Value);
-                            }
-                        }
-                    }
-                }
-                return true;
-            }
-            
-            
-        
-
-##Reddragonit.BpmEngine.ProcessTask
-            
-This delegate is implemented to process a Process Task (This can be a Business Rule, Script, Send, Service and Task)
-            
-Use of the bpmn:extension element to add additional components to the Task is recommended in order to implement your own piece of functionality used in handling of a Task.
-            
-> **task:** The Task being processed
-
-            
-            
-            XML:
-            <bpmn:businessRuleTask id="BusinessRule_0ikjhwl">
-             <bpmn:extensionElements>
-               <Analysis outputVariable="averageCost" inputs="Cost" formula="Average"/>
-               <Analysis outputVariable="totalQuantity" inputs="Quantity" formula="Sum"/>
-             </bpmn:extensionElements>
-             <bpmn:outgoing>SequenceFlow_1kh3jxa</bpmn:outgoing>
-            </bpmn:startEvent>
-            
-            
-            public void _ProcessBusinessRuleTask(ITask task)
-                if (task.ExtensionElement != null){
-                    foreach (XmlNode xn in task.ExtensionElement.SubNodes){
-                        if (xn.NodeType == XmlNodeType.Element)
-                        {
-                            if (xn.Name=="Analysis"){
-                                switch(xn.Attributes["formula"].Value){
-                                    case "Average":
-                                        decimal avgSum=0;
-                                        decimal avgCount=0;
-                                        foreach (Hashtable item in task["Items"]){
-                                            if (item.ContainsKey(xn.Attributes["inputs"].Value)){
-                                                avgSum+=(decimal)item[xn.Attributes["inputs"].Value];
-                                                avgCount++;
-                                            }
-                                        }
-                                        task[xn.Attriubtes["outputVariable"].Value] = avgSum/avgCount;
-                                        break;
-                                    case "Sum":
-                                        decimal sum=0;
-                                        foreach (Hashtable item in task["Items"]){
-                                            if (item.ContainsKey(xn.Attributes["inputs"].Value)){
-                                                sum+=(decimal)item[xn.Attributes["inputs"].Value];
-                                            }
-                                        }
-                                        task[xn.Attriubtes["outputVariable"].Value] = sum;
-                                        break;
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-            
-            
-        
-
-##Reddragonit.BpmEngine.StartManualTask
-            
-This delegate is implemented to start a Manual Task
-            
-Use of the bpmn:extension element to add additional components to the Task is recommended in order to implement your own piece of functionality used in handling of a Task.
-            
-> **task:** The Task being started
-
-            
-            
-            XML:
-            <bpmn:manualTask id="ManualTask_0ikjhwl">
-             <bpmn:extensionElements>
-               <Question prompt="What is the answer to the life, universe and everything" answer_property="answer"/>
-             </bpmn:extensionElements>
-             <bpmn:outgoing>SequenceFlow_1kh3jxa</bpmn:outgoing>
-            </bpmn:startEvent>
-            
-            
-            public void _ProcessManualTask(IManualTask task)
-                if (task.ExtensionElement != null){
-                    foreach (XmlNode xn in task.ExtensionElement.SubNodes){
-                        if (xn.NodeType == XmlNodeType.Element)
-                        {
-                            if (xn.Name=="Question"){
-                                Console.WriteLine(string.format("{0}?",xn.Attributes["prompt"].Value));
-                                task[xn.Attributes["answer_property"].Value] = Console.ReadLine();
-                            }
-                        }
-                    }
-                }
-                task.MarkComplete();
-            }
-            
-            
-        
-
-##Reddragonit.BpmEngine.StartUserTask
-            
-This delegate is implemented to start a User Task
-            
-Use of the bpmn:extension element to add additional components to the Task is recommended in order to implement your own piece of functionality used in handling of a Task.
-            
-> **task:** The Task being started
-
-            
-            
-            XML:
-            <bpmn:userTask id="UserTask_0ikjhwl">
-             <bpmn:extensionElements>
-               <Question prompt="What is the answer to the life, universe and everything" answer_property="answer"/>
-             </bpmn:extensionElements>
-             <bpmn:outgoing>SequenceFlow_1kh3jxa</bpmn:outgoing>
-            </bpmn:startEvent>
-            
-            
-            public void _ProcessUserTask(IUserTask task)
-                if (task.ExtensionElement != null){
-                    foreach (XmlNode xn in task.ExtensionElement.SubNodes){
-                        if (xn.NodeType == XmlNodeType.Element)
-                        {
-                            if (xn.Name=="Question"){
-                                Console.WriteLine(string.format("{0}?",xn.Attributes["prompt"].Value));
-                                task[xn.Attributes["answer_property"].Value] = Console.ReadLine();
-                                Console.WriteLine("Who Are You?");
-                                task.UserID = Console.ReadLine();
-                            }
-                        }
-                    }
-                }
-                task.MarkComplete();
-            }
-            
-            
-        
-
-##Reddragonit.BpmEngine.LogLine
-            
-This delegate is implemented to be called when a Log Line Entry is made by a process. This can be used to log items externally, to a file, database, or logging engine implemented outside of the library.
-            
-> **callingElement:** The Process Element Calling the Log Line (may be null)
-
-            
-> **assembly:** The AssemblyName for the source of the line
-
-            
-> **fileName:** The source file name for the log entry
-
-            
-> **lineNumber:** The source line number for the log entry
-
-            
-> **level:** The log level for the entry
-
-            
-> **timestamp:** The timestamp of when the log entry occured
-
-            
-> **message:** The log entry
-
-        
-
-##Reddragonit.BpmEngine.LogException
-            
-This delegate is implemented to be called when a Log Exception is made by a process. This can be used to log exceptions externally, to a file, database, or logging engine implemented outside of the library.
-            
-> **callingElement:** The Process Element Calling the Log Exception (may be null)
-
-            
-> **assembly:** The AssemblyName for the source of the exception
-
-            
-> **fileName:** The source file name for the exception
-
-            
-> **lineNumber:** The source line number for the exception
-
-            
-> **timestamp:** The timestamp of when the exception occured
-
-            
-> **exception:** The exception that occured
-
-        
-
-##Reddragonit.BpmEngine.Drawing.GifEncoder
-            
-Cloned from https://raw.githubusercontent.com/DataDink/Bumpkit/master/BumpKit/BumpKit/GifEncoder.cs Encodes multiple images as an animated gif to a stream. ALWAYS ALWAYS ALWAYS wire this up in a using block Disposing the encoder will complete the file. Uses default .net GIF encoding and adds animation headers.
-        
-###Methods
-
-
-####Constructor
-Encodes multiple images as an animated gif to a stream. ALWAYS ALWAYS ALWAYS wire this in a using block Disposing the encoder will complete the file. Uses default .net GIF encoding and adds animation headers.
-> #####Parameters
-> **stream:** The stream that will be written to.
-
-
-####AddFrame(Org.Reddragonit.BpmEngine.Drawing.GifEncoder.sFramePart[])
-Adds a frame to this animation.
-> #####Parameters
-> **img:** The image to add
-
-
-##Reddragonit.BpmEngine.LogLevels
-            
-This enumartor is used to specify the level of logging a process will log within its state. It is also used to specify the log level messages recieved through the log line delegate are applied to.
-        
-###Fields
-
-####None
-No Logging
-####Fatal
-Fatal messages only
-####Error
-Error and Fatal messages only
-####Info
-Informational, Error and Fatal messages
-####Debug
-Debug messages, this will log the most information and will log all other levels.
-
-##Reddragonit.BpmEngine.ImageOuputTypes
-            
-This enumartor is used to specify the format of the diagram image to output
-        
-###Fields
-
-####Jpeg
-JPEG
-####Png
-PNG
-####Bmp
-Bitmap
-
-##Reddragonit.BpmEngine.InvalidProcessDefinitionException
-            
-This Exception gets thrown on the loading of a Process Definition inside a BusinessProcess class when the definition is found to be invalid.
-        
-###Properties
-
-####ProcessExceptions
-The Exception(s) thrown during the validation process.
-
-##Reddragonit.BpmEngine.MissingAttributeException
-            
-This Exception is thrown when a required attribute is missing from an Element found within the definition
-        
-
-##Reddragonit.BpmEngine.InvalidAttributeValueException
-            
-This Exception is thrown when an attribute value is not valid on an Element found within the definition
-        
-
-##Reddragonit.BpmEngine.InvalidElementException
-            
-This Exception is thrown when an Element found within the definition is not valid
-        
-
-##Reddragonit.BpmEngine.NotSuspendedException
-            
-This Exception is thrown when a Business Process is told to Resume but is not Suspended
-        
-
-##Reddragonit.BpmEngine.Interfaces.IElement
-            
-This interface is the parent interface for ALL process elements (which are XML nodes)
-        
-###Properties
-
-####id
-The unique ID of the element from the process
-####SubNodes
-The child XMLNodes from the process element
-####Item(System.String)
-This is called to get an attribute value from the process element The name of the attribute
-####ExtensionElement
-The extensions element if it exists. This element is what is used in BPMN 2.0 to house additional components outside of the definition that woudl allow you to extend the definition beyond the business process diagraming and into more of a realm for building it. Such as Script and Condition elements that this library implements.
-###Methods
-
-
-####Debug(System.String)
-Called to log a debug level message
-> #####Parameters
-> **message:** The string message
-
-
-####Debug(System.String,System.Object[])
-Called to log a debug level message
-> #####Parameters
-> **message:** The string formatted message
-
-> **args:** The arguments to be fed into a string format call agains the message
-
-
-####Info(System.String)
-Called to log an info level message
-> #####Parameters
-> **message:** The string message
-
-
-####Info(System.String,System.Object[])
-Called to log an info level message
-> #####Parameters
-> **message:** The string formatted message
-
-> **args:** The arguments to be fed into a string format call agains the message
-
-
-####Error(System.String)
-Called to log an error level message
-> #####Parameters
-> **message:** The string message
-
-
-####Error(System.String,System.Object[])
-Called to log an error level message
-> #####Parameters
-> **message:** The string formatted message
-
-> **args:** The arguments to be fed into a string format call agains the message
-
-
-####Fatal(System.String)
-Called to log a fatal level message
-> #####Parameters
-> **message:** The string message
-
-
-####Fatal(System.String,System.Object[])
-Called to log a fatal level message
-> #####Parameters
-> **message:** The string formatted message
-
-> **args:** The arguments to be fed into a string format call agains the message
-
-
-####Exception(System.Exception)
-Called to log an exception
-> #####Parameters
-> **exception:** The Exception that occured
-
-> #####Return value
-> The exception that was passed as an arguement to allow for throwing
-
-##Reddragonit.BpmEngine.Interfaces.IProcessInstance
-            
-This interface defines a running instance of a Business Process and will have its own Unique ID. It contains its own state defining the state of this instance.
-        
-###Properties
-
-####Document
-The XML Document that was supplied to the constructor containing the BPMN 2.0 definition
-####CurrentState
-The Process State of this instance
-####StateLogLevel
-The log level to use inside the state document for logging
-####Item(System.String)
-This is used to access the values of the process runtime and definition constants The name of the variable The value of the variable
-####Keys
-Called to obtain the names of all process runtime and definition constants
-###Methods
-
-
-####Resume
-Called to Resume a suspended process. Will fail if the process is not currently suspended.
-
-####Diagram(System.Boolean,Org.Reddragonit.BpmEngine.ImageOuputTypes)
-Called to render a PNG image of the process at its current state
-> #####Parameters
-> **outputVariables:** Set true to include outputting variables into the image
-
-> **type:** The image format to encode the diagram in
-
-> #####Return value
-> A Bitmap containing a rendered image of the process at its current state
-
-####Animate(System.Boolean)
-Called to render an animated version of the process (output in GIF format). This will animate each step of the process using the current state.
-> #####Parameters
-> **outputVariables:** Set true to output the variables into the diagram
-
-> #####Return value
-> a binary array of data containing the animated GIF
-
-####Suspend
-Called to suspend this instance
-
-####WaitForCompletion
+
+##### Returns
+
+
+
+##### Parameters
+
+This method has no parameters.
+
+<a name='M-Org-Reddragonit-BpmEngine-BusinessProcess-LoadState-System-Xml-XmlDocument-'></a>
+### LoadState(doc) `method`
+
+##### Summary
+
+Called to load the process state from an XmlDocument
+
+##### Returns
+
+true if succeeded or false if failed
+
+##### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| doc | [System.Xml.XmlDocument](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Xml.XmlDocument 'System.Xml.XmlDocument') | The process state document |
+
+<a name='M-Org-Reddragonit-BpmEngine-BusinessProcess-LoadState-System-Xml-XmlDocument,System-Boolean-'></a>
+### LoadState(doc,autoResume) `method`
+
+##### Summary
+
+Called to load the process state from an XmlDocument
+
+##### Returns
+
+true if successed or false if failed
+
+##### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| doc | [System.Xml.XmlDocument](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Xml.XmlDocument 'System.Xml.XmlDocument') | The process state document |
+| autoResume | [System.Boolean](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Boolean 'System.Boolean') | set true if the process was suspended and needs to resume once loaded |
+
+<a name='M-Org-Reddragonit-BpmEngine-BusinessProcess-Resume'></a>
+### Resume() `method`
+
+##### Summary
+
+Called to Resume a suspended process.  Will fail if the process is not currently suspended.
+
+##### Parameters
+
+This method has no parameters.
+
+<a name='M-Org-Reddragonit-BpmEngine-BusinessProcess-Suspend'></a>
+### Suspend() `method`
+
+##### Summary
+
+Called to suspend a running process
+
+##### Parameters
+
+This method has no parameters.
+
+<a name='M-Org-Reddragonit-BpmEngine-BusinessProcess-WaitForCompletion'></a>
+### WaitForCompletion() `method`
+
+##### Summary
+
 Used to lock a Thread into waiting for the process to complete
-> #####Return value
-> the result of calling WaitOne on the Process Complete manual reset event
 
-####WaitForCompletion(System.Int32)
+##### Returns
+
+the result of calling WaitOne on the Process Complete manual reset event
+
+##### Parameters
+
+This method has no parameters.
+
+<a name='M-Org-Reddragonit-BpmEngine-BusinessProcess-WaitForCompletion-System-Int32-'></a>
+### WaitForCompletion(millisecondsTimeout) `method`
+
+##### Summary
+
 Used to lock a Thread into waiting for the process to complete including a timeout
-> #####Parameters
-> **millisecondsTimeout:** The timeout for the process to complete
 
-> #####Return value
-> the result of calling WaitOne(millisecondsTimeout) on the Process Complete manual reset event
+##### Returns
 
-####WaitForCompletion(System.TimeSpan)
+the result of calling WaitOne(millisecondsTimeout) on the Process Complete manual reset event
+
+##### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| millisecondsTimeout | [System.Int32](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Int32 'System.Int32') | The timeout for the process to complete |
+
+<a name='M-Org-Reddragonit-BpmEngine-BusinessProcess-WaitForCompletion-System-TimeSpan-'></a>
+### WaitForCompletion(timeout) `method`
+
+##### Summary
+
 Used to lock a Thread into waiting for the process to complete including a timeout
-> #####Parameters
-> **timeout:** The timeout for the process to complete
 
-> #####Return value
-> the result of calling WaitOne(timeout) on the Process Complete manual reset event
+##### Returns
 
-####WaitForCompletion(System.Int32,System.Boolean)
+the result of calling WaitOne(timeout) on the Process Complete manual reset event
+
+##### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| timeout | [System.TimeSpan](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.TimeSpan 'System.TimeSpan') | The timeout for the process to complete |
+
+<a name='M-Org-Reddragonit-BpmEngine-BusinessProcess-WaitForCompletion-System-Int32,System-Boolean-'></a>
+### WaitForCompletion(millisecondsTimeout,exitContext) `method`
+
+##### Summary
+
 Used to lock a Thread into waiting for the process to complete including a timeout and exit context
-> #####Parameters
-> **millisecondsTimeout:** The timeout for the process to complete
 
-> **exitContext:** The exitContext variable
+##### Returns
 
-> #####Return value
-> the result of calling WaitOne(millisecondsTimeout,exitContext) on the Process Complete manual reset event
+the result of calling WaitOne(millisecondsTimeout,exitContext) on the Process Complete manual reset event
 
-####WaitForCompletion(System.TimeSpan,System.Boolean)
+##### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| millisecondsTimeout | [System.Int32](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Int32 'System.Int32') | The timeout for the process to complete |
+| exitContext | [System.Boolean](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Boolean 'System.Boolean') | The exitContext variable |
+
+<a name='M-Org-Reddragonit-BpmEngine-BusinessProcess-WaitForCompletion-System-TimeSpan,System-Boolean-'></a>
+### WaitForCompletion(timeout,exitContext) `method`
+
+##### Summary
+
 Used to lock a Thread into waiting for the process to complete including a timeout and exit context
-> #####Parameters
-> **timeout:** The timeout for the process to complete
 
-> **exitContext:** The exitContext variable
+##### Returns
 
-> #####Return value
-> the result of calling WaitOne(timeout,exitContext) on the Process Complete manual reset event
+the result of calling WaitOne(timeout,exitContext) on the Process Complete manual reset event
 
-####GetUserTask(System.String)
-Used to get an Active User Task by supplying the task ID
-> #####Parameters
-> **taskID:** The id of the task to load
+##### Parameters
 
-> #####Return value
-> The User task specified from the business process. If it cannot be found or the Task is not waiting it will return null.
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| timeout | [System.TimeSpan](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.TimeSpan 'System.TimeSpan') | The timeout for the process to complete |
+| exitContext | [System.Boolean](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Boolean 'System.Boolean') | The exitContext variable |
 
-####GetManualTask(System.String)
-Used to get an Active Manual Task by supplying the task ID
-> #####Parameters
-> **taskID:** The id of the task to load
+<a name='T-Org-Reddragonit-BpmEngine-CompleteManualTask'></a>
+## CompleteManualTask `type`
 
-> #####Return value
-> The User task specified from the business process. If it cannot be found or the Task is not waiting it will return null.
+##### Namespace
 
-##Reddragonit.BpmEngine.Interfaces.IReadonlyVariables
-            
-This interface defines a Read Only version of the process variables container. These are using in event delegates as the process variables cannot be changed by events.
-        
-###Properties
+Org.Reddragonit.BpmEngine
 
-####Item(System.String)
-Called to get the value of a process variable The name of the process variable The value of the variable or null if not found
-####Keys
-Called to get a list of all process variable names available
-####Error
-The error that occured, assuming this was passed to an error event delgate this will have a value
+##### Summary
 
-##Reddragonit.BpmEngine.Interfaces.IStepElement
-            
-This interface implements Step Elements in a process. These are elements that are containg both within a Process and a Lane and have properties to access those objects.
-        
-###Properties
+This delegate is called when a Manual Task has been completed.  This is supplied by the delegate call BeginManualTask.  Alternatively, to complete a manual task, you can also call BusinessProcess.CompleteManualTask.  Either option will complete the manual task with the supplied variables
+and allow the process to continue, however using the delegate means you must maintain the delegate reference for completing the task.
 
-####Process
-The process containing this element
-####SubProcess
-The SubProcess containing this element, if the element is within a subprocess
-####Lane
+##### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| taskID | [T:Org.Reddragonit.BpmEngine.CompleteManualTask](#T-T-Org-Reddragonit-BpmEngine-CompleteManualTask 'T:Org.Reddragonit.BpmEngine.CompleteManualTask') | The ID of the manual task being completed |
+
+<a name='T-Org-Reddragonit-BpmEngine-CompleteUserTask'></a>
+## CompleteUserTask `type`
+
+##### Namespace
+
+Org.Reddragonit.BpmEngine
+
+##### Summary
+
+This delegate is called when a User Task has been completed.  This is supplied by the delegate call BeginUserTask.  Alternatively, to complete a manual task, you can also call BusinessProcess.CompleteUserTask.  Either option will complete the manual task with the supplied variables
+and allow the process to continue, however using the delegate means you must maintain the delegate reference for completing the task.
+
+##### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| taskID | [T:Org.Reddragonit.BpmEngine.CompleteUserTask](#T-T-Org-Reddragonit-BpmEngine-CompleteUserTask 'T:Org.Reddragonit.BpmEngine.CompleteUserTask') | The ID of the task completed |
+
+<a name='T-Org-Reddragonit-BpmEngine-ErrorManualTask'></a>
+## ErrorManualTask `type`
+
+##### Namespace
+
+Org.Reddragonit.BpmEngine
+
+##### Summary
+
+This delegate is called when a Manual Task has been errored.  This is supplied by the delegate call BeginManualTask.  Alternatively, to complete a manual task, you can also call BusinessProcess.ErrorManualTask.  Either option will generate an error on the manual task with the supplied Exception
+and allow the process to perform whatever functionality has been setup for an error, however using the delegate means you must maintain the delegate reference for erroring the task.
+
+##### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| taskID | [T:Org.Reddragonit.BpmEngine.ErrorManualTask](#T-T-Org-Reddragonit-BpmEngine-ErrorManualTask 'T:Org.Reddragonit.BpmEngine.ErrorManualTask') | The ID of the manual task that had an error |
+
+<a name='T-Org-Reddragonit-BpmEngine-ErrorUserTask'></a>
+## ErrorUserTask `type`
+
+##### Namespace
+
+Org.Reddragonit.BpmEngine
+
+##### Summary
+
+This delegate is called when a User Task has an error.  This is supplied by the delegate call BeginUserTask.  Alternatively, to complete a manual task, you can also call BusinessProcess.ErrorUserTask.  Either option will generate an error on the manual task with the supplied Exception
+and allow the process to perform whatever functionality has been setup for an error, however using the delegate means you must maintain the delegate reference for erroring the task.
+
+##### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| taskID | [T:Org.Reddragonit.BpmEngine.ErrorUserTask](#T-T-Org-Reddragonit-BpmEngine-ErrorUserTask 'T:Org.Reddragonit.BpmEngine.ErrorUserTask') | The ID of the task errored |
+
+<a name='T-Org-Reddragonit-BpmEngine-Drawing-GifEncoder'></a>
+## GifEncoder `type`
+
+##### Namespace
+
+Org.Reddragonit.BpmEngine.Drawing
+
+##### Summary
+
+Cloned from https://raw.githubusercontent.com/DataDink/Bumpkit/master/BumpKit/BumpKit/GifEncoder.cs
+Encodes multiple images as an animated gif to a stream. 
+ALWAYS ALWAYS ALWAYS wire this up   in a using block 
+Disposing the encoder will complete the file. 
+Uses default .net GIF encoding and adds animation headers.
+
+<a name='M-Org-Reddragonit-BpmEngine-Drawing-GifEncoder-#ctor-System-IO-Stream-'></a>
+### #ctor(stream) `constructor`
+
+##### Summary
+
+Encodes multiple images as an animated gif to a stream. 
+ALWAYS ALWAYS ALWAYS wire this in a using block 
+Disposing the encoder will complete the file. 
+Uses default .net GIF encoding and adds animation headers.
+
+##### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| stream | [System.IO.Stream](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.IO.Stream 'System.IO.Stream') | The stream that will be written to. |
+
+<a name='M-Org-Reddragonit-BpmEngine-Drawing-GifEncoder-AddFrame-System-Drawing-Image-'></a>
+### AddFrame(img) `method`
+
+##### Summary
+
+Adds a frame to this animation.
+
+##### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| img | [System.Drawing.Image](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Drawing.Image 'System.Drawing.Image') | The image to add |
+
+<a name='T-Org-Reddragonit-BpmEngine-Interfaces-IElement'></a>
+## IElement `type`
+
+##### Namespace
+
+Org.Reddragonit.BpmEngine.Interfaces
+
+##### Summary
+
+This interface is the parent interface for ALL process elements (which are XML nodes)
+
+<a name='P-Org-Reddragonit-BpmEngine-Interfaces-IElement-ExtensionElement'></a>
+### ExtensionElement `property`
+
+##### Summary
+
+The extensions element if it exists.  This element is what is used in BPMN 2.0 to house additional components outside of the definition that 
+woudl allow you to extend the definition beyond the business process diagraming and into more of a realm for building it.  Such as Script and Condition 
+elements that this library implements.
+
+<a name='P-Org-Reddragonit-BpmEngine-Interfaces-IElement-Item-System-String-'></a>
+### Item `property`
+
+##### Summary
+
+This is called to get an attribute value from the process element
+
+##### Returns
+
+
+
+##### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| attributeName | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | The name of the attribute |
+
+<a name='P-Org-Reddragonit-BpmEngine-Interfaces-IElement-SubNodes'></a>
+### SubNodes `property`
+
+##### Summary
+
+The child XMLNodes from the process element
+
+<a name='P-Org-Reddragonit-BpmEngine-Interfaces-IElement-id'></a>
+### id `property`
+
+##### Summary
+
+The unique ID of the element from the process
+
+<a name='T-Org-Reddragonit-BpmEngine-Interfaces-IStepElement'></a>
+## IStepElement `type`
+
+##### Namespace
+
+Org.Reddragonit.BpmEngine.Interfaces
+
+##### Summary
+
+This interface implements Step Elements in a process.  These are elements that are containg both within a Process and a Lane and 
+have properties to access those objects.
+
+<a name='P-Org-Reddragonit-BpmEngine-Interfaces-IStepElement-Lane'></a>
+### Lane `property`
+
+##### Summary
+
 The Lane within the process containing this element
 
-##Reddragonit.BpmEngine.Interfaces.IVariables
-            
-This interface defines a container to house the process variables and allows for editing of those variables.
-        
-###Properties
+<a name='P-Org-Reddragonit-BpmEngine-Interfaces-IStepElement-Process'></a>
+### Process `property`
 
-####Item(System.String)
-Called to get or set the value of a process variable The name of the process variable The value of the process variable or null if not found
-####Keys
-Called to get a list of all process variable names available
-####FullKeys
-Called to get a list of all process variable names available, including process definition constants and runtime constants
+##### Summary
 
-##Reddragonit.BpmEngine.MT19937
-            
+The process containing this element
+
+<a name='T-Org-Reddragonit-BpmEngine-InvalidAttributeValueException'></a>
+## InvalidAttributeValueException `type`
+
+##### Namespace
+
+Org.Reddragonit.BpmEngine
+
+##### Summary
+
+This Exception is thrown when an attribute value is not valid on an Element found within the definition
+
+<a name='T-Org-Reddragonit-BpmEngine-InvalidElementException'></a>
+## InvalidElementException `type`
+
+##### Namespace
+
+Org.Reddragonit.BpmEngine
+
+##### Summary
+
+This Exception is thrown when an Element found within the definition is not valid
+
+<a name='T-Org-Reddragonit-BpmEngine-InvalidProcessDefinitionException'></a>
+## InvalidProcessDefinitionException `type`
+
+##### Namespace
+
+Org.Reddragonit.BpmEngine
+
+##### Summary
+
+This Exception gets thrown on the loading of a Process Definition inside a BusinessProcess class when the definition is found to be invalid.
+
+<a name='P-Org-Reddragonit-BpmEngine-InvalidProcessDefinitionException-ProcessExceptions'></a>
+### ProcessExceptions `property`
+
+##### Summary
+
+The Exception(s) thrown during the validation process.
+
+<a name='T-Org-Reddragonit-BpmEngine-IsEventStartValid'></a>
+## IsEventStartValid `type`
+
+##### Namespace
+
+Org.Reddragonit.BpmEngine
+
+##### Summary
+
+This delegate is implemented to get triggered when determining if an Event Start is valid (i.e. can this event start)
+
+##### Returns
+
+
+
+##### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| Event | [T:Org.Reddragonit.BpmEngine.IsEventStartValid](#T-T-Org-Reddragonit-BpmEngine-IsEventStartValid 'T:Org.Reddragonit.BpmEngine.IsEventStartValid') | The Start Event that is being checked |
+
+##### Example
+
+XML:
+<bpmn:startEvent id="StartEvent_0ikjhwl">
+ <bpmn:extensionElements>
+   <DateRange start="2020-01-01 00:00:00" end="2020-12-31 11:59:59"/>
+ </bpmn:extensionElements>
+ <bpmn:outgoing>SequenceFlow_1kh3jxa</bpmn:outgoing>
+</bpmn:startEvent>
+
+public bool _EventStartValid(IStepElement Event, ProcessVariablesContainer variables){
+    if (Event.ExtensionElement != null){
+        foreach (XmlNode xn in Event.ExtensionElement.SubNodes){
+if (xn.NodeType == XmlNodeType.Element)
+{
+    if (xn.Name=="DateRange"){
+        return DateTime.Now.Ticks >= DateTime.Parse(xn.Attributes["start"].Value) && DateTime.Now.Ticks <= DateTime.Parse(xn.Attributes["end"].Value);
+    }
+}
+        }
+    }
+    return true;
+}
+
+##### Remarks
+
+This delegate is useful when adding additional elements through the extension element that are custom to your code.  It will be called with the given starting element that can be checked against additional components to decide if the start event is valid for a process.
+If valid, return true to initiate the containing process.
+
+<a name='T-Org-Reddragonit-BpmEngine-IsFlowValid'></a>
+## IsFlowValid `type`
+
+##### Namespace
+
+Org.Reddragonit.BpmEngine
+
+##### Summary
+
+This delegate is implemented to get triggered when determining if a Flow is a valid path
+
+##### Returns
+
+
+
+##### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| flow | [T:Org.Reddragonit.BpmEngine.IsFlowValid](#T-T-Org-Reddragonit-BpmEngine-IsFlowValid 'T:Org.Reddragonit.BpmEngine.IsFlowValid') | The process Flow that is being checked |
+
+##### Example
+
+XML:
+<bpmn:outgoing>SequenceFlow_1jma3bu
+ <bpmn:extensionElements>
+   <DateRange start="2020-01-01 00:00:00" end="2020-12-31 11:59:59"/>
+ </bpmn:extensionElements>
+</bpmn:outgoing>
+
+public bool _FlowValid(IElement flow, ProcessVariablesContainer variables){
+    if (flow.ExtensionElement != null){
+        foreach (XmlNode xn in flow.ExtensionElement.SubNodes){
+if (xn.NodeType == XmlNodeType.Element)
+{
+    if (xn.Name=="DateRange"){
+        return DateTime.Now.Ticks >= DateTime.Parse(xn.Attributes["start"].Value) && DateTime.Now.Ticks <= DateTime.Parse(xn.Attributes["end"].Value);
+    }
+}
+        }
+    }
+    return true;
+}
+
+##### Remarks
+
+This delegate is useful when adding additional elements through the extension element that are custom to your code.It will be called with the given flow element that can be checked against additional components to decide if the flow is a valid next step in the process.
+If valid, return true to allow the system to continue along the supplied flow.
+
+<a name='T-Org-Reddragonit-BpmEngine-IsProcessStartValid'></a>
+## IsProcessStartValid `type`
+
+##### Namespace
+
+Org.Reddragonit.BpmEngine
+
+##### Summary
+
+This delegate is implemented to get triggered when determining if a Process is valid to Start
+
+##### Returns
+
+
+
+##### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| process | [T:Org.Reddragonit.BpmEngine.IsProcessStartValid](#T-T-Org-Reddragonit-BpmEngine-IsProcessStartValid 'T:Org.Reddragonit.BpmEngine.IsProcessStartValid') | The Process that is being checked |
+
+##### Example
+
+XML:
+<bpmn:process id="Process_1" isExecutable="false">
+ ...
+ <bpmn:extensionElements>
+   <DateRange start="2020-01-01 00:00:00" end="2020-12-31 11:59:59"/>
+ </bpmn:extensionElements>
+</bpmn:process>
+
+public bool _ProcessStartValid(IElement process, ProcessVariablesContainer variables){
+    if (process.ExtensionElement != null){
+        foreach (XmlNode xn in process.ExtensionElement.SubNodes){
+if (xn.NodeType == XmlNodeType.Element)
+{
+    if (xn.Name=="DateRange"){
+        return DateTime.Now.Ticks >= DateTime.Parse(xn.Attributes["start"].Value) && DateTime.Now.Ticks <= DateTime.Parse(xn.Attributes["end"].Value);
+    }
+}
+        }
+    }
+    return true;
+}
+
+##### Remarks
+
+This delegate is useful when adding additional elements through the extension element that are custom to your code.It will be called with the given process element that can be checked against additional components to decide if the start is valid for a process.
+If valid, return true to allow the system to continue to locate a valid start event within that process.
+
+<a name='T-Org-Reddragonit-BpmEngine-LogException'></a>
+## LogException `type`
+
+##### Namespace
+
+Org.Reddragonit.BpmEngine
+
+##### Summary
+
+This delegate is implemented to be called when a Log Exception is made by a process.  This can be used to log exceptions externally, to a file, database, or logging engine implemented outside of the library.
+
+##### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| assembly | [T:Org.Reddragonit.BpmEngine.LogException](#T-T-Org-Reddragonit-BpmEngine-LogException 'T:Org.Reddragonit.BpmEngine.LogException') | The AssemblyName for the source of the exception |
+
+<a name='T-Org-Reddragonit-BpmEngine-LogLevels'></a>
+## LogLevels `type`
+
+##### Namespace
+
+Org.Reddragonit.BpmEngine
+
+##### Summary
+
+This enumartor is used to specify the level of logging a process will log within its state.  It is also used to specify the log level messages recieved through the log line delegate are applied to.
+
+<a name='F-Org-Reddragonit-BpmEngine-LogLevels-Debug'></a>
+### Debug `constants`
+
+##### Summary
+
+Debug messages, this will log the most information and will log all other levels.
+
+<a name='F-Org-Reddragonit-BpmEngine-LogLevels-Error'></a>
+### Error `constants`
+
+##### Summary
+
+Error and Fatal messages only
+
+<a name='F-Org-Reddragonit-BpmEngine-LogLevels-Fatal'></a>
+### Fatal `constants`
+
+##### Summary
+
+Fatal messages only
+
+<a name='F-Org-Reddragonit-BpmEngine-LogLevels-Info'></a>
+### Info `constants`
+
+##### Summary
+
+Informational, Error and Fatal messages
+
+<a name='F-Org-Reddragonit-BpmEngine-LogLevels-None'></a>
+### None `constants`
+
+##### Summary
+
+No Logging
+
+<a name='T-Org-Reddragonit-BpmEngine-LogLine'></a>
+## LogLine `type`
+
+##### Namespace
+
+Org.Reddragonit.BpmEngine
+
+##### Summary
+
+This delegate is implemented to be called when a Log Line Entry is made by a process.  This can be used to log items externally, to a file, database, or logging engine implemented outside of the library.
+
+##### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| assembly | [T:Org.Reddragonit.BpmEngine.LogLine](#T-T-Org-Reddragonit-BpmEngine-LogLine 'T:Org.Reddragonit.BpmEngine.LogLine') | The AssemblyName for the source of the line |
+
+<a name='T-Org-Reddragonit-BpmEngine-MT19937'></a>
+## MT19937 `type`
+
+##### Namespace
+
+Org.Reddragonit.BpmEngine
+
+##### Summary
+
 Generates pseudo-random numbers using the Mersenne Twister algorithm.
-            
-See http://www.math.sci.hiroshima-u.ac.jp/~m-mat/MT/emt.html for details on the algorithm.
-        
-###Methods
 
+##### Remarks
 
-####Constructor
+See for details
+on the algorithm.
+
+<a name='M-Org-Reddragonit-BpmEngine-MT19937-#ctor-System-Int32-'></a>
+### #ctor(seed) `constructor`
+
+##### Summary
+
 Creates a new pseudo-random number generator with a given seed.
-> #####Parameters
-> **seed:** A value to use as a seed.
 
+##### Parameters
 
-####Constructor
-new (). is used for the seed.
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| seed | [System.Int32](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Int32 'System.Int32') | A value to use as a seed. |
+
+<a name='M-Org-Reddragonit-BpmEngine-MT19937-#ctor'></a>
+### #ctor() `constructor`
+
+##### Summary
+
 Creates a new pseudo-random number generator with a default seed.
 
-####Constructor
+##### Parameters
+
+This constructor has no parameters.
+
+##### Remarks
+
+`new ().` 
+is used for the seed.
+
+<a name='M-Org-Reddragonit-BpmEngine-MT19937-#ctor-System-Int32[]-'></a>
+### #ctor(initKey) `constructor`
+
+##### Summary
+
 Creates a pseudo-random number generator initialized with the given array.
-> #####Parameters
-> **initKey:** The array for initializing keys.
 
+##### Parameters
 
-####NextUInt32
-Returns the next pseudo-random .
-> #####Return value
-> A pseudo-random value.
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| initKey | [System.Int32[]](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Int32[] 'System.Int32[]') | The array for initializing keys. |
 
-####NextUInt32(System.UInt32)
-Returns the next pseudo-random up to .
-> #####Parameters
-> **maxValue:** The maximum value of the pseudo-random number to create.
+<a name='M-Org-Reddragonit-BpmEngine-MT19937-GenerateUInt32'></a>
+### GenerateUInt32() `method`
 
-> #####Return value
-> A pseudo-random value which is at most .
+##### Summary
 
-####NextUInt32(System.UInt32,System.UInt32)
-Returns the next pseudo-random at least and up to .
-> #####Parameters
-> **minValue:** The minimum value of the pseudo-random number to create.
+Generates a new pseudo-random [UInt32](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.UInt32 'System.UInt32').
 
-> **maxValue:** The maximum value of the pseudo-random number to create.
+##### Returns
 
-> #####Return value
-> A pseudo-random value which is at least and at most .
-> #####Exceptions
-> **System.ArgumentOutOfRangeException:** If >= .
+A pseudo-random [UInt32](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.UInt32 'System.UInt32').
 
+##### Parameters
 
-####Next
-Returns the next pseudo-random .
-> #####Return value
-> A pseudo-random value.
+This method has no parameters.
 
-####Next(System.Int32)
-Returns the next pseudo-random up to .
-> #####Parameters
-> **maxValue:** The maximum value of the pseudo-random number to create.
+<a name='M-Org-Reddragonit-BpmEngine-MT19937-Next'></a>
+### Next() `method`
 
-> #####Return value
-> A pseudo-random value which is at most .
-> #####Exceptions
-> **System.ArgumentOutOfRangeException:** When < 0.
+##### Summary
 
+Returns the next pseudo-random [Int32](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Int32 'System.Int32').
 
-####Next(System.Int32,System.Int32)
-Returns the next pseudo-random at least and up to .
-> #####Parameters
-> **minValue:** The minimum value of the pseudo-random number to create.
+##### Returns
 
-> **maxValue:** The maximum value of the pseudo-random number to create.
+A pseudo-random [Int32](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Int32 'System.Int32') value.
 
-> #####Return value
-> A pseudo-random Int32 value which is at least and at most .
-> #####Exceptions
-> **System.ArgumentOutOfRangeException:** If >= .
+##### Parameters
 
+This method has no parameters.
 
-####NextBytes(System.Byte[])
+<a name='M-Org-Reddragonit-BpmEngine-MT19937-Next-System-Int32-'></a>
+### Next(maxValue) `method`
+
+##### Summary
+
+Returns the next pseudo-random [Int32](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Int32 'System.Int32') up to `maxValue`.
+
+##### Returns
+
+A pseudo-random [Int32](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Int32 'System.Int32') value which is at most `maxValue`.
+
+##### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| maxValue | [System.Int32](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Int32 'System.Int32') | The maximum value of the pseudo-random number to create. |
+
+##### Exceptions
+
+| Name | Description |
+| ---- | ----------- |
+| [System.ArgumentOutOfRangeException](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.ArgumentOutOfRangeException 'System.ArgumentOutOfRangeException') | When `maxValue` < 0. |
+
+<a name='M-Org-Reddragonit-BpmEngine-MT19937-Next-System-Int32,System-Int32-'></a>
+### Next(minValue,maxValue) `method`
+
+##### Summary
+
+Returns the next pseudo-random [Int32](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Int32 'System.Int32') 
+at least `minValue` 
+and up to `maxValue`.
+
+##### Returns
+
+A pseudo-random Int32 value which is at least `minValue` and at 
+most `maxValue`.
+
+##### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| minValue | [System.Int32](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Int32 'System.Int32') | The minimum value of the pseudo-random number to create. |
+| maxValue | [System.Int32](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Int32 'System.Int32') | The maximum value of the pseudo-random number to create. |
+
+##### Exceptions
+
+| Name | Description |
+| ---- | ----------- |
+| [System.ArgumentOutOfRangeException](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.ArgumentOutOfRangeException 'System.ArgumentOutOfRangeException') | If ` >= `. |
+
+<a name='M-Org-Reddragonit-BpmEngine-MT19937-NextBytes-System-Byte[]-'></a>
+### NextBytes(buffer) `method`
+
+##### Summary
+
 Fills a buffer with pseudo-random bytes.
-> #####Parameters
-> **buffer:** The buffer to fill.
 
-> #####Exceptions
-> **System.ArgumentNullException:** If == .
+##### Parameters
 
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| buffer | [System.Byte[]](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Byte[] 'System.Byte[]') | The buffer to fill. |
 
-####NextDouble
-There are two common ways to create a double floating point using MT19937: using and dividing by 0xFFFFFFFF + 1, or else generating two double words and shifting the first by 26 bits and adding the second. In a newer measurement of the randomness of MT19937 published in the journal "Monte Carlo Methods and Applications, Vol. 12, No. 5-6, pp. 385 – 393 (2006)" entitled "A Repetition Test for Pseudo-Random Number Generators", it was found that the 32-bit version of generating a double fails at the 95% confidence level when measuring for expected repetitions of a particular number in a sequence of numbers generated by the algorithm. Due to this, the 53-bit method is implemented here and the 32-bit method of generating a double is not. If, for some reason, the 32-bit method is needed, it can be generated by the following: (Double)NextUInt32() / ((UInt64)UInt32.MaxValue + 1);
-Returns the next pseudo-random value.
-> #####Return value
-> A pseudo-random double floating point value.
+##### Exceptions
 
-####NextDouble(System.Boolean)
-Returns a pseudo-random number greater than or equal to zero, and either strictly less than one, or less than or equal to one, depending on the value of the given parameter.
-> #####Parameters
-> **includeOne:** If , the pseudo-random number returned will be less than or equal to one; otherwise, the pseudo-random number returned will be strictly less than one.
+| Name | Description |
+| ---- | ----------- |
+| [System.ArgumentNullException](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.ArgumentNullException 'System.ArgumentNullException') | If ` == `. |
 
-> #####Return value
-> If is , this method returns a double-precision pseudo-random number greater than or equal to zero, and less than or equal to one. If is , this method returns a double-precision pseudo-random number greater than or equal to zero and strictly less than one.
+<a name='M-Org-Reddragonit-BpmEngine-MT19937-NextDouble'></a>
+### NextDouble() `method`
 
-####NextDoublePositive
+##### Summary
+
+Returns the next pseudo-random [Double](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Double 'System.Double') value.
+
+##### Returns
+
+A pseudo-random double floating point value.
+
+##### Parameters
+
+This method has no parameters.
+
+##### Remarks
+
+There are two common ways to create a double floating point using MT19937: 
+using [GenerateUInt32](#M-Org-Reddragonit-BpmEngine-MT19937-GenerateUInt32 'Org.Reddragonit.BpmEngine.MT19937.GenerateUInt32') and dividing by 0xFFFFFFFF + 1, 
+or else generating two double words and shifting the first by 26 bits and 
+adding the second.
+
+In a newer measurement of the randomness of MT19937 published in the 
+journal "Monte Carlo Methods and Applications, Vol. 12, No. 5-6, pp. 385 – 393 (2006)"
+entitled "A Repetition Test for Pseudo-Random Number Generators",
+it was found that the 32-bit version of generating a double fails at the 95% 
+confidence level when measuring for expected repetitions of a particular 
+number in a sequence of numbers generated by the algorithm.
+
+Due to this, the 53-bit method is implemented here and the 32-bit method
+of generating a double is not. If, for some reason,
+the 32-bit method is needed, it can be generated by the following:
+
+```
+(Double)NextUInt32() / ((UInt64)UInt32.MaxValue + 1);
+```
+
+<a name='M-Org-Reddragonit-BpmEngine-MT19937-NextDouble-System-Boolean-'></a>
+### NextDouble(includeOne) `method`
+
+##### Summary
+
+Returns a pseudo-random number greater than or equal to zero, and 
+either strictly less than one, or less than or equal to one, 
+depending on the value of the given parameter.
+
+##### Returns
+
+If `includeOne` is `true`, 
+this method returns a double-precision pseudo-random number greater than 
+or equal to zero, and less than or equal to one. 
+If `includeOne` is `false`, this method
+returns a double-precision pseudo-random number greater than or equal to zero and
+strictly less than one.
+
+##### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| includeOne | [System.Boolean](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Boolean 'System.Boolean') | If `true`, the pseudo-random number returned will be 
+less than or equal to one; otherwise, the pseudo-random number returned will
+be strictly less than one. |
+
+<a name='M-Org-Reddragonit-BpmEngine-MT19937-NextDoublePositive'></a>
+### NextDoublePositive() `method`
+
+##### Summary
+
 Returns a pseudo-random number greater than 0.0 and less than 1.0.
-> #####Return value
-> A pseudo-random number greater than 0.0 and less than 1.0.
 
-####NextSingle
+##### Returns
+
+A pseudo-random number greater than 0.0 and less than 1.0.
+
+##### Parameters
+
+This method has no parameters.
+
+<a name='M-Org-Reddragonit-BpmEngine-MT19937-NextSingle'></a>
+### NextSingle() `method`
+
+##### Summary
+
 Returns a pseudo-random number between 0.0 and 1.0.
-> #####Return value
-> A single-precision floating point number greater than or equal to 0.0, and less than 1.0.
 
-####NextSingle(System.Boolean)
-Returns a pseudo-random number greater than or equal to zero, and either strictly less than one, or less than or equal to one, depending on the value of the given boolean parameter.
-> #####Parameters
-> **includeOne:** If , the pseudo-random number returned will be less than or equal to one; otherwise, the pseudo-random number returned will be strictly less than one.
+##### Returns
 
-> #####Return value
-> If is , this method returns a single-precision pseudo-random number greater than or equal to zero, and less than or equal to one. If is , this method returns a single-precision pseudo-random number greater than or equal to zero and strictly less than one.
+A single-precision floating point number greater than or equal to 0.0, 
+and less than 1.0.
 
-####NextSinglePositive
+##### Parameters
+
+This method has no parameters.
+
+<a name='M-Org-Reddragonit-BpmEngine-MT19937-NextSingle-System-Boolean-'></a>
+### NextSingle(includeOne) `method`
+
+##### Summary
+
+Returns a pseudo-random number greater than or equal to zero, and either strictly
+less than one, or less than or equal to one, depending on the value of the
+given boolean parameter.
+
+##### Returns
+
+If `includeOne` is `true`, this method returns a
+single-precision pseudo-random number greater than or equal to zero, and less
+than or equal to one. If `includeOne` is `false`, 
+this method returns a single-precision pseudo-random number greater than or equal to zero and
+strictly less than one.
+
+##### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| includeOne | [System.Boolean](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Boolean 'System.Boolean') | If `true`, the pseudo-random number returned will be 
+less than or equal to one; otherwise, the pseudo-random number returned will
+be strictly less than one. |
+
+<a name='M-Org-Reddragonit-BpmEngine-MT19937-NextSinglePositive'></a>
+### NextSinglePositive() `method`
+
+##### Summary
+
 Returns a pseudo-random number greater than 0.0 and less than 1.0.
-> #####Return value
-> A pseudo-random number greater than 0.0 and less than 1.0.
 
-####GenerateUInt32
-Generates a new pseudo-random .
-> #####Return value
-> A pseudo-random .
+##### Returns
 
-##Reddragonit.BpmEngine.sFile
-            
-This structure is used to house a File associated within a process instance. It is used to both store, encode, decode and retreive File variables inside the process state.
-        
-###Properties
+A pseudo-random number greater than 0.0 and less than 1.0.
 
-####Name
-The name of the File.
-####Extension
-The extension of the File.
-####ContentType
-The content type tag for the File. e.g. text/html
-####Content
-The binary content of the File.
-###Methods
+##### Parameters
 
+This method has no parameters.
 
-####Constructor
+<a name='M-Org-Reddragonit-BpmEngine-MT19937-NextUInt32'></a>
+### NextUInt32() `method`
+
+##### Summary
+
+Returns the next pseudo-random [UInt32](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.UInt32 'System.UInt32').
+
+##### Returns
+
+A pseudo-random [UInt32](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.UInt32 'System.UInt32') value.
+
+##### Parameters
+
+This method has no parameters.
+
+<a name='M-Org-Reddragonit-BpmEngine-MT19937-NextUInt32-System-UInt32-'></a>
+### NextUInt32(maxValue) `method`
+
+##### Summary
+
+Returns the next pseudo-random [UInt32](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.UInt32 'System.UInt32') 
+up to `maxValue`.
+
+##### Returns
+
+A pseudo-random [UInt32](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.UInt32 'System.UInt32') value which is at most `maxValue`.
+
+##### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| maxValue | [System.UInt32](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.UInt32 'System.UInt32') | The maximum value of the pseudo-random number to create. |
+
+<a name='M-Org-Reddragonit-BpmEngine-MT19937-NextUInt32-System-UInt32,System-UInt32-'></a>
+### NextUInt32(minValue,maxValue) `method`
+
+##### Summary
+
+Returns the next pseudo-random [UInt32](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.UInt32 'System.UInt32') at least 
+`minValue` and up to `maxValue`.
+
+##### Returns
+
+A pseudo-random [UInt32](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.UInt32 'System.UInt32') value which is at least 
+`minValue` and at most `maxValue`.
+
+##### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| minValue | [System.UInt32](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.UInt32 'System.UInt32') | The minimum value of the pseudo-random number to create. |
+| maxValue | [System.UInt32](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.UInt32 'System.UInt32') | The maximum value of the pseudo-random number to create. |
+
+##### Exceptions
+
+| Name | Description |
+| ---- | ----------- |
+| [System.ArgumentOutOfRangeException](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.ArgumentOutOfRangeException 'System.ArgumentOutOfRangeException') | If ` >= `. |
+
+<a name='T-Org-Reddragonit-BpmEngine-MissingAttributeException'></a>
+## MissingAttributeException `type`
+
+##### Namespace
+
+Org.Reddragonit.BpmEngine
+
+##### Summary
+
+This Exception is thrown when a required attribute is missing from an Element found within the definition
+
+<a name='T-Org-Reddragonit-BpmEngine-NotSuspendedException'></a>
+## NotSuspendedException `type`
+
+##### Namespace
+
+Org.Reddragonit.BpmEngine
+
+##### Summary
+
+This Exception is thrown when a Business Process is told to Resume but is not Suspended
+
+<a name='T-Org-Reddragonit-BpmEngine-OnEventCompleted'></a>
+## OnEventCompleted `type`
+
+##### Namespace
+
+Org.Reddragonit.BpmEngine
+
+##### Summary
+
+This delegate is implemented to get triggered when an Event is completed inside a process.
+
+##### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| Event | [T:Org.Reddragonit.BpmEngine.OnEventCompleted](#T-T-Org-Reddragonit-BpmEngine-OnEventCompleted 'T:Org.Reddragonit.BpmEngine.OnEventCompleted') | The process Event that has completed |
+
+##### Example
+
+public void _EventCompleted(IStepElement Event,ReadOnlyProcessVariablesContainer variables){
+        Console.WriteLine("Event {0} inside process {1} has completed with the following variables:",Event.id,Event.Process.id);
+        foreach (string key in variables.FullKeys){
+Console.WriteLine("\t{0}:{1}",key,variables[key]);
+        }
+    }
+
+##### Remarks
+
+As it is an event driven delegate, the process will continue on without waiting for the delegate to finish.
+
+<a name='T-Org-Reddragonit-BpmEngine-OnEventError'></a>
+## OnEventError `type`
+
+##### Namespace
+
+Org.Reddragonit.BpmEngine
+
+##### Summary
+
+This delegate is implemented to get triggered when an Event has an Error
+
+##### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| Event | [T:Org.Reddragonit.BpmEngine.OnEventError](#T-T-Org-Reddragonit-BpmEngine-OnEventError 'T:Org.Reddragonit.BpmEngine.OnEventError') | The process Event that is having an error |
+
+##### Example
+
+public void _EventError(IStepElement Event,ReadOnlyProcessVariablesContainer variables){
+        Console.WriteLine("Event {0} inside process {1} had the error {2} occur with the following variables:",new object[]{Event.id,Event.Process.id,variables.Error.Message});
+        foreach (string key in variables.FullKeys){
+Console.WriteLine("\t{0}:{1}",key,variables[key]);
+        }
+    }
+
+##### Remarks
+
+As it is an event driven delegate, the process will continue on without waiting for the delegate to finish.  As well as the variables container will have Error set to the Exception that occured.
+
+<a name='T-Org-Reddragonit-BpmEngine-OnEventStarted'></a>
+## OnEventStarted `type`
+
+##### Namespace
+
+Org.Reddragonit.BpmEngine
+
+##### Summary
+
+This delegate is implemented to get triggered when an Event is started inside process.
+
+##### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| Event | [T:Org.Reddragonit.BpmEngine.OnEventStarted](#T-T-Org-Reddragonit-BpmEngine-OnEventStarted 'T:Org.Reddragonit.BpmEngine.OnEventStarted') | The process Event that is starting. |
+
+##### Example
+
+public void _EventStarted(IStepElement Event,ReadOnlyProcessVariablesContainer variables){
+        Console.WriteLine("Event {0} inside process {1} has been started with the following variables:",Event.id,Event.Process.id);
+        foreach (string key in variables.FullKeys){
+Console.WriteLine("\t{0}:{1}",key,variables[key]);
+        }
+    }
+
+##### Remarks
+
+As it is an event driven delegate, the process will continue on without waiting for the delegate to finish.
+
+<a name='T-Org-Reddragonit-BpmEngine-OnGatewayCompleted'></a>
+## OnGatewayCompleted `type`
+
+##### Namespace
+
+Org.Reddragonit.BpmEngine
+
+##### Summary
+
+This delegate is implemented to get triggered when a process Gateway is completed
+
+##### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| gateway | [T:Org.Reddragonit.BpmEngine.OnGatewayCompleted](#T-T-Org-Reddragonit-BpmEngine-OnGatewayCompleted 'T:Org.Reddragonit.BpmEngine.OnGatewayCompleted') | The process Gateway that completed |
+
+##### Example
+
+public void _GatewayCompleted(IStepElement gateway,ReadOnlyProcessVariablesContainer variables){
+        Console.WriteLine("Gateway {0} inside process {1} has completed with the following variables:",gateway.id,gateway.Process.id);
+        foreach (string key in variables.FullKeys){
+Console.WriteLine("\t{0}:{1}",key,variables[key]);
+        }
+    }
+
+##### Remarks
+
+As it is an event driven delegate, the process will continue on without waiting for the delegate to finish.
+
+<a name='T-Org-Reddragonit-BpmEngine-OnGatewayError'></a>
+## OnGatewayError `type`
+
+##### Namespace
+
+Org.Reddragonit.BpmEngine
+
+##### Summary
+
+This delegate is implemented to get triggered when a process Gateway has an Error
+
+##### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| gateway | [T:Org.Reddragonit.BpmEngine.OnGatewayError](#T-T-Org-Reddragonit-BpmEngine-OnGatewayError 'T:Org.Reddragonit.BpmEngine.OnGatewayError') | The process Gateway that had an error |
+
+##### Example
+
+public void _GatewayError(IStepElement gateway,ReadOnlyProcessVariablesContainer variables){
+        Console.WriteLine("Gateway {0} inside process {1} had the error {2} occur with the following variables:",new object[]{gateway.id,gateway.Process.id,variables.Error.Message});
+        foreach (string key in variables.FullKeys){
+Console.WriteLine("\t{0}:{1}",key,variables[key]);
+        }
+    }
+
+##### Remarks
+
+As it is an event driven delegate, the process will continue on without waiting for the delegate to finish.  As well as the variables container will have Error set to the Exception that occured.
+
+<a name='T-Org-Reddragonit-BpmEngine-OnGatewayStarted'></a>
+## OnGatewayStarted `type`
+
+##### Namespace
+
+Org.Reddragonit.BpmEngine
+
+##### Summary
+
+This delegate is implemented to get triggered when a process Gateway is starting
+
+##### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| gateway | [T:Org.Reddragonit.BpmEngine.OnGatewayStarted](#T-T-Org-Reddragonit-BpmEngine-OnGatewayStarted 'T:Org.Reddragonit.BpmEngine.OnGatewayStarted') | The process Gateway that was started |
+
+##### Example
+
+public void _GatewayStarted(IStepElement gateway,ReadOnlyProcessVariablesContainer variables){
+        Console.WriteLine("Gateway {0} inside process {1} has been started with the following variables:",gateway.id,gateway.Process.id);
+        foreach (string key in variables.FullKeys){
+Console.WriteLine("\t{0}:{1}",key,variables[key]);
+        }
+    }
+
+##### Remarks
+
+As it is an event driven delegate, the process will continue on without waiting for the delegate to finish.
+
+<a name='T-Org-Reddragonit-BpmEngine-OnMessageFlowCompleted'></a>
+## OnMessageFlowCompleted `type`
+
+##### Namespace
+
+Org.Reddragonit.BpmEngine
+
+##### Summary
+
+This delegate is implemented to get triggered when a Message Flow completed
+
+##### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| flow | [T:Org.Reddragonit.BpmEngine.OnMessageFlowCompleted](#T-T-Org-Reddragonit-BpmEngine-OnMessageFlowCompleted 'T:Org.Reddragonit.BpmEngine.OnMessageFlowCompleted') | The process Message Flow that completed |
+
+##### Example
+
+public void _MessageFlowCompleted(IElement flow, ReadOnlyProcessVariablesContainer variables){
+        Console.WriteLine("Message Flow {0} has been completed with the following variables:",flow.id);
+        foreach (string key in variables.FullKeys){
+Console.WriteLine("\t{0}:{1}",key,variables[key]);
+        }
+    }
+
+##### Remarks
+
+As it is an event driven delegate, the process will continue on without waiting for the delegate to finish.
+
+<a name='T-Org-Reddragonit-BpmEngine-OnProcessCompleted'></a>
+## OnProcessCompleted `type`
+
+##### Namespace
+
+Org.Reddragonit.BpmEngine
+
+##### Summary
+
+This delegate is implemented to get triggered when a Process is completed
+
+##### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| process | [T:Org.Reddragonit.BpmEngine.OnProcessCompleted](#T-T-Org-Reddragonit-BpmEngine-OnProcessCompleted 'T:Org.Reddragonit.BpmEngine.OnProcessCompleted') | The Process that completed |
+
+##### Example
+
+public void _ProcessCompleted(IElement process,ReadOnlyProcessVariablesContainer variables){
+        Console.WriteLine("Process {0} has completed with the following variables:",process.id);
+        foreach (string key in variables.FullKeys){
+Console.WriteLine("\t{0}:{1}",key,variables[key]);
+        }
+    }
+
+##### Remarks
+
+As it is an event driven delegate, the process will continue on without waiting for the delegate to finish.
+
+<a name='T-Org-Reddragonit-BpmEngine-OnProcessError'></a>
+## OnProcessError `type`
+
+##### Namespace
+
+Org.Reddragonit.BpmEngine
+
+##### Summary
+
+This delegate is implemented to get triggered when a Process has an Error
+
+##### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| process | [T:Org.Reddragonit.BpmEngine.OnProcessError](#T-T-Org-Reddragonit-BpmEngine-OnProcessError 'T:Org.Reddragonit.BpmEngine.OnProcessError') | The process that the error is contained in |
+
+##### Example
+
+public void _ProcessError(IElement process,IElement sourceElement, ReadOnlyProcessVariablesContainer variables){
+        Console.WriteLine("Element {0} inside process {1} had the error {2} occur with the following variables:",new object[]{sourceElement.id,process.id,variables.Error.Message});
+        foreach (string key in variables.FullKeys){
+Console.WriteLine("\t{0}:{1}",key,variables[key]);
+        }
+    }
+
+##### Remarks
+
+As it is an event driven delegate, the process will continue on without waiting for the delegate to finish.  As well as the variables container will have Error set to the Exception that occured.
+
+<a name='T-Org-Reddragonit-BpmEngine-OnProcessStarted'></a>
+## OnProcessStarted `type`
+
+##### Namespace
+
+Org.Reddragonit.BpmEngine
+
+##### Summary
+
+This delegate is implemented to get triggered when a Process is started
+
+##### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| process | [T:Org.Reddragonit.BpmEngine.OnProcessStarted](#T-T-Org-Reddragonit-BpmEngine-OnProcessStarted 'T:Org.Reddragonit.BpmEngine.OnProcessStarted') | The Process being started |
+
+##### Example
+
+public void _ProcessStarted(IElement process,ReadOnlyProcessVariablesContainer variables){
+        Console.WriteLine("Process {0} has been started with the following variables:",process.id);
+        foreach (string key in variables.FullKeys){
+Console.WriteLine("\t{0}:{1}",key,variables[key]);
+        }
+    }
+
+##### Remarks
+
+As it is an event driven delegate, the process will continue on without waiting for the delegate to finish.
+
+<a name='T-Org-Reddragonit-BpmEngine-OnSequenceFlowCompleted'></a>
+## OnSequenceFlowCompleted `type`
+
+##### Namespace
+
+Org.Reddragonit.BpmEngine
+
+##### Summary
+
+This delegate is implemented to get triggered when a Sequence Flow completes
+
+##### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| flow | [T:Org.Reddragonit.BpmEngine.OnSequenceFlowCompleted](#T-T-Org-Reddragonit-BpmEngine-OnSequenceFlowCompleted 'T:Org.Reddragonit.BpmEngine.OnSequenceFlowCompleted') | The process Sequence Flow completed |
+
+##### Example
+
+public void _SequenceFlowCompleted(IElement flow, ReadOnlyProcessVariablesContainer variables){
+        Console.WriteLine("Sequence Flow {0} has been completed with the following variables:",flow.id);
+        foreach (string key in variables.FullKeys){
+Console.WriteLine("\t{0}:{1}",key,variables[key]);
+        }
+    }
+
+##### Remarks
+
+As it is an event driven delegate, the process will continue on without waiting for the delegate to finish.
+
+<a name='T-Org-Reddragonit-BpmEngine-OnStateChange'></a>
+## OnStateChange `type`
+
+##### Namespace
+
+Org.Reddragonit.BpmEngine
+
+##### Summary
+
+This delegate is implemented to get triggered when the Process State changes.  The state may not be usable externally without understanding its structure, however, capturing these events allows for the storage of a process state externally to be brought back in on a process restart.
+
+##### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| stateDocument | [T:Org.Reddragonit.BpmEngine.OnStateChange](#T-T-Org-Reddragonit-BpmEngine-OnStateChange 'T:Org.Reddragonit.BpmEngine.OnStateChange') | The XML Document containing the Process State |
+
+##### Example
+
+public void _StateChange(XmlDocument stateDocument){
+        Console.WriteLine("Current Process State: \n{0}",stateDocument.OuterXML);
+    }
+
+<a name='T-Org-Reddragonit-BpmEngine-OnSubProcessCompleted'></a>
+## OnSubProcessCompleted `type`
+
+##### Namespace
+
+Org.Reddragonit.BpmEngine
+
+##### Summary
+
+This delegate is implemented to get triggered when a SubProcess is completed
+
+##### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| SubProcess | [T:Org.Reddragonit.BpmEngine.OnSubProcessCompleted](#T-T-Org-Reddragonit-BpmEngine-OnSubProcessCompleted 'T:Org.Reddragonit.BpmEngine.OnSubProcessCompleted') | The SubProcess that completed |
+
+##### Example
+
+public void _SubProcessCompleted(IStepElement SubProcess,ReadOnlyProcessVariablesContainer variables){
+        Console.WriteLine("Sub Process {0} inside process {1} has completed with the following variables:",SubProcess.id,SubProcess.Process.id);
+        foreach (string key in variables.FullKeys){
+Console.WriteLine("\t{0}:{1}",key,variables[key]);
+        }
+    }
+
+##### Remarks
+
+As it is an event driven delegate, the process will continue on without waiting for the delegate to finish.
+
+<a name='T-Org-Reddragonit-BpmEngine-OnSubProcessError'></a>
+## OnSubProcessError `type`
+
+##### Namespace
+
+Org.Reddragonit.BpmEngine
+
+##### Summary
+
+This delegate is implemented to get triggered when a SubProcess has an error
+
+##### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| SubProcess | [T:Org.Reddragonit.BpmEngine.OnSubProcessError](#T-T-Org-Reddragonit-BpmEngine-OnSubProcessError 'T:Org.Reddragonit.BpmEngine.OnSubProcessError') | The SubProcess that had the error |
+
+##### Example
+
+public void _SubProcessError(IStepElement SubProcess,ReadOnlyProcessVariablesContainer variables){
+        Console.WriteLine("Sub Process {0} inside process {1} had the error {2} occur with the following variables:",new object[]{SubProcess.id,SubProcess.Process.id,variables.Error.Message});
+        foreach (string key in variables.FullKeys){
+Console.WriteLine("\t{0}:{1}",key,variables[key]);
+        }
+    }
+
+##### Remarks
+
+As it is an event driven delegate, the process will continue on without waiting for the delegate to finish.  As well as the variables container will have Error set to the Exception that occured.
+
+<a name='T-Org-Reddragonit-BpmEngine-OnSubProcessStarted'></a>
+## OnSubProcessStarted `type`
+
+##### Namespace
+
+Org.Reddragonit.BpmEngine
+
+##### Summary
+
+This delegate is implemented to get triggered when a SubProcess is starting
+
+##### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| SubProcess | [T:Org.Reddragonit.BpmEngine.OnSubProcessStarted](#T-T-Org-Reddragonit-BpmEngine-OnSubProcessStarted 'T:Org.Reddragonit.BpmEngine.OnSubProcessStarted') | The SubProcess that started |
+
+##### Example
+
+public void _SubProcessStarted(IStepElement SubProcess,ReadOnlyProcessVariablesContainer variables){
+        Console.WriteLine("Sub Process {0} inside process {1} has been started with the following variables:",SubProcess.id,SubProcess.Process.id);
+        foreach (string key in variables.FullKeys){
+Console.WriteLine("\t{0}:{1}",key,variables[key]);
+        }
+    }
+
+##### Remarks
+
+As it is an event driven delegate, the process will continue on without waiting for the delegate to finish.
+
+<a name='T-Org-Reddragonit-BpmEngine-OnTaskCompleted'></a>
+## OnTaskCompleted `type`
+
+##### Namespace
+
+Org.Reddragonit.BpmEngine
+
+##### Summary
+
+This delegate is implemented to get triggered when a Task is completed
+
+##### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| task | [T:Org.Reddragonit.BpmEngine.OnTaskCompleted](#T-T-Org-Reddragonit-BpmEngine-OnTaskCompleted 'T:Org.Reddragonit.BpmEngine.OnTaskCompleted') | The process Task that completed |
+
+##### Example
+
+public void _TaskCompleted(IStepElement task,ReadOnlyProcessVariablesContainer variables){
+        Console.WriteLine("Task {0} inside process {1} has completed with the following variables:",task.id,task.Process.id);
+        foreach (string key in variables.FullKeys){
+Console.WriteLine("\t{0}:{1}",key,variables[key]);
+        }
+    }
+
+##### Remarks
+
+As it is an event driven delegate, the process will continue on without waiting for the delegate to finish.
+
+<a name='T-Org-Reddragonit-BpmEngine-OnTaskError'></a>
+## OnTaskError `type`
+
+##### Namespace
+
+Org.Reddragonit.BpmEngine
+
+##### Summary
+
+This delegate is implemented to get triggered when a Task has an Error
+
+##### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| task | [T:Org.Reddragonit.BpmEngine.OnTaskError](#T-T-Org-Reddragonit-BpmEngine-OnTaskError 'T:Org.Reddragonit.BpmEngine.OnTaskError') | The process Task having an error |
+
+##### Example
+
+public void _TaskError(IStepElement task,ReadOnlyProcessVariablesContainer variables){
+        Console.WriteLine("Task {0} inside process {1} had the error {2} occur with the following variables:",new object[]{task.id,Event.task.id,variables.Error.Message});
+        foreach (string key in variables.FullKeys){
+Console.WriteLine("\t{0}:{1}",key,variables[key]);
+        }
+    }
+
+##### Remarks
+
+As it is an event driven delegate, the process will continue on without waiting for the delegate to finish.  As well as the variables container will have Error set to the Exception that occured.
+
+<a name='T-Org-Reddragonit-BpmEngine-OnTaskStarted'></a>
+## OnTaskStarted `type`
+
+##### Namespace
+
+Org.Reddragonit.BpmEngine
+
+##### Summary
+
+This delegate is implemented to get triggered when a Task is started
+
+##### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| task | [T:Org.Reddragonit.BpmEngine.OnTaskStarted](#T-T-Org-Reddragonit-BpmEngine-OnTaskStarted 'T:Org.Reddragonit.BpmEngine.OnTaskStarted') | The process Task being started |
+
+##### Example
+
+public void _TaskStarted(IStepElement tasl,ReadOnlyProcessVariablesContainer variables){
+        Console.WriteLine("Task {0} inside process {1} has been started with the following variables:",task.id,task.Process.id);
+        foreach (string key in variables.FullKeys){
+Console.WriteLine("\t{0}:{1}",key,variables[key]);
+        }
+    }
+
+##### Remarks
+
+As it is an event driven delegate, the process will continue on without waiting for the delegate to finish.
+
+<a name='T-Org-Reddragonit-BpmEngine-ProcessBusinessRuleTask'></a>
+## ProcessBusinessRuleTask `type`
+
+##### Namespace
+
+Org.Reddragonit.BpmEngine
+
+##### Summary
+
+This delegate is implemented to process a Business Rule Task
+
+##### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| task | [T:Org.Reddragonit.BpmEngine.ProcessBusinessRuleTask](#T-T-Org-Reddragonit-BpmEngine-ProcessBusinessRuleTask 'T:Org.Reddragonit.BpmEngine.ProcessBusinessRuleTask') | The Business Rule Task being processed |
+
+##### Example
+
+XML:
+<bpmn:businessRuleTask id="BusinessRule_0ikjhwl">
+ <bpmn:extensionElements>
+   <Analysis outputVariable="averageCost" inputs="Cost" formula="Average"/>
+   <Analysis outputVariable="totalQuantity" inputs="Quantity" formula="Sum"/>
+ </bpmn:extensionElements>
+ <bpmn:outgoing>SequenceFlow_1kh3jxa</bpmn:outgoing>
+</bpmn:startEvent>
+
+public void _ProcessBusinessRuleTask(IStepElement task, ref ProcessVariablesContainer variables)
+    if (task.ExtensionElement != null){
+        foreach (XmlNode xn in task.ExtensionElement.SubNodes){
+if (xn.NodeType == XmlNodeType.Element)
+{
+    if (xn.Name=="Analysis"){
+        switch(xn.Attributes["formula"].Value){
+case "Average":
+    decimal avgSum=0;
+    decimal avgCount=0;
+    foreach (Hashtable item in variables["Items"]){
+        if (item.ContainsKey(xn.Attributes["inputs"].Value)){
+avgSum+=(decimal)item[xn.Attributes["inputs"].Value];
+avgCount++;
+        }
+    }
+    variables[xn.Attriubtes["outputVariable"].Value] = avgSum/avgCount;
+    break;
+case "Sum":
+    decimal sum=0;
+    foreach (Hashtable item in variables["Items"]){
+        if (item.ContainsKey(xn.Attributes["inputs"].Value)){
+sum+=(decimal)item[xn.Attributes["inputs"].Value];
+        }
+    }
+    variables[xn.Attriubtes["outputVariable"].Value] = sum;
+    break;
+        }
+    }
+}
+        }
+    }
+}
+
+##### Remarks
+
+Use of the bpmn:extension element to add additional components to the Business Rule Task is recommended in order to implement your own piece of functionality used in handling of a Business Rule Task.
+
+<a name='T-Org-Reddragonit-BpmEngine-ProcessRecieveTask'></a>
+## ProcessRecieveTask `type`
+
+##### Namespace
+
+Org.Reddragonit.BpmEngine
+
+##### Summary
+
+This delegate is implemented to be called when a Process Recieve Task needs to be executed.  Here you can process additional Extension Elements that have been placed into the task.
+
+##### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| task | [T:Org.Reddragonit.BpmEngine.ProcessRecieveTask](#T-T-Org-Reddragonit-BpmEngine-ProcessRecieveTask 'T:Org.Reddragonit.BpmEngine.ProcessRecieveTask') | The Process Recieve Task to execute |
+
+<a name='T-Org-Reddragonit-BpmEngine-ProcessScriptTask'></a>
+## ProcessScriptTask `type`
+
+##### Namespace
+
+Org.Reddragonit.BpmEngine
+
+##### Summary
+
+This delegate is implemented to be called when a Process Script Task needs to be executed.  Here you can process additional Extension Elements that have been placed into the task.  This delegate will be called after any internal script extension elements have been processed, those 
+being A cSharpScript, Javascript or VBScript item.
+
+##### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| task | [T:Org.Reddragonit.BpmEngine.ProcessScriptTask](#T-T-Org-Reddragonit-BpmEngine-ProcessScriptTask 'T:Org.Reddragonit.BpmEngine.ProcessScriptTask') | The Process Script Task to execute |
+
+<a name='T-Org-Reddragonit-BpmEngine-ProcessSendTask'></a>
+## ProcessSendTask `type`
+
+##### Namespace
+
+Org.Reddragonit.BpmEngine
+
+##### Summary
+
+This delegate is implemented to be called when a Process Send Task needs to be executed.  Here you can process additional Extension Elements that have been placed into the task.
+
+##### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| task | [T:Org.Reddragonit.BpmEngine.ProcessSendTask](#T-T-Org-Reddragonit-BpmEngine-ProcessSendTask 'T:Org.Reddragonit.BpmEngine.ProcessSendTask') | The Process Send Task to execute |
+
+<a name='T-Org-Reddragonit-BpmEngine-ProcessServiceTask'></a>
+## ProcessServiceTask `type`
+
+##### Namespace
+
+Org.Reddragonit.BpmEngine
+
+##### Summary
+
+This delegate is implemented to be called when a Process Service Task needs to be executed.  Here you can process additional Extension Elements that have been placed into the task.
+
+##### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| task | [T:Org.Reddragonit.BpmEngine.ProcessServiceTask](#T-T-Org-Reddragonit-BpmEngine-ProcessServiceTask 'T:Org.Reddragonit.BpmEngine.ProcessServiceTask') | The Process Service Task to execute |
+
+<a name='T-Org-Reddragonit-BpmEngine-ProcessTask'></a>
+## ProcessTask `type`
+
+##### Namespace
+
+Org.Reddragonit.BpmEngine
+
+##### Summary
+
+This delegate is implemented to be called when a Process Task needs to be executed.  Here you can process additional Extension Elements that have been placed into the task.
+
+##### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| task | [T:Org.Reddragonit.BpmEngine.ProcessTask](#T-T-Org-Reddragonit-BpmEngine-ProcessTask 'T:Org.Reddragonit.BpmEngine.ProcessTask') | The Process Task to execute |
+
+<a name='T-Org-Reddragonit-BpmEngine-ProcessVariablesContainer'></a>
+## ProcessVariablesContainer `type`
+
+##### Namespace
+
+Org.Reddragonit.BpmEngine
+
+##### Summary
+
+This implements a container to house the process variables and allows for editing of those variables.
+
+<a name='M-Org-Reddragonit-BpmEngine-ProcessVariablesContainer-#ctor'></a>
+### #ctor() `constructor`
+
+##### Summary
+
+Creates a new empty instance of container to house variables
+
+##### Parameters
+
+This constructor has no parameters.
+
+<a name='P-Org-Reddragonit-BpmEngine-ProcessVariablesContainer-FullKeys'></a>
+### FullKeys `property`
+
+##### Summary
+
+Called to get a list of all process variable names available, including process definition constants and runtime constants
+
+<a name='P-Org-Reddragonit-BpmEngine-ProcessVariablesContainer-Item-System-String-'></a>
+### Item `property`
+
+##### Summary
+
+Called to get or set the value of a process variable
+
+##### Returns
+
+The value of the process variable or null if not found
+
+##### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| name | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | The name of the process variable |
+
+<a name='P-Org-Reddragonit-BpmEngine-ProcessVariablesContainer-Keys'></a>
+### Keys `property`
+
+##### Summary
+
+Called to get a list of all process variable names available
+
+<a name='T-Org-Reddragonit-BpmEngine-ReadOnlyProcessVariablesContainer'></a>
+## ReadOnlyProcessVariablesContainer `type`
+
+##### Namespace
+
+Org.Reddragonit.BpmEngine
+
+##### Summary
+
+This class implements a Read Only version of the process variables container.  These are using in event delegates as the process variables
+cannot be changed by events.
+
+<a name='P-Org-Reddragonit-BpmEngine-ReadOnlyProcessVariablesContainer-Error'></a>
+### Error `property`
+
+##### Summary
+
+The error that occured, assuming this was passed to an error event delgate this will have a value
+
+<a name='P-Org-Reddragonit-BpmEngine-ReadOnlyProcessVariablesContainer-FullKeys'></a>
+### FullKeys `property`
+
+##### Summary
+
+Called to get a list of all process variable names available, including process definition constants and runtime constants
+
+<a name='P-Org-Reddragonit-BpmEngine-ReadOnlyProcessVariablesContainer-Item-System-String-'></a>
+### Item `property`
+
+##### Summary
+
+Called to get the value of a process variable
+
+##### Returns
+
+The value of the variable or null if not found
+
+##### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| name | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | The name of the process variable |
+
+<a name='P-Org-Reddragonit-BpmEngine-ReadOnlyProcessVariablesContainer-Keys'></a>
+### Keys `property`
+
+##### Summary
+
+Called to get a list of all process variable names available
+
+<a name='T-Org-Reddragonit-BpmEngine-sFile'></a>
+## sFile `type`
+
+##### Namespace
+
+Org.Reddragonit.BpmEngine
+
+##### Summary
+
+This structure is used to house a File associated within a process instance.  It is used to both store, encode, decode and retreive File variables inside the process state.
+
+<a name='M-Org-Reddragonit-BpmEngine-sFile-#ctor-System-String,System-String-'></a>
+### #ctor(name,extension) `constructor`
+
+##### Summary
+
 Create a new Empty File, only specifying the name and extension.
-> #####Parameters
-> **name:** Becomes the Name property of the File.
 
-> **extension:** Becomes the Extension property of the File.
+##### Parameters
 
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| name | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | Becomes the Name property of the File. |
+| extension | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | Becomes the Extension property of the File. |
 
-####Constructor
+<a name='M-Org-Reddragonit-BpmEngine-sFile-#ctor-System-String,System-String,System-Byte[]-'></a>
+### #ctor(name,extension,content) `constructor`
+
+##### Summary
+
 Create with new File with a given content.
-> #####Parameters
-> **name:** Becomes the Name property of the File.
 
-> **extension:** Becomes the Extension property of the File.
+##### Parameters
 
-> **content:** Becomes the Content property of the File.
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| name | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | Becomes the Name property of the File. |
+| extension | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | Becomes the Extension property of the File. |
+| content | [System.Byte[]](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Byte[] 'System.Byte[]') | Becomes the Content property of the File. |
 
+<a name='M-Org-Reddragonit-BpmEngine-sFile-#ctor-System-String,System-String,System-String,System-Byte[]-'></a>
+### #ctor(name,extension,contentType,content) `constructor`
 
-####Constructor
+##### Summary
+
 Create with new File with a given content and Content Type.
-> #####Parameters
-> **name:** Becomes the Name property of the File.
 
-> **extension:** Becomes the Extension property of the File.
+##### Parameters
 
-> **contentType:** Becomes the ContentType property of the File.
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| name | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | Becomes the Name property of the File. |
+| extension | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | Becomes the Extension property of the File. |
+| contentType | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | Becomes the ContentType property of the File. |
+| content | [System.Byte[]](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Byte[] 'System.Byte[]') | Becomes the Content property of the File. |
 
-> **content:** Becomes the Content property of the File.
+<a name='P-Org-Reddragonit-BpmEngine-sFile-Content'></a>
+### Content `property`
 
+##### Summary
 
-##Reddragonit.BpmEngine.sProcessRuntimeConstant
-            
-This structure is used to specify a Process Runtime Constant. These Constants are used as a Dynamic Constant, so a read only variable within the process that can be unique to the instance running, only a constant to that specific process instance.
-        
-###Properties
+The binary content of the File.
 
-####Name
-The Name of the variable.
-####Value
-The Value of the variable.
-###Methods
+<a name='P-Org-Reddragonit-BpmEngine-sFile-ContentType'></a>
+### ContentType `property`
 
+##### Summary
 
-####Constructor
+The content type tag for the File.  e.g. text/html
+
+<a name='P-Org-Reddragonit-BpmEngine-sFile-Extension'></a>
+### Extension `property`
+
+##### Summary
+
+The extension of the File.
+
+<a name='P-Org-Reddragonit-BpmEngine-sFile-Name'></a>
+### Name `property`
+
+##### Summary
+
+The name of the File.
+
+<a name='T-Org-Reddragonit-BpmEngine-sProcessRuntimeConstant'></a>
+## sProcessRuntimeConstant `type`
+
+##### Namespace
+
+Org.Reddragonit.BpmEngine
+
+##### Summary
+
+This structure is used to specify a Process Runtime Constant.  These Constants are used as a Dynamic Constant, so a read only variable within the process that can be unique to the instance running, only a constant to that specific process instance.
+
+<a name='M-Org-Reddragonit-BpmEngine-sProcessRuntimeConstant-#ctor-System-String,System-Object-'></a>
+### #ctor(name,value) `constructor`
+
+##### Summary
+
 Create a new Process Runtime Constant with the given name and value.
-> #####Parameters
-> **name:** Becomes the Name property of the variable.
 
-> **value:** Becomes the Value property of the variable.
+##### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| name | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | Becomes the Name property of the File. |
+| value | [System.Object](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Object 'System.Object') | Becomes the Value property of the File. |
+
+<a name='P-Org-Reddragonit-BpmEngine-sProcessRuntimeConstant-Name'></a>
+### Name `property`
+
+##### Summary
+
+The Name of the variable.
+
+<a name='P-Org-Reddragonit-BpmEngine-sProcessRuntimeConstant-Value'></a>
+### Value `property`
+
+##### Summary
+
+The Value of the variable.
