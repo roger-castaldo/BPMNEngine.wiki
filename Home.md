@@ -114,8 +114,8 @@ Creates a new instance of the BusinessProcess passing it the definition, StateLo
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| doc | [T:System.Xml.XmlDocument](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k: 'T:System.Xml.XmlDocument') | The Xml Document containing the BPMN 2.0 definition |
-| stateLogLevel | [T:Org.Reddragonit.BpmEngine.sProcessRuntimeConstant[]](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k: 'T:Org.Reddragonit.BpmEngine.sProcessRuntimeConstant[]') | The log level to use for logging data into the process state |
+| doc | [T:System.Xml.XmlDocument](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Xml.XmlDocument 'T:System.Xml.XmlDocument') | The Xml Document containing the BPMN 2.0 definition |
+| stateLogLevel | [T:Org.Reddragonit.BpmEngine.sProcessRuntimeConstant[]](#Org-Reddragonit-BpmEngine-sProcessRuntimeConstant- 'T:Org.Reddragonit.BpmEngine.sProcessRuntimeConstant[]') | The log level to use for logging data into the process state |
 | constants | [T:Org.Reddragonit.BpmEngine.LogLine](#Org-Reddragonit-BpmEngine-LogLine- 'T:Org.Reddragonit.BpmEngine.LogLine') | An array of runtime constants that are set for this particular instance of the process |
 | logLine | [T:Org.Reddragonit.BpmEngine.LogException](#Org-Reddragonit-BpmEngine-LogException- 'T:Org.Reddragonit.BpmEngine.LogException') | The LogLine delegate called to append a log line entry from the process |
 | logException | [T:Org.Reddragonit.BpmEngine.OnElementEvent](#Org-Reddragonit-BpmEngine-OnElementEvent- 'T:Org.Reddragonit.BpmEngine.OnElementEvent') | The LogException delegate called to append a logged exception from the process |
@@ -509,7 +509,7 @@ This is used to access the values of the process runtime and definition constant
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| name | [T:m(System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k: 'T:m(System.String') | The name of the variable |
+| name | [T:m(System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:m(System.String 'T:m(System.String') | The name of the variable |
 
 
 <a name="Org-Reddragonit-BpmEngine-BusinessProcess-3"></a>
@@ -523,8 +523,8 @@ Called to load a Process Instance from a stored State Document
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| doc | [T:System.Xml.XmlDocument](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k: 'T:System.Xml.XmlDocument') | The process state document |
-| autoResume | [T:System.Boolean](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k: 'T:System.Boolean') | set true if the process was suspended and needs to resume once loaded |
+| doc | [T:System.Xml.XmlDocument](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Xml.XmlDocument 'T:System.Xml.XmlDocument') | The process state document |
+| autoResume | [T:System.Boolean](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Boolean 'T:System.Boolean') | set true if the process was suspended and needs to resume once loaded |
 | logLine | [T:Org.Reddragonit.BpmEngine.LogLine](#Org-Reddragonit-BpmEngine-LogLine- 'T:Org.Reddragonit.BpmEngine.LogLine') | Used to replace existing process delegate specific for this instance |
 | logException | [T:Org.Reddragonit.BpmEngine.LogException](#Org-Reddragonit-BpmEngine-LogException- 'T:Org.Reddragonit.BpmEngine.LogException') | Used to replace existing process delegate specific for this instance |
 | onEventStarted | [T:Org.Reddragonit.BpmEngine.OnElementEvent](#Org-Reddragonit-BpmEngine-OnElementEvent- 'T:Org.Reddragonit.BpmEngine.OnElementEvent') | Used to replace existing process delegate specific for this instance |
@@ -585,8 +585,8 @@ Called to start and instance of the defined BusinessProcess
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| pars | [T:System.Collections.Generic.Dictionary{System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k: 'T:System.Collections.Generic.Dictionary{System.String') | The variables to start the process with |
-| logLine | [T:System.Object}](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k: 'T:System.Object}') | Used to replace existing process delegate specific for this instance |
+| pars | [T:System.Collections.Generic.Dictionary{System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Collections.Generic.Dictionary{System.String 'T:System.Collections.Generic.Dictionary{System.String') | The variables to start the process with |
+| logLine | [T:System.Object}](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Object} 'T:System.Object}') | Used to replace existing process delegate specific for this instance |
 | logException | [T:Org.Reddragonit.BpmEngine.LogLine](#Org-Reddragonit-BpmEngine-LogLine- 'T:Org.Reddragonit.BpmEngine.LogLine') | Used to replace existing process delegate specific for this instance |
 | onEventStarted | [T:Org.Reddragonit.BpmEngine.LogException](#Org-Reddragonit-BpmEngine-LogException- 'T:Org.Reddragonit.BpmEngine.LogException') | Used to replace existing process delegate specific for this instance |
 | onEventCompleted | [T:Org.Reddragonit.BpmEngine.OnElementEvent](#Org-Reddragonit-BpmEngine-OnElementEvent- 'T:Org.Reddragonit.BpmEngine.OnElementEvent') | Used to replace existing process delegate specific for this instance |
@@ -640,7 +640,7 @@ Compares a given process instance to this instance to see if they are the same.
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| obj | [T:System.Object](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k: 'T:System.Object') | The Business Process instance to compare this one to. |
+| obj | [T:System.Object](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Object 'T:System.Object') | The Business Process instance to compare this one to. |
 
 
 <a name="Org-Reddragonit-BpmEngine-BusinessProcess-8"></a>
@@ -1315,7 +1315,7 @@ This is called to get an attribute value from the process element
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| attributeName | [T:m(System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k: 'T:m(System.String') | The name of the attribute |
+| attributeName | [T:m(System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:m(System.String 'T:m(System.String') | The name of the attribute |
 
 
 <a name="Org-Reddragonit-BpmEngine-Interfaces-IElement-3"></a>
@@ -1338,7 +1338,7 @@ Called to log a debug level message
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| message | [T:System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k: 'T:System.String') | The string message |
+| message | [T:System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'T:System.String') | The string message |
 
 
 <a name="Org-Reddragonit-BpmEngine-Interfaces-IElement-5"></a>
@@ -1352,8 +1352,8 @@ Called to log a debug level message
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| message | [T:System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k: 'T:System.String') | The string formatted message |
-| args | [T:System.Object[]](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k: 'T:System.Object[]') | The arguments to be fed into a string format call agains the message |
+| message | [T:System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'T:System.String') | The string formatted message |
+| args | [T:System.Object[]](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Object[] 'T:System.Object[]') | The arguments to be fed into a string format call agains the message |
 
 
 <a name="Org-Reddragonit-BpmEngine-Interfaces-IElement-6"></a>
@@ -1367,7 +1367,7 @@ Called to log an info level message
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| message | [T:System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k: 'T:System.String') | The string message |
+| message | [T:System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'T:System.String') | The string message |
 
 
 <a name="Org-Reddragonit-BpmEngine-Interfaces-IElement-7"></a>
@@ -1381,8 +1381,8 @@ Called to log an info level message
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| message | [T:System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k: 'T:System.String') | The string formatted message |
-| args | [T:System.Object[]](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k: 'T:System.Object[]') | The arguments to be fed into a string format call agains the message |
+| message | [T:System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'T:System.String') | The string formatted message |
+| args | [T:System.Object[]](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Object[] 'T:System.Object[]') | The arguments to be fed into a string format call agains the message |
 
 
 <a name="Org-Reddragonit-BpmEngine-Interfaces-IElement-8"></a>
@@ -1396,7 +1396,7 @@ Called to log an error level message
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| message | [T:System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k: 'T:System.String') | The string message |
+| message | [T:System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'T:System.String') | The string message |
 
 
 <a name="Org-Reddragonit-BpmEngine-Interfaces-IElement-9"></a>
@@ -1410,8 +1410,8 @@ Called to log an error level message
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| message | [T:System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k: 'T:System.String') | The string formatted message |
-| args | [T:System.Object[]](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k: 'T:System.Object[]') | The arguments to be fed into a string format call agains the message |
+| message | [T:System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'T:System.String') | The string formatted message |
+| args | [T:System.Object[]](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Object[] 'T:System.Object[]') | The arguments to be fed into a string format call agains the message |
 
 
 <a name="Org-Reddragonit-BpmEngine-Interfaces-IElement-10"></a>
@@ -1425,7 +1425,7 @@ Called to log a fatal level message
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| message | [T:System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k: 'T:System.String') | The string message |
+| message | [T:System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'T:System.String') | The string message |
 
 
 <a name="Org-Reddragonit-BpmEngine-Interfaces-IElement-11"></a>
@@ -1439,8 +1439,8 @@ Called to log a fatal level message
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| message | [T:System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k: 'T:System.String') | The string formatted message |
-| args | [T:System.Object[]](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k: 'T:System.Object[]') | The arguments to be fed into a string format call agains the message |
+| message | [T:System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'T:System.String') | The string formatted message |
+| args | [T:System.Object[]](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Object[] 'T:System.Object[]') | The arguments to be fed into a string format call agains the message |
 
 
 <a name="Org-Reddragonit-BpmEngine-Interfaces-IElement-12"></a>
@@ -1454,7 +1454,7 @@ Called to log an exception
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| exception | [T:System.Exception](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k: 'T:System.Exception') | The Exception that occured |
+| exception | [T:System.Exception](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Exception 'T:System.Exception') | The Exception that occured |
 
 
 <a name="Org-Reddragonit-BpmEngine-Interfaces-IProcessInstance-"></a>
@@ -1501,7 +1501,7 @@ This is used to access the values of the process runtime and definition constant
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| name | [T:m(System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k: 'T:m(System.String') | The name of the variable |
+| name | [T:m(System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:m(System.String 'T:m(System.String') | The name of the variable |
 
 
 <a name="Org-Reddragonit-BpmEngine-Interfaces-IProcessInstance-4"></a>
@@ -1529,7 +1529,7 @@ Called to render a PNG image of the process at its current state
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| outputVariables | [T:System.Boolean](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k: 'T:System.Boolean') | Set true to include outputting variables into the image |
+| outputVariables | [T:System.Boolean](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Boolean 'T:System.Boolean') | Set true to include outputting variables into the image |
 | type | [T:Org.Reddragonit.BpmEngine.ImageOuputTypes](#Org-Reddragonit-BpmEngine-ImageOuputTypes- 'T:Org.Reddragonit.BpmEngine.ImageOuputTypes') | The image format to encode the diagram in |
 
 
@@ -1544,7 +1544,7 @@ Called to render an animated version of the process (output in GIF format).  Thi
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| outputVariables | [T:System.Boolean](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k: 'T:System.Boolean') | Set true to output the variables into the diagram |
+| outputVariables | [T:System.Boolean](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Boolean 'T:System.Boolean') | Set true to output the variables into the diagram |
 
 
 <a name="Org-Reddragonit-BpmEngine-Interfaces-IProcessInstance-8"></a>
@@ -1572,7 +1572,7 @@ Used to lock a Thread into waiting for the process to complete including a timeo
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| millisecondsTimeout | [T:System.Int32](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k: 'T:System.Int32') | The timeout for the process to complete |
+| millisecondsTimeout | [T:System.Int32](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Int32 'T:System.Int32') | The timeout for the process to complete |
 
 
 <a name="Org-Reddragonit-BpmEngine-Interfaces-IProcessInstance-11"></a>
@@ -1586,7 +1586,7 @@ Used to lock a Thread into waiting for the process to complete including a timeo
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| timeout | [T:System.TimeSpan](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k: 'T:System.TimeSpan') | The timeout for the process to complete |
+| timeout | [T:System.TimeSpan](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.TimeSpan 'T:System.TimeSpan') | The timeout for the process to complete |
 
 
 <a name="Org-Reddragonit-BpmEngine-Interfaces-IProcessInstance-12"></a>
@@ -1600,8 +1600,8 @@ Used to lock a Thread into waiting for the process to complete including a timeo
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| millisecondsTimeout | [T:System.Int32](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k: 'T:System.Int32') | The timeout for the process to complete |
-| exitContext | [T:System.Boolean](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k: 'T:System.Boolean') | The exitContext variable |
+| millisecondsTimeout | [T:System.Int32](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Int32 'T:System.Int32') | The timeout for the process to complete |
+| exitContext | [T:System.Boolean](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Boolean 'T:System.Boolean') | The exitContext variable |
 
 
 <a name="Org-Reddragonit-BpmEngine-Interfaces-IProcessInstance-13"></a>
@@ -1615,8 +1615,8 @@ Used to lock a Thread into waiting for the process to complete including a timeo
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| timeout | [T:System.TimeSpan](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k: 'T:System.TimeSpan') | The timeout for the process to complete |
-| exitContext | [T:System.Boolean](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k: 'T:System.Boolean') | The exitContext variable |
+| timeout | [T:System.TimeSpan](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.TimeSpan 'T:System.TimeSpan') | The timeout for the process to complete |
+| exitContext | [T:System.Boolean](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Boolean 'T:System.Boolean') | The exitContext variable |
 
 
 <a name="Org-Reddragonit-BpmEngine-Interfaces-IProcessInstance-14"></a>
@@ -1630,7 +1630,7 @@ Used to get an Active User Task by supplying the task ID
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| taskID | [T:System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k: 'T:System.String') | The id of the task to load |
+| taskID | [T:System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'T:System.String') | The id of the task to load |
 
 
 <a name="Org-Reddragonit-BpmEngine-Interfaces-IProcessInstance-15"></a>
@@ -1644,7 +1644,7 @@ Used to get an Active Manual Task by supplying the task ID
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| taskID | [T:System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k: 'T:System.String') | The id of the task to load |
+| taskID | [T:System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'T:System.String') | The id of the task to load |
 
 
 <a name="Org-Reddragonit-BpmEngine-Interfaces-IReadonlyVariables-"></a>
@@ -1670,7 +1670,7 @@ Called to get the value of a process variable
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| name | [T:m(System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k: 'T:m(System.String') | The name of the process variable |
+| name | [T:m(System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:m(System.String 'T:m(System.String') | The name of the process variable |
 
 
 <a name="Org-Reddragonit-BpmEngine-Interfaces-IReadonlyVariables-1"></a>
@@ -1742,7 +1742,7 @@ Called to get or set the value of a process variable
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| name | [T:m(System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k: 'T:m(System.String') | The name of the process variable |
+| name | [T:m(System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:m(System.String 'T:m(System.String') | The name of the process variable |
 
 
 <a name="Org-Reddragonit-BpmEngine-Interfaces-IVariables-1"></a>
@@ -1781,8 +1781,8 @@ Create a new Empty File, only specifying the name and extension.
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| name | [T:System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k: 'T:System.String') | Becomes the Name property of the File. |
-| extension | [T:System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k: 'T:System.String') | Becomes the Extension property of the File. |
+| name | [T:System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'T:System.String') | Becomes the Name property of the File. |
+| extension | [T:System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'T:System.String') | Becomes the Extension property of the File. |
 
 
 <a name="Org-Reddragonit-BpmEngine-sFile-5"></a>
@@ -1796,9 +1796,9 @@ Create with new File with a given content.
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| name | [T:System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k: 'T:System.String') | Becomes the Name property of the File. |
-| extension | [T:System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k: 'T:System.String') | Becomes the Extension property of the File. |
-| content | [T:System.Byte[]](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k: 'T:System.Byte[]') | Becomes the Content property of the File. |
+| name | [T:System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'T:System.String') | Becomes the Name property of the File. |
+| extension | [T:System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'T:System.String') | Becomes the Extension property of the File. |
+| content | [T:System.Byte[]](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Byte[] 'T:System.Byte[]') | Becomes the Content property of the File. |
 
 
 <a name="Org-Reddragonit-BpmEngine-sFile-6"></a>
@@ -1812,10 +1812,10 @@ Create with new File with a given content and Content Type.
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| name | [T:System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k: 'T:System.String') | Becomes the Name property of the File. |
-| extension | [T:System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k: 'T:System.String') | Becomes the Extension property of the File. |
-| contentType | [T:System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k: 'T:System.String') | Becomes the ContentType property of the File. |
-| content | [T:System.Byte[]](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k: 'T:System.Byte[]') | Becomes the Content property of the File. |
+| name | [T:System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'T:System.String') | Becomes the Name property of the File. |
+| extension | [T:System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'T:System.String') | Becomes the Extension property of the File. |
+| contentType | [T:System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'T:System.String') | Becomes the ContentType property of the File. |
+| content | [T:System.Byte[]](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Byte[] 'T:System.Byte[]') | Becomes the Content property of the File. |
 
 
 <a name="Org-Reddragonit-BpmEngine-sFile-0"></a>
@@ -1868,8 +1868,8 @@ Create a new Process Runtime Constant with the given name and value.
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| name | [T:System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k: 'T:System.String') | Becomes the Name property of the variable. |
-| value | [T:System.Object](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k: 'T:System.Object') | Becomes the Value property of the variable. |
+| name | [T:System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'T:System.String') | Becomes the Name property of the variable. |
+| value | [T:System.Object](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Object 'T:System.Object') | Becomes the Value property of the variable. |
 
 
 <a name="Org-Reddragonit-BpmEngine-sProcessRuntimeConstant-0"></a>
@@ -1885,3 +1885,4 @@ The Name of the variable.
 ##### Summary
 
 The Value of the variable.
+
