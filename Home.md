@@ -154,194 +154,213 @@ Creates a new instance of the BusinessProcess passing it the definition, StateLo
 
 
 <a name="Org-Reddragonit-BpmEngine-BusinessProcess-2-onEventStarted"></a>
-######## onEventStarted
+###### onEventStarted
 ```
 public void OnEventStarted(IStepElement Event, IReadonlyVariables variables);{
                 Console.WriteLine("Event {0} inside process {1} has been started with the following variables:",Event.id,Event.Process.id);
                 foreach (string key in variables.FullKeys){
                     Console.WriteLine("\t{0}:{1}",key,variables[key]);
                 }
-            }```
+            }
+```
 
 <a name="Org-Reddragonit-BpmEngine-BusinessProcess-2-onEventCompleted"></a>
-######## onEventCompleted
+###### onEventCompleted
 ```
 public void OnEventCompleted(IStepElement Event, IReadonlyVariables variables){
                 Console.WriteLine("Event {0} inside process {1} has completed with the following variables:",Event.id,Event.Process.id);
                 foreach (string key in variables.FullKeys){
                     Console.WriteLine("\t{0}:{1}",key,variables[key]);
                 }
-            }```
+            }
+```
 
 <a name="Org-Reddragonit-BpmEngine-BusinessProcess-2-onEventError"></a>
-######## onEventError
+###### onEventError
 ```
 public void OnEventError(IStepElement Event, IReadonlyVariables variables){
                     Console.WriteLine("Event {0} inside process {1} had the error {2} occur with the following variables:",new object[]{Event.id,Event.Process.id,variables.Error.Message});
                     foreach (string key in variables.FullKeys){
                         Console.WriteLine("\t{0}:{1}",key,variables[key]);
                     }
-                }```
+                }
+```
 
 <a name="Org-Reddragonit-BpmEngine-BusinessProcess-2-onTaskStarted"></a>
-######## onTaskStarted
+###### onTaskStarted
 ```
 public void OnTaskStarted(IStepElement task, IReadonlyVariables variables){
                     Console.WriteLine("Task {0} inside process {1} has been started with the following variables:",task.id,task.Process.id);
                     foreach (string key in variables.FullKeys){
                         Console.WriteLine("\t{0}:{1}",key,variables[key]);
                     }
-                }```
+                }
+```
 
 <a name="Org-Reddragonit-BpmEngine-BusinessProcess-2-onTaskCompleted"></a>
-######## onTaskCompleted
+###### onTaskCompleted
 ```
 public void OnTaskCompleted(IStepElement task, IReadonlyVariables variables)
                     Console.WriteLine("Task {0} inside process {1} has completed with the following variables:",task.id,task.Process.id);
                     foreach (string key in variables.FullKeys){
                         Console.WriteLine("\t{0}:{1}",key,variables[key]);
                     }
-                }```
+                }
+```
 
 <a name="Org-Reddragonit-BpmEngine-BusinessProcess-2-onTaskError"></a>
-######## onTaskError
+###### onTaskError
 ```
 public void OnTaskError(IStepElement task, IReadonlyVariables variables){
                     Console.WriteLine("Task {0} inside process {1} had the error {2} occur with the following variables:",new object[]{task.id,Event.task.id,variables.Error.Message});
                     foreach (string key in variables.FullKeys){
                         Console.WriteLine("\t{0}:{1}",key,variables[key]);
                     }
-                }```
+                }
+```
 
 <a name="Org-Reddragonit-BpmEngine-BusinessProcess-2-onProcessStarted"></a>
-######## onProcessStarted
+###### onProcessStarted
 ```
 public void OnProcessStarted(IElement process, IReadonlyVariables variables){
                     Console.WriteLine("Process {0} has been started with the following variables:",process.id);
                     foreach (string key in variables.FullKeys){
                         Console.WriteLine("\t{0}:{1}",key,variables[key]);
                     }
-                }```
+                }
+```
 
 <a name="Org-Reddragonit-BpmEngine-BusinessProcess-2-onProcessCompleted"></a>
-######## onProcessCompleted
+###### onProcessCompleted
 ```
 public void OnProcessCompleted(IElement process, IReadonlyVariables variables){
                     Console.WriteLine("Process {0} has completed with the following variables:",process.id);
                     foreach (string key in variables.FullKeys){
                         Console.WriteLine("\t{0}:{1}",key,variables[key]);
                     }
-                }```
+                }
+```
 
 <a name="Org-Reddragonit-BpmEngine-BusinessProcess-2-onProcessError"></a>
-######## onProcessError
+###### onProcessError
 ```
 public void OnProcessError(IElement process, IElement sourceElement, IReadonlyVariables variables){
                     Console.WriteLine("Element {0} inside process {1} had the error {2} occur with the following variables:",new object[]{sourceElement.id,process.id,variables.Error.Message});
                     foreach (string key in variables.FullKeys){
                         Console.WriteLine("\t{0}:{1}",key,variables[key]);
                     }
-                }```
+                }
+```
 
 <a name="Org-Reddragonit-BpmEngine-BusinessProcess-2-onSequenceFlowCompleted"></a>
-######## onSequenceFlowCompleted
+###### onSequenceFlowCompleted
 ```
 public void OnSequenceFlowCompleted(IElement flow, IReadonlyVariables variables){
                     Console.WriteLine("Sequence Flow {0} has been completed with the following variables:",flow.id);
                     foreach (string key in variables.FullKeys){
                         Console.WriteLine("\t{0}:{1}",key,variables[key]);
                     }
-                }```
+                }
+```
 
 <a name="Org-Reddragonit-BpmEngine-BusinessProcess-2-onMessageFlowCompleted"></a>
-######## onMessageFlowCompleted
+###### onMessageFlowCompleted
 ```
 public void OnMessageFlowCompleted(IElement flow, IReadonlyVariables variables){
                     Console.WriteLine("Message Flow {0} has been completed with the following variables:",flow.id);
                     foreach (string key in variables.FullKeys){
                         Console.WriteLine("\t{0}:{1}",key,variables[key]);
                     }
-                }```
+                }
+```
 
 <a name="Org-Reddragonit-BpmEngine-BusinessProcess-2-onGatewayStarted"></a>
-######## onGatewayStarted
+###### onGatewayStarted
 ```
 public void OnGatewayStarted(IStepElement gateway, IReadonlyVariables variables){
                     Console.WriteLine("Gateway {0} inside process {1} has been started with the following variables:",gateway.id,gateway.Process.id);
                     foreach (string key in variables.FullKeys){
                         Console.WriteLine("\t{0}:{1}",key,variables[key]);
                     }
-                }```
+                }
+```
 
 <a name="Org-Reddragonit-BpmEngine-BusinessProcess-2-onGatewayCompleted"></a>
-######## onGatewayCompleted
+###### onGatewayCompleted
 ```
 public void OnGatewayCompleted(IStepElement gateway, IReadonlyVariables variables){
                     Console.WriteLine("Gateway {0} inside process {1} has completed with the following variables:",gateway.id,gateway.Process.id);
                     foreach (string key in variables.FullKeys){
                         Console.WriteLine("\t{0}:{1}",key,variables[key]);
                     }
-                }```
+                }
+```
 
 <a name="Org-Reddragonit-BpmEngine-BusinessProcess-2-onGatewayError"></a>
-######## onGatewayError
+###### onGatewayError
 ```
 public void OnGatewayError(IStepElement gateway, IReadonlyVariables variables){
                     Console.WriteLine("Gateway {0} inside process {1} had the error {2} occur with the following variables:",new object[]{gateway.id,gateway.Process.id,variables.Error.Message});
                     foreach (string key in variables.FullKeys){
                         Console.WriteLine("\t{0}:{1}",key,variables[key]);
                     }
-                }```
+                }
+```
 
 <a name="Org-Reddragonit-BpmEngine-BusinessProcess-2-onSubProcessStarted"></a>
-######## onSubProcessStarted
+###### onSubProcessStarted
 ```
 public void OnSubProcessStarted(IStepElement SubProcess, IReadonlyVariables variables){
                     Console.WriteLine("Sub Process {0} inside process {1} has been started with the following variables:",SubProcess.id,SubProcess.Process.id);
                     foreach (string key in variables.FullKeys){
                         Console.WriteLine("\t{0}:{1}",key,variables[key]);
                     }
-                }```
+                }
+```
 
 <a name="Org-Reddragonit-BpmEngine-BusinessProcess-2-onSubProcessCompleted"></a>
-######## onSubProcessCompleted
+###### onSubProcessCompleted
 ```
 public void OnSubProcessCompleted(IStepElement SubProcess, IReadonlyVariables variables){
                     Console.WriteLine("Sub Process {0} inside process {1} has completed with the following variables:",SubProcess.id,SubProcess.Process.id);
                     foreach (string key in variables.FullKeys){
                         Console.WriteLine("\t{0}:{1}",key,variables[key]);
                     }
-                }```
+                }
+```
 
 <a name="Org-Reddragonit-BpmEngine-BusinessProcess-2-onSubProcessError"></a>
-######## onSubProcessError
+###### onSubProcessError
 ```
 public void OnSubProcessError(IStepElement SubProcess, IReadonlyVariables variables){
                     Console.WriteLine("Sub Process {0} inside process {1} had the error {2} occur with the following variables:",new object[]{SubProcess.id,SubProcess.Process.id,variables.Error.Message});
                     foreach (string key in variables.FullKeys){
                         Console.WriteLine("\t{0}:{1}",key,variables[key]);
                     }
-                }```
+                }
+```
 
 <a name="Org-Reddragonit-BpmEngine-BusinessProcess-2-onStateChange"></a>
-######## onStateChange
+###### onStateChange
 ```
 public void OnStateChange(XmlDocument stateDocument){
                     Console.WriteLine("Current Process State: \n{0}",stateDocument.OuterXML);
-                }```
+                }
+```
 
 <a name="Org-Reddragonit-BpmEngine-BusinessProcess-2-onElementAborted"></a>
-######## onElementAborted
+###### onElementAborted
 ```
 public void OnStepAborted(IElement element, IElement source, IReadonlyVariables variables){
                     Console.WriteLine("Element {0} inside process {1} has been aborted by {2} with the following variables:",element.id,element.Process.id,source.id);
                     foreach (string key in variables.FullKeys){
                         Console.WriteLine("\t{0}:{1}",key,variables[key]);
                     }
-                }```
+                }
+```
 
 <a name="Org-Reddragonit-BpmEngine-BusinessProcess-2-isEventStartValid"></a>
-######## isEventStartValid
+###### isEventStartValid
 ```
 XML:
             <bpmn:startEvent id="StartEvent_0ikjhwl">
@@ -364,10 +383,11 @@ XML:
                     }
                 }
                 return true;
-            }```
+            }
+```
 
 <a name="Org-Reddragonit-BpmEngine-BusinessProcess-2-isProcessStartValid"></a>
-######## isProcessStartValid
+###### isProcessStartValid
 ```
 XML:
             <bpmn:process id="Process_1" isExecutable="false">
@@ -390,10 +410,11 @@ XML:
                     }
                 }
                 return true;
-            }```
+            }
+```
 
 <a name="Org-Reddragonit-BpmEngine-BusinessProcess-2-isFlowValid"></a>
-######## isFlowValid
+###### isFlowValid
 ```
 XML:
             <bpmn:outgoing>SequenceFlow_1jma3bu
@@ -415,10 +436,11 @@ XML:
                     }
                 }
                 return true;
-            }```
+            }
+```
 
 <a name="Org-Reddragonit-BpmEngine-BusinessProcess-2-processBusinessRuleTask"></a>
-######## processBusinessRuleTask
+###### processBusinessRuleTask
 ```
 XML:
             <bpmn:businessRuleTask id="BusinessRule_0ikjhwl">
@@ -462,10 +484,11 @@ XML:
                         }
                     }
                 }
-            }```
+            }
+```
 
 <a name="Org-Reddragonit-BpmEngine-BusinessProcess-2-beginManualTask"></a>
-######## beginManualTask
+###### beginManualTask
 ```
 XML:
             <bpmn:manualTask id="ManualTask_0ikjhwl">
@@ -489,7 +512,8 @@ XML:
                     }
                 }
                 task.MarkComplete();
-            }```
+            }
+```
 
 <a name="Org-Reddragonit-BpmEngine-BusinessProcess-0"></a>
 ### Document `property`
@@ -681,7 +705,8 @@ public void _OnElementStarted(IStepElement element,IReadonlyVariables variables)
                     foreach (string key in variables.FullKeys){
                         Console.WriteLine("\t{0}:{1}",key,variables[key]);
                     }
-                }```
+                }
+```
 
 <a name="Org-Reddragonit-BpmEngine-OnElementAborted-"></a>
 ## OnElementAborted `type`
@@ -715,7 +740,8 @@ public void _OnElementAborted(IElement element,IElement source,IReadonlyVariable
                     foreach (string key in variables.FullKeys){
                         Console.WriteLine("\t{0}:{1}",key,variables[key]);
                     }
-                }```
+                }
+```
 
 <a name="Org-Reddragonit-BpmEngine-OnProcessEvent-"></a>
 ## OnProcessEvent `type`
@@ -748,7 +774,8 @@ public void _ProcessStarted(IElement process,IReadonlyVariables variables){
                     foreach (string key in variables.FullKeys){
                         Console.WriteLine("\t{0}:{1}",key,variables[key]);
                     }
-                }```
+                }
+```
 
 <a name="Org-Reddragonit-BpmEngine-OnFlowComplete-"></a>
 ## OnFlowComplete `type`
@@ -781,7 +808,8 @@ public void _OnFlowCompleted(IElement element,IReadonlyVariables variables){
                     foreach (string key in variables.FullKeys){
                         Console.WriteLine("\t{0}:{1}",key,variables[key]);
                     }
-                }```
+                }
+```
 
 <a name="Org-Reddragonit-BpmEngine-OnProcessErrorEvent-"></a>
 ## OnProcessErrorEvent `type`
@@ -815,7 +843,8 @@ public void _ProcessError(IElement process,IElement sourceElement, IReadonlyVari
                     foreach (string key in variables.FullKeys){
                         Console.WriteLine("\t{0}:{1}",key,variables[key]);
                     }
-                }```
+                }
+```
 
 <a name="Org-Reddragonit-BpmEngine-OnStateChange-"></a>
 ## OnStateChange `type`
@@ -840,7 +869,8 @@ This delegate is implemented to get triggered when the Process State changes.  T
 ```
 public void _StateChange(XmlDocument stateDocument){
                     Console.WriteLine("Current Process State: \n{0}",stateDocument.OuterXML);
-                }```
+                }
+```
 
 <a name="Org-Reddragonit-BpmEngine-IsEventStartValid-"></a>
 ## IsEventStartValid `type`
@@ -888,7 +918,8 @@ public bool _EventStartValid(IStepElement Event, IVariables variables){
                     }
                 }
                 return true;
-            }```
+            }
+```
 
 <a name="Org-Reddragonit-BpmEngine-IsProcessStartValid-"></a>
 ## IsProcessStartValid `type`
@@ -936,7 +967,8 @@ public bool _ProcessStartValid(IElement process, IVariables variables){
                     }
                 }
                 return true;
-            }```
+            }
+```
 
 <a name="Org-Reddragonit-BpmEngine-IsFlowValid-"></a>
 ## IsFlowValid `type`
@@ -983,7 +1015,8 @@ public bool _FlowValid(IElement flow, IVariables variables){
                     }
                 }
                 return true;
-            }```
+            }
+```
 
 <a name="Org-Reddragonit-BpmEngine-ProcessTask-"></a>
 ## ProcessTask `type`
@@ -1050,7 +1083,8 @@ public void _ProcessBusinessRuleTask(ITask task)
                         }
                     }
                 }
-            }```
+            }
+```
 
 <a name="Org-Reddragonit-BpmEngine-StartManualTask-"></a>
 ## StartManualTask `type`
@@ -1097,7 +1131,8 @@ public void _ProcessManualTask(IManualTask task)
                     }
                 }
                 task.MarkComplete();
-            }```
+            }
+```
 
 <a name="Org-Reddragonit-BpmEngine-StartUserTask-"></a>
 ## StartUserTask `type`
@@ -1146,7 +1181,8 @@ public void _ProcessUserTask(IUserTask task)
                     }
                 }
                 task.MarkComplete();
-            }```
+            }
+```
 
 <a name="Org-Reddragonit-BpmEngine-LogLine-"></a>
 ## LogLine `type`
@@ -1885,3 +1921,4 @@ The Name of the variable.
 ##### Summary
 
 The Value of the variable.
+
