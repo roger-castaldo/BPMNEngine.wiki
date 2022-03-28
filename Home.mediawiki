@@ -89,7 +89,7 @@ Welcome to BPMEngine a library designed to execute BPMN 2.0 compliant diagrams (
   - [Name](#Org-Reddragonit-BpmEngine-sProcessRuntimeConstant-0 'Org.Reddragonit.BpmEngine.sProcessRuntimeConstant.Name')
   - [Value](#Org-Reddragonit-BpmEngine-sProcessRuntimeConstant-1 'Org.Reddragonit.BpmEngine.sProcessRuntimeConstant.Value')
 
-<a name="'Org-Reddragonit-BpmEngine-BusinessProcess-'"></a>
+<a name="Org-Reddragonit-BpmEngine-BusinessProcess-"></a>
 ## BusinessProcess `type`
 
 ##### Namespace
@@ -103,7 +103,7 @@ This class is the primary class for the library.  It implements a Business Proce
             the suspended state loaded and resumed.  It can also be cloned, including the current state and delegates in order to have more than once instance 
             of the given process executing.
 
-<a name='Org-Reddragonit-BpmEngine-BusinessProcess-2'></a>
+<a name="Org-Reddragonit-BpmEngine-BusinessProcess-2"></a>
 ### #ctor(doc,stateLogLevel,constants,logLine,logException,onEventStarted,onEventCompleted,onEventError,onTaskStarted,onTaskCompleted,onTaskError,onProcessStarted,onProcessCompleted,onProcessError,onSequenceFlowCompleted,onMessageFlowCompleted,onGatewayStarted,onGatewayCompleted,onGatewayError,onSubProcessStarted,onSubProcessCompleted,onSubProcessError,onStateChange,onElementAborted,isEventStartValid,isProcessStartValid,isFlowValid,processBusinessRuleTask,beginManualTask,processRecieveTask,processScriptTask,processSendTask,processServiceTask,processTask) `constructor`
 
 ##### Summary
@@ -491,14 +491,14 @@ XML:
                 task.MarkComplete();
             }```
 
-<a name='Org-Reddragonit-BpmEngine-BusinessProcess-0'></a>
+<a name="Org-Reddragonit-BpmEngine-BusinessProcess-0"></a>
 ### Document `property`
 
 ##### Summary
 
 The XML Document that was supplied to the constructor containing the BPMN 2.0 definition
 
-<a name='Org-Reddragonit-BpmEngine-BusinessProcess-1'></a>
+<a name="Org-Reddragonit-BpmEngine-BusinessProcess-1"></a>
 ### Item `property`
 
 ##### Summary
@@ -512,7 +512,7 @@ This is used to access the values of the process runtime and definition constant
 | name | [T:m(System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k: 'T:m(System.String') | The name of the variable |
 
 
-<a name='Org-Reddragonit-BpmEngine-BusinessProcess-3'></a>
+<a name="Org-Reddragonit-BpmEngine-BusinessProcess-3"></a>
 ### LoadState(doc,autoResume,logLine,logException,onEventStarted,onEventCompleted,onEventError,onTaskStarted,onTaskCompleted,onTaskError,onProcessStarted,onProcessCompleted,onProcessError,onSequenceFlowCompleted,onMessageFlowCompleted,onGatewayStarted,onGatewayCompleted,onGatewayError,onSubProcessStarted,onSubProcessCompleted,onSubProcessError,onStateChange,onElementAborted,isEventStartValid,isProcessStartValid,isFlowValid,processBusinessRuleTask,beginManualTask,processRecieveTask,processScriptTask,processSendTask,processServiceTask,processTask,beginUserTask,) `method`
 
 ##### Summary
@@ -560,7 +560,7 @@ Called to load a Process Instance from a stored State Document
 |  | [T:Org.Reddragonit.BpmEngine.LogLevels](#Org-Reddragonit-BpmEngine-LogLevels- 'T:Org.Reddragonit.BpmEngine.LogLevels') |  |
 
 
-<a name='Org-Reddragonit-BpmEngine-BusinessProcess-4'></a>
+<a name="Org-Reddragonit-BpmEngine-BusinessProcess-4"></a>
 ### Diagram(outputVariables) `method`
 
 ##### Summary
@@ -574,7 +574,7 @@ Called to render a PNG image of the process
 | outputVariables | [T:Org.Reddragonit.BpmEngine.ImageOuputTypes](#Org-Reddragonit-BpmEngine-ImageOuputTypes- 'T:Org.Reddragonit.BpmEngine.ImageOuputTypes') | Set true to include outputting variables into the image |
 
 
-<a name='Org-Reddragonit-BpmEngine-BusinessProcess-5'></a>
+<a name="Org-Reddragonit-BpmEngine-BusinessProcess-5"></a>
 ### BeginProcess(pars,logLine,logException,onEventStarted,onEventCompleted,onEventError,onTaskStarted,onTaskCompleted,onTaskError,onProcessStarted,onProcessCompleted,onProcessError,onSequenceFlowCompleted,onMessageFlowCompleted,onGatewayStarted,onGatewayCompleted,onGatewayError,onSubProcessStarted,onSubProcessCompleted,onSubProcessError,onStateChange,onElementAborted,isEventStartValid,isProcessStartValid,isFlowValid,processBusinessRuleTask,beginManualTask,processRecieveTask,processScriptTask,processSendTask,processServiceTask,processTask,beginUserTask,,) `method`
 
 ##### Summary
@@ -622,14 +622,14 @@ Called to start and instance of the defined BusinessProcess
 |  | [T:Org.Reddragonit.BpmEngine.LogLevels](#Org-Reddragonit-BpmEngine-LogLevels- 'T:Org.Reddragonit.BpmEngine.LogLevels') |  |
 
 
-<a name='Org-Reddragonit-BpmEngine-BusinessProcess-6'></a>
+<a name="Org-Reddragonit-BpmEngine-BusinessProcess-6"></a>
 ### Dispose `method`
 
 ##### Summary
 
 Called to Dispose of the given process instance.
 
-<a name='Org-Reddragonit-BpmEngine-BusinessProcess-7'></a>
+<a name="Org-Reddragonit-BpmEngine-BusinessProcess-7"></a>
 ### Equals(obj) `method`
 
 ##### Summary
@@ -643,14 +643,14 @@ Compares a given process instance to this instance to see if they are the same.
 | obj | [T:System.Object](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k: 'T:System.Object') | The Business Process instance to compare this one to. |
 
 
-<a name='Org-Reddragonit-BpmEngine-BusinessProcess-8'></a>
+<a name="Org-Reddragonit-BpmEngine-BusinessProcess-8"></a>
 ### GetHashCode `method`
 
 ##### Summary
 
 Returns the HashCode of the Business Process instance.
 
-<a name="'Org-Reddragonit-BpmEngine-OnElementEvent-'"></a>
+<a name="Org-Reddragonit-BpmEngine-OnElementEvent-"></a>
 ## OnElementEvent `type`
 
 ##### Namespace
@@ -683,7 +683,7 @@ public void _OnElementStarted(IStepElement element,IReadonlyVariables variables)
                     }
                 }```
 
-<a name="'Org-Reddragonit-BpmEngine-OnElementAborted-'"></a>
+<a name="Org-Reddragonit-BpmEngine-OnElementAborted-"></a>
 ## OnElementAborted `type`
 
 ##### Namespace
@@ -717,7 +717,7 @@ public void _OnElementAborted(IElement element,IElement source,IReadonlyVariable
                     }
                 }```
 
-<a name="'Org-Reddragonit-BpmEngine-OnProcessEvent-'"></a>
+<a name="Org-Reddragonit-BpmEngine-OnProcessEvent-"></a>
 ## OnProcessEvent `type`
 
 ##### Namespace
@@ -750,7 +750,7 @@ public void _ProcessStarted(IElement process,IReadonlyVariables variables){
                     }
                 }```
 
-<a name="'Org-Reddragonit-BpmEngine-OnFlowComplete-'"></a>
+<a name="Org-Reddragonit-BpmEngine-OnFlowComplete-"></a>
 ## OnFlowComplete `type`
 
 ##### Namespace
@@ -783,7 +783,7 @@ public void _OnFlowCompleted(IElement element,IReadonlyVariables variables){
                     }
                 }```
 
-<a name="'Org-Reddragonit-BpmEngine-OnProcessErrorEvent-'"></a>
+<a name="Org-Reddragonit-BpmEngine-OnProcessErrorEvent-"></a>
 ## OnProcessErrorEvent `type`
 
 ##### Namespace
@@ -817,7 +817,7 @@ public void _ProcessError(IElement process,IElement sourceElement, IReadonlyVari
                     }
                 }```
 
-<a name="'Org-Reddragonit-BpmEngine-OnStateChange-'"></a>
+<a name="Org-Reddragonit-BpmEngine-OnStateChange-"></a>
 ## OnStateChange `type`
 
 ##### Namespace
@@ -842,7 +842,7 @@ public void _StateChange(XmlDocument stateDocument){
                     Console.WriteLine("Current Process State: \n{0}",stateDocument.OuterXML);
                 }```
 
-<a name="'Org-Reddragonit-BpmEngine-IsEventStartValid-'"></a>
+<a name="Org-Reddragonit-BpmEngine-IsEventStartValid-"></a>
 ## IsEventStartValid `type`
 
 ##### Namespace
@@ -890,7 +890,7 @@ public bool _EventStartValid(IStepElement Event, IVariables variables){
                 return true;
             }```
 
-<a name="'Org-Reddragonit-BpmEngine-IsProcessStartValid-'"></a>
+<a name="Org-Reddragonit-BpmEngine-IsProcessStartValid-"></a>
 ## IsProcessStartValid `type`
 
 ##### Namespace
@@ -938,7 +938,7 @@ public bool _ProcessStartValid(IElement process, IVariables variables){
                 return true;
             }```
 
-<a name="'Org-Reddragonit-BpmEngine-IsFlowValid-'"></a>
+<a name="Org-Reddragonit-BpmEngine-IsFlowValid-"></a>
 ## IsFlowValid `type`
 
 ##### Namespace
@@ -985,7 +985,7 @@ public bool _FlowValid(IElement flow, IVariables variables){
                 return true;
             }```
 
-<a name="'Org-Reddragonit-BpmEngine-ProcessTask-'"></a>
+<a name="Org-Reddragonit-BpmEngine-ProcessTask-"></a>
 ## ProcessTask `type`
 
 ##### Namespace
@@ -1052,7 +1052,7 @@ public void _ProcessBusinessRuleTask(ITask task)
                 }
             }```
 
-<a name="'Org-Reddragonit-BpmEngine-StartManualTask-'"></a>
+<a name="Org-Reddragonit-BpmEngine-StartManualTask-"></a>
 ## StartManualTask `type`
 
 ##### Namespace
@@ -1099,7 +1099,7 @@ public void _ProcessManualTask(IManualTask task)
                 task.MarkComplete();
             }```
 
-<a name="'Org-Reddragonit-BpmEngine-StartUserTask-'"></a>
+<a name="Org-Reddragonit-BpmEngine-StartUserTask-"></a>
 ## StartUserTask `type`
 
 ##### Namespace
@@ -1148,7 +1148,7 @@ public void _ProcessUserTask(IUserTask task)
                 task.MarkComplete();
             }```
 
-<a name="'Org-Reddragonit-BpmEngine-LogLine-'"></a>
+<a name="Org-Reddragonit-BpmEngine-LogLine-"></a>
 ## LogLine `type`
 
 ##### Namespace
@@ -1172,7 +1172,7 @@ This delegate is implemented to be called when a Log Line Entry is made by a pro
 | message | ---- | The log entry |
 
 
-<a name="'Org-Reddragonit-BpmEngine-LogException-'"></a>
+<a name="Org-Reddragonit-BpmEngine-LogException-"></a>
 ## LogException `type`
 
 ##### Namespace
@@ -1195,7 +1195,7 @@ This delegate is implemented to be called when a Log Exception is made by a proc
 | exception | ---- | The exception that occured |
 
 
-<a name="'Org-Reddragonit-BpmEngine-LogLevels-'"></a>
+<a name="Org-Reddragonit-BpmEngine-LogLevels-"></a>
 ## LogLevels `type`
 
 ##### Namespace
@@ -1206,7 +1206,7 @@ Org.Reddragonit.BpmEngine
 
 This enumartor is used to specify the level of logging a process will log within its state.  It is also used to specify the log level messages recieved through the log line delegate are applied to.
 
-<a name="'Org-Reddragonit-BpmEngine-ImageOuputTypes-'"></a>
+<a name="Org-Reddragonit-BpmEngine-ImageOuputTypes-"></a>
 ## ImageOuputTypes `type`
 
 ##### Namespace
@@ -1217,7 +1217,7 @@ Org.Reddragonit.BpmEngine
 
 This enumartor is used to specify the format of the diagram image to output
 
-<a name="'Org-Reddragonit-BpmEngine-InvalidProcessDefinitionException-'"></a>
+<a name="Org-Reddragonit-BpmEngine-InvalidProcessDefinitionException-"></a>
 ## InvalidProcessDefinitionException `type`
 
 ##### Namespace
@@ -1228,14 +1228,14 @@ Org.Reddragonit.BpmEngine
 
 This Exception gets thrown on the loading of a Process Definition inside a BusinessProcess class when the definition is found to be invalid.
 
-<a name='Org-Reddragonit-BpmEngine-InvalidProcessDefinitionException-0'></a>
+<a name="Org-Reddragonit-BpmEngine-InvalidProcessDefinitionException-0"></a>
 ### ProcessExceptions `property`
 
 ##### Summary
 
 The Exception(s) thrown during the validation process.
 
-<a name="'Org-Reddragonit-BpmEngine-MissingAttributeException-'"></a>
+<a name="Org-Reddragonit-BpmEngine-MissingAttributeException-"></a>
 ## MissingAttributeException `type`
 
 ##### Namespace
@@ -1246,7 +1246,7 @@ Org.Reddragonit.BpmEngine
 
 This Exception is thrown when a required attribute is missing from an Element found within the definition
 
-<a name="'Org-Reddragonit-BpmEngine-InvalidAttributeValueException-'"></a>
+<a name="Org-Reddragonit-BpmEngine-InvalidAttributeValueException-"></a>
 ## InvalidAttributeValueException `type`
 
 ##### Namespace
@@ -1257,7 +1257,7 @@ Org.Reddragonit.BpmEngine
 
 This Exception is thrown when an attribute value is not valid on an Element found within the definition
 
-<a name="'Org-Reddragonit-BpmEngine-InvalidElementException-'"></a>
+<a name="Org-Reddragonit-BpmEngine-InvalidElementException-"></a>
 ## InvalidElementException `type`
 
 ##### Namespace
@@ -1268,7 +1268,7 @@ Org.Reddragonit.BpmEngine
 
 This Exception is thrown when an Element found within the definition is not valid
 
-<a name="'Org-Reddragonit-BpmEngine-NotSuspendedException-'"></a>
+<a name="Org-Reddragonit-BpmEngine-NotSuspendedException-"></a>
 ## NotSuspendedException `type`
 
 ##### Namespace
@@ -1279,7 +1279,7 @@ Org.Reddragonit.BpmEngine
 
 This Exception is thrown when a Business Process is told to Resume but is not Suspended
 
-<a name="'Org-Reddragonit-BpmEngine-Interfaces-IElement-'"></a>
+<a name="Org-Reddragonit-BpmEngine-Interfaces-IElement-"></a>
 ## IElement `type`
 
 ##### Namespace
@@ -1290,21 +1290,21 @@ Org.Reddragonit.BpmEngine.Interfaces
 
 This interface is the parent interface for ALL process elements (which are XML nodes)
 
-<a name='Org-Reddragonit-BpmEngine-Interfaces-IElement-0'></a>
+<a name="Org-Reddragonit-BpmEngine-Interfaces-IElement-0"></a>
 ### id `property`
 
 ##### Summary
 
 The unique ID of the element from the process
 
-<a name='Org-Reddragonit-BpmEngine-Interfaces-IElement-1'></a>
+<a name="Org-Reddragonit-BpmEngine-Interfaces-IElement-1"></a>
 ### SubNodes `property`
 
 ##### Summary
 
 The child XMLNodes from the process element
 
-<a name='Org-Reddragonit-BpmEngine-Interfaces-IElement-2'></a>
+<a name="Org-Reddragonit-BpmEngine-Interfaces-IElement-2"></a>
 ### Item `property`
 
 ##### Summary
@@ -1318,7 +1318,7 @@ This is called to get an attribute value from the process element
 | attributeName | [T:m(System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k: 'T:m(System.String') | The name of the attribute |
 
 
-<a name='Org-Reddragonit-BpmEngine-Interfaces-IElement-3'></a>
+<a name="Org-Reddragonit-BpmEngine-Interfaces-IElement-3"></a>
 ### ExtensionElement `property`
 
 ##### Summary
@@ -1327,7 +1327,7 @@ The extensions element if it exists.  This element is what is used in BPMN 2.0 t
             woudl allow you to extend the definition beyond the business process diagraming and into more of a realm for building it.  Such as Script and Condition 
             elements that this library implements.
 
-<a name='Org-Reddragonit-BpmEngine-Interfaces-IElement-4'></a>
+<a name="Org-Reddragonit-BpmEngine-Interfaces-IElement-4"></a>
 ### Debug(message) `method`
 
 ##### Summary
@@ -1341,7 +1341,7 @@ Called to log a debug level message
 | message | [T:System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k: 'T:System.String') | The string message |
 
 
-<a name='Org-Reddragonit-BpmEngine-Interfaces-IElement-5'></a>
+<a name="Org-Reddragonit-BpmEngine-Interfaces-IElement-5"></a>
 ### Debug(message,args) `method`
 
 ##### Summary
@@ -1356,7 +1356,7 @@ Called to log a debug level message
 | args | [T:System.Object[]](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k: 'T:System.Object[]') | The arguments to be fed into a string format call agains the message |
 
 
-<a name='Org-Reddragonit-BpmEngine-Interfaces-IElement-6'></a>
+<a name="Org-Reddragonit-BpmEngine-Interfaces-IElement-6"></a>
 ### Info(message) `method`
 
 ##### Summary
@@ -1370,7 +1370,7 @@ Called to log an info level message
 | message | [T:System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k: 'T:System.String') | The string message |
 
 
-<a name='Org-Reddragonit-BpmEngine-Interfaces-IElement-7'></a>
+<a name="Org-Reddragonit-BpmEngine-Interfaces-IElement-7"></a>
 ### Info(message,args) `method`
 
 ##### Summary
@@ -1385,7 +1385,7 @@ Called to log an info level message
 | args | [T:System.Object[]](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k: 'T:System.Object[]') | The arguments to be fed into a string format call agains the message |
 
 
-<a name='Org-Reddragonit-BpmEngine-Interfaces-IElement-8'></a>
+<a name="Org-Reddragonit-BpmEngine-Interfaces-IElement-8"></a>
 ### Error(message) `method`
 
 ##### Summary
@@ -1399,7 +1399,7 @@ Called to log an error level message
 | message | [T:System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k: 'T:System.String') | The string message |
 
 
-<a name='Org-Reddragonit-BpmEngine-Interfaces-IElement-9'></a>
+<a name="Org-Reddragonit-BpmEngine-Interfaces-IElement-9"></a>
 ### Error(message,args) `method`
 
 ##### Summary
@@ -1414,7 +1414,7 @@ Called to log an error level message
 | args | [T:System.Object[]](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k: 'T:System.Object[]') | The arguments to be fed into a string format call agains the message |
 
 
-<a name='Org-Reddragonit-BpmEngine-Interfaces-IElement-10'></a>
+<a name="Org-Reddragonit-BpmEngine-Interfaces-IElement-10"></a>
 ### Fatal(message) `method`
 
 ##### Summary
@@ -1428,7 +1428,7 @@ Called to log a fatal level message
 | message | [T:System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k: 'T:System.String') | The string message |
 
 
-<a name='Org-Reddragonit-BpmEngine-Interfaces-IElement-11'></a>
+<a name="Org-Reddragonit-BpmEngine-Interfaces-IElement-11"></a>
 ### Fatal(message,args) `method`
 
 ##### Summary
@@ -1443,7 +1443,7 @@ Called to log a fatal level message
 | args | [T:System.Object[]](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k: 'T:System.Object[]') | The arguments to be fed into a string format call agains the message |
 
 
-<a name='Org-Reddragonit-BpmEngine-Interfaces-IElement-12'></a>
+<a name="Org-Reddragonit-BpmEngine-Interfaces-IElement-12"></a>
 ### Exception(exception) `method`
 
 ##### Summary
@@ -1457,7 +1457,7 @@ Called to log an exception
 | exception | [T:System.Exception](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k: 'T:System.Exception') | The Exception that occured |
 
 
-<a name="'Org-Reddragonit-BpmEngine-Interfaces-IProcessInstance-'"></a>
+<a name="Org-Reddragonit-BpmEngine-Interfaces-IProcessInstance-"></a>
 ## IProcessInstance `type`
 
 ##### Namespace
@@ -1469,28 +1469,28 @@ Org.Reddragonit.BpmEngine.Interfaces
 This interface defines a running instance of a Business Process and will have its own Unique ID.  It contains its own state 
             defining the state of this instance.
 
-<a name='Org-Reddragonit-BpmEngine-Interfaces-IProcessInstance-0'></a>
+<a name="Org-Reddragonit-BpmEngine-Interfaces-IProcessInstance-0"></a>
 ### Document `property`
 
 ##### Summary
 
 The XML Document that was supplied to the constructor containing the BPMN 2.0 definition
 
-<a name='Org-Reddragonit-BpmEngine-Interfaces-IProcessInstance-1'></a>
+<a name="Org-Reddragonit-BpmEngine-Interfaces-IProcessInstance-1"></a>
 ### CurrentState `property`
 
 ##### Summary
 
 The Process State of this instance
 
-<a name='Org-Reddragonit-BpmEngine-Interfaces-IProcessInstance-2'></a>
+<a name="Org-Reddragonit-BpmEngine-Interfaces-IProcessInstance-2"></a>
 ### StateLogLevel `property`
 
 ##### Summary
 
 The log level to use inside the state document for logging
 
-<a name='Org-Reddragonit-BpmEngine-Interfaces-IProcessInstance-3'></a>
+<a name="Org-Reddragonit-BpmEngine-Interfaces-IProcessInstance-3"></a>
 ### Item `property`
 
 ##### Summary
@@ -1504,21 +1504,21 @@ This is used to access the values of the process runtime and definition constant
 | name | [T:m(System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k: 'T:m(System.String') | The name of the variable |
 
 
-<a name='Org-Reddragonit-BpmEngine-Interfaces-IProcessInstance-4'></a>
+<a name="Org-Reddragonit-BpmEngine-Interfaces-IProcessInstance-4"></a>
 ### Keys `property`
 
 ##### Summary
 
 Called to obtain the names of all process runtime and definition constants
 
-<a name='Org-Reddragonit-BpmEngine-Interfaces-IProcessInstance-5'></a>
+<a name="Org-Reddragonit-BpmEngine-Interfaces-IProcessInstance-5"></a>
 ### Resume `method`
 
 ##### Summary
 
 Called to Resume a suspended process.  Will fail if the process is not currently suspended.
 
-<a name='Org-Reddragonit-BpmEngine-Interfaces-IProcessInstance-6'></a>
+<a name="Org-Reddragonit-BpmEngine-Interfaces-IProcessInstance-6"></a>
 ### Diagram(outputVariables,type) `method`
 
 ##### Summary
@@ -1533,7 +1533,7 @@ Called to render a PNG image of the process at its current state
 | type | [T:Org.Reddragonit.BpmEngine.ImageOuputTypes](#Org-Reddragonit-BpmEngine-ImageOuputTypes- 'T:Org.Reddragonit.BpmEngine.ImageOuputTypes') | The image format to encode the diagram in |
 
 
-<a name='Org-Reddragonit-BpmEngine-Interfaces-IProcessInstance-7'></a>
+<a name="Org-Reddragonit-BpmEngine-Interfaces-IProcessInstance-7"></a>
 ### Animate(outputVariables) `method`
 
 ##### Summary
@@ -1547,21 +1547,21 @@ Called to render an animated version of the process (output in GIF format).  Thi
 | outputVariables | [T:System.Boolean](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k: 'T:System.Boolean') | Set true to output the variables into the diagram |
 
 
-<a name='Org-Reddragonit-BpmEngine-Interfaces-IProcessInstance-8'></a>
+<a name="Org-Reddragonit-BpmEngine-Interfaces-IProcessInstance-8"></a>
 ### Suspend `method`
 
 ##### Summary
 
 Called to suspend this instance
 
-<a name='Org-Reddragonit-BpmEngine-Interfaces-IProcessInstance-9'></a>
+<a name="Org-Reddragonit-BpmEngine-Interfaces-IProcessInstance-9"></a>
 ### WaitForCompletion `method`
 
 ##### Summary
 
 Used to lock a Thread into waiting for the process to complete
 
-<a name='Org-Reddragonit-BpmEngine-Interfaces-IProcessInstance-10'></a>
+<a name="Org-Reddragonit-BpmEngine-Interfaces-IProcessInstance-10"></a>
 ### WaitForCompletion(millisecondsTimeout) `method`
 
 ##### Summary
@@ -1575,7 +1575,7 @@ Used to lock a Thread into waiting for the process to complete including a timeo
 | millisecondsTimeout | [T:System.Int32](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k: 'T:System.Int32') | The timeout for the process to complete |
 
 
-<a name='Org-Reddragonit-BpmEngine-Interfaces-IProcessInstance-11'></a>
+<a name="Org-Reddragonit-BpmEngine-Interfaces-IProcessInstance-11"></a>
 ### WaitForCompletion(timeout) `method`
 
 ##### Summary
@@ -1589,7 +1589,7 @@ Used to lock a Thread into waiting for the process to complete including a timeo
 | timeout | [T:System.TimeSpan](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k: 'T:System.TimeSpan') | The timeout for the process to complete |
 
 
-<a name='Org-Reddragonit-BpmEngine-Interfaces-IProcessInstance-12'></a>
+<a name="Org-Reddragonit-BpmEngine-Interfaces-IProcessInstance-12"></a>
 ### WaitForCompletion(millisecondsTimeout,exitContext) `method`
 
 ##### Summary
@@ -1604,7 +1604,7 @@ Used to lock a Thread into waiting for the process to complete including a timeo
 | exitContext | [T:System.Boolean](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k: 'T:System.Boolean') | The exitContext variable |
 
 
-<a name='Org-Reddragonit-BpmEngine-Interfaces-IProcessInstance-13'></a>
+<a name="Org-Reddragonit-BpmEngine-Interfaces-IProcessInstance-13"></a>
 ### WaitForCompletion(timeout,exitContext) `method`
 
 ##### Summary
@@ -1619,7 +1619,7 @@ Used to lock a Thread into waiting for the process to complete including a timeo
 | exitContext | [T:System.Boolean](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k: 'T:System.Boolean') | The exitContext variable |
 
 
-<a name='Org-Reddragonit-BpmEngine-Interfaces-IProcessInstance-14'></a>
+<a name="Org-Reddragonit-BpmEngine-Interfaces-IProcessInstance-14"></a>
 ### GetUserTask(taskID) `method`
 
 ##### Summary
@@ -1633,7 +1633,7 @@ Used to get an Active User Task by supplying the task ID
 | taskID | [T:System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k: 'T:System.String') | The id of the task to load |
 
 
-<a name='Org-Reddragonit-BpmEngine-Interfaces-IProcessInstance-15'></a>
+<a name="Org-Reddragonit-BpmEngine-Interfaces-IProcessInstance-15"></a>
 ### GetManualTask(taskID) `method`
 
 ##### Summary
@@ -1647,7 +1647,7 @@ Used to get an Active Manual Task by supplying the task ID
 | taskID | [T:System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k: 'T:System.String') | The id of the task to load |
 
 
-<a name="'Org-Reddragonit-BpmEngine-Interfaces-IReadonlyVariables-'"></a>
+<a name="Org-Reddragonit-BpmEngine-Interfaces-IReadonlyVariables-"></a>
 ## IReadonlyVariables `type`
 
 ##### Namespace
@@ -1659,7 +1659,7 @@ Org.Reddragonit.BpmEngine.Interfaces
 This interface defines a Read Only version of the process variables container.  These are using in event delegates as the process variables
             cannot be changed by events.
 
-<a name='Org-Reddragonit-BpmEngine-Interfaces-IReadonlyVariables-0'></a>
+<a name="Org-Reddragonit-BpmEngine-Interfaces-IReadonlyVariables-0"></a>
 ### Item `property`
 
 ##### Summary
@@ -1673,21 +1673,21 @@ Called to get the value of a process variable
 | name | [T:m(System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k: 'T:m(System.String') | The name of the process variable |
 
 
-<a name='Org-Reddragonit-BpmEngine-Interfaces-IReadonlyVariables-1'></a>
+<a name="Org-Reddragonit-BpmEngine-Interfaces-IReadonlyVariables-1"></a>
 ### Keys `property`
 
 ##### Summary
 
 Called to get a list of all process variable names available
 
-<a name='Org-Reddragonit-BpmEngine-Interfaces-IReadonlyVariables-2'></a>
+<a name="Org-Reddragonit-BpmEngine-Interfaces-IReadonlyVariables-2"></a>
 ### Error `property`
 
 ##### Summary
 
 The error that occured, assuming this was passed to an error event delgate this will have a value
 
-<a name="'Org-Reddragonit-BpmEngine-Interfaces-IStepElement-'"></a>
+<a name="Org-Reddragonit-BpmEngine-Interfaces-IStepElement-"></a>
 ## IStepElement `type`
 
 ##### Namespace
@@ -1699,28 +1699,28 @@ Org.Reddragonit.BpmEngine.Interfaces
 This interface implements Step Elements in a process.  These are elements that are containg both within a Process and a Lane and 
             have properties to access those objects.
 
-<a name='Org-Reddragonit-BpmEngine-Interfaces-IStepElement-0'></a>
+<a name="Org-Reddragonit-BpmEngine-Interfaces-IStepElement-0"></a>
 ### Process `property`
 
 ##### Summary
 
 The process containing this element
 
-<a name='Org-Reddragonit-BpmEngine-Interfaces-IStepElement-1'></a>
+<a name="Org-Reddragonit-BpmEngine-Interfaces-IStepElement-1"></a>
 ### SubProcess `property`
 
 ##### Summary
 
 The SubProcess containing this element, if the element is within a subprocess
 
-<a name='Org-Reddragonit-BpmEngine-Interfaces-IStepElement-2'></a>
+<a name="Org-Reddragonit-BpmEngine-Interfaces-IStepElement-2"></a>
 ### Lane `property`
 
 ##### Summary
 
 The Lane within the process containing this element
 
-<a name="'Org-Reddragonit-BpmEngine-Interfaces-IVariables-'"></a>
+<a name="Org-Reddragonit-BpmEngine-Interfaces-IVariables-"></a>
 ## IVariables `type`
 
 ##### Namespace
@@ -1731,7 +1731,7 @@ Org.Reddragonit.BpmEngine.Interfaces
 
 This interface defines a container to house the process variables and allows for editing of those variables.
 
-<a name='Org-Reddragonit-BpmEngine-Interfaces-IVariables-0'></a>
+<a name="Org-Reddragonit-BpmEngine-Interfaces-IVariables-0"></a>
 ### Item `property`
 
 ##### Summary
@@ -1745,21 +1745,21 @@ Called to get or set the value of a process variable
 | name | [T:m(System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k: 'T:m(System.String') | The name of the process variable |
 
 
-<a name='Org-Reddragonit-BpmEngine-Interfaces-IVariables-1'></a>
+<a name="Org-Reddragonit-BpmEngine-Interfaces-IVariables-1"></a>
 ### Keys `property`
 
 ##### Summary
 
 Called to get a list of all process variable names available
 
-<a name='Org-Reddragonit-BpmEngine-Interfaces-IVariables-2'></a>
+<a name="Org-Reddragonit-BpmEngine-Interfaces-IVariables-2"></a>
 ### FullKeys `property`
 
 ##### Summary
 
 Called to get a list of all process variable names available, including process definition constants and runtime constants
 
-<a name="'Org-Reddragonit-BpmEngine-sFile-'"></a>
+<a name="Org-Reddragonit-BpmEngine-sFile-"></a>
 ## sFile `type`
 
 ##### Namespace
@@ -1770,7 +1770,7 @@ Org.Reddragonit.BpmEngine
 
 This structure is used to house a File associated within a process instance.  It is used to both store, encode, decode and retreive File variables inside the process state.
 
-<a name='Org-Reddragonit-BpmEngine-sFile-4'></a>
+<a name="Org-Reddragonit-BpmEngine-sFile-4"></a>
 ### #ctor(name,extension) `constructor`
 
 ##### Summary
@@ -1785,7 +1785,7 @@ Create a new Empty File, only specifying the name and extension.
 | extension | [T:System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k: 'T:System.String') | Becomes the Extension property of the File. |
 
 
-<a name='Org-Reddragonit-BpmEngine-sFile-5'></a>
+<a name="Org-Reddragonit-BpmEngine-sFile-5"></a>
 ### #ctor(name,extension,content) `constructor`
 
 ##### Summary
@@ -1801,7 +1801,7 @@ Create with new File with a given content.
 | content | [T:System.Byte[]](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k: 'T:System.Byte[]') | Becomes the Content property of the File. |
 
 
-<a name='Org-Reddragonit-BpmEngine-sFile-6'></a>
+<a name="Org-Reddragonit-BpmEngine-sFile-6"></a>
 ### #ctor(name,extension,contentType,content) `constructor`
 
 ##### Summary
@@ -1818,35 +1818,35 @@ Create with new File with a given content and Content Type.
 | content | [T:System.Byte[]](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k: 'T:System.Byte[]') | Becomes the Content property of the File. |
 
 
-<a name='Org-Reddragonit-BpmEngine-sFile-0'></a>
+<a name="Org-Reddragonit-BpmEngine-sFile-0"></a>
 ### Name `property`
 
 ##### Summary
 
 The name of the File.
 
-<a name='Org-Reddragonit-BpmEngine-sFile-1'></a>
+<a name="Org-Reddragonit-BpmEngine-sFile-1"></a>
 ### Extension `property`
 
 ##### Summary
 
 The extension of the File.
 
-<a name='Org-Reddragonit-BpmEngine-sFile-2'></a>
+<a name="Org-Reddragonit-BpmEngine-sFile-2"></a>
 ### ContentType `property`
 
 ##### Summary
 
 The content type tag for the File.  e.g. text/html
 
-<a name='Org-Reddragonit-BpmEngine-sFile-3'></a>
+<a name="Org-Reddragonit-BpmEngine-sFile-3"></a>
 ### Content `property`
 
 ##### Summary
 
 The binary content of the File.
 
-<a name="'Org-Reddragonit-BpmEngine-sProcessRuntimeConstant-'"></a>
+<a name="Org-Reddragonit-BpmEngine-sProcessRuntimeConstant-"></a>
 ## sProcessRuntimeConstant `type`
 
 ##### Namespace
@@ -1857,7 +1857,7 @@ Org.Reddragonit.BpmEngine
 
 This structure is used to specify a Process Runtime Constant.  These Constants are used as a Dynamic Constant, so a read only variable within the process that can be unique to the instance running, only a constant to that specific process instance.
 
-<a name='Org-Reddragonit-BpmEngine-sProcessRuntimeConstant-2'></a>
+<a name="Org-Reddragonit-BpmEngine-sProcessRuntimeConstant-2"></a>
 ### #ctor(name,value) `constructor`
 
 ##### Summary
@@ -1872,14 +1872,14 @@ Create a new Process Runtime Constant with the given name and value.
 | value | [T:System.Object](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k: 'T:System.Object') | Becomes the Value property of the variable. |
 
 
-<a name='Org-Reddragonit-BpmEngine-sProcessRuntimeConstant-0'></a>
+<a name="Org-Reddragonit-BpmEngine-sProcessRuntimeConstant-0"></a>
 ### Name `property`
 
 ##### Summary
 
 The Name of the variable.
 
-<a name='Org-Reddragonit-BpmEngine-sProcessRuntimeConstant-1'></a>
+<a name="Org-Reddragonit-BpmEngine-sProcessRuntimeConstant-1"></a>
 ### Value `property`
 
 ##### Summary
