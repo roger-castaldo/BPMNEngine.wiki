@@ -743,8 +743,8 @@ As it is an event driven delegate, the process will continue on without waiting 
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| element | ---- | The process element that is starting, has completed or has errored. |
-| variables | ---- | The process variables being provided to the event when it started,completed or errored. |
+| element | [T:Org.Reddragonit.BpmEngine.Interfaces.IStepElement](#Org-Reddragonit-BpmEngine-Interfaces-IStepElement- 'T:Org.Reddragonit.BpmEngine.Interfaces.IStepElement') | The process element that is starting, has completed or has errored. |
+| variables | [T:Org.Reddragonit.BpmEngine.Interfaces.IReadonlyVariables](#Org-Reddragonit-BpmEngine-Interfaces-IReadonlyVariables- 'T:Org.Reddragonit.BpmEngine.Interfaces.IReadonlyVariables') | The process variables being provided to the event when it started,completed or errored. |
 
 
 ##### Example
@@ -777,9 +777,9 @@ As it is an event driven delegate, the process will continue on without waiting 
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| element | ---- | The process element that is being aborted. |
-| source | ---- | The process element that is causing the abort. |
-| variables | ---- | The process variables being provided to the event it is being aborted. |
+| element | [T:Org.Reddragonit.BpmEngine.Interfaces.IElement](#Org-Reddragonit-BpmEngine-Interfaces-IElement- 'T:Org.Reddragonit.BpmEngine.Interfaces.IElement') | The process element that is being aborted. |
+| source | [T:Org.Reddragonit.BpmEngine.Interfaces.IElement](#Org-Reddragonit-BpmEngine-Interfaces-IElement- 'T:Org.Reddragonit.BpmEngine.Interfaces.IElement') | The process element that is causing the abort. |
+| variables | [T:Org.Reddragonit.BpmEngine.Interfaces.IReadonlyVariables](#Org-Reddragonit-BpmEngine-Interfaces-IReadonlyVariables- 'T:Org.Reddragonit.BpmEngine.Interfaces.IReadonlyVariables') | The process variables being provided to the event it is being aborted. |
 
 
 ##### Example
@@ -812,8 +812,8 @@ As it is an event driven delegate, the process will continue on without waiting 
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| process | ---- | The Process being started or completed |
-| variables | ---- | The process variables at the the time of the Process Start or Completion |
+| process | [T:Org.Reddragonit.BpmEngine.Interfaces.IElement](#Org-Reddragonit-BpmEngine-Interfaces-IElement- 'T:Org.Reddragonit.BpmEngine.Interfaces.IElement') | The Process being started or completed |
+| variables | [T:Org.Reddragonit.BpmEngine.Interfaces.IReadonlyVariables](#Org-Reddragonit-BpmEngine-Interfaces-IReadonlyVariables- 'T:Org.Reddragonit.BpmEngine.Interfaces.IReadonlyVariables') | The process variables at the the time of the Process Start or Completion |
 
 
 ##### Example
@@ -846,8 +846,8 @@ As it is an event driven delegate, the process will continue on without waiting 
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| element | ---- | The process flow that has been completed. |
-| variables | ---- | The process variables being provided to the event when it completed. |
+| element | [T:Org.Reddragonit.BpmEngine.Interfaces.IElement](#Org-Reddragonit-BpmEngine-Interfaces-IElement- 'T:Org.Reddragonit.BpmEngine.Interfaces.IElement') | The process flow that has been completed. |
+| variables | [T:Org.Reddragonit.BpmEngine.Interfaces.IReadonlyVariables](#Org-Reddragonit-BpmEngine-Interfaces-IReadonlyVariables- 'T:Org.Reddragonit.BpmEngine.Interfaces.IReadonlyVariables') | The process variables being provided to the event when it completed. |
 
 
 ##### Example
@@ -880,9 +880,9 @@ As it is an event driven delegate, the process will continue on without waiting 
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| process | ---- | The process that the error is contained in |
-| sourceElement | ---- | The Process Element that is the source of the error |
-| variables | ---- | The process variables at the time of the Error |
+| process | [T:Org.Reddragonit.BpmEngine.Interfaces.IElement](#Org-Reddragonit-BpmEngine-Interfaces-IElement- 'T:Org.Reddragonit.BpmEngine.Interfaces.IElement') | The process that the error is contained in |
+| sourceElement | [T:Org.Reddragonit.BpmEngine.Interfaces.IElement](#Org-Reddragonit-BpmEngine-Interfaces-IElement- 'T:Org.Reddragonit.BpmEngine.Interfaces.IElement') | The Process Element that is the source of the error |
+| variables | [T:Org.Reddragonit.BpmEngine.Interfaces.IReadonlyVariables](#Org-Reddragonit-BpmEngine-Interfaces-IReadonlyVariables- 'T:Org.Reddragonit.BpmEngine.Interfaces.IReadonlyVariables') | The process variables at the time of the Error |
 
 
 ##### Example
@@ -942,8 +942,8 @@ This delegate is useful when adding additional elements through the extension el
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| Event | ---- | The Start Event that is being checked |
-| variables | ---- | The process variables at the time of the check |
+| Event | [T:Org.Reddragonit.BpmEngine.Interfaces.IStepElement](#Org-Reddragonit-BpmEngine-Interfaces-IStepElement- 'T:Org.Reddragonit.BpmEngine.Interfaces.IStepElement') | The Start Event that is being checked |
+| variables | [T:Org.Reddragonit.BpmEngine.Interfaces.IReadonlyVariables](#Org-Reddragonit-BpmEngine-Interfaces-IReadonlyVariables- 'T:Org.Reddragonit.BpmEngine.Interfaces.IReadonlyVariables') | The process variables at the time of the check |
 
 
 ##### Example
@@ -991,8 +991,8 @@ This delegate is useful when adding additional elements through the extension el
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| process | ---- | The Process that is being checked |
-| variables | ---- | The process variables at the time of the check |
+| process | [T:Org.Reddragonit.BpmEngine.Interfaces.IElement](#Org-Reddragonit-BpmEngine-Interfaces-IElement- 'T:Org.Reddragonit.BpmEngine.Interfaces.IElement') | The Process that is being checked |
+| variables | [T:Org.Reddragonit.BpmEngine.Interfaces.IReadonlyVariables](#Org-Reddragonit-BpmEngine-Interfaces-IReadonlyVariables- 'T:Org.Reddragonit.BpmEngine.Interfaces.IReadonlyVariables') | The process variables at the time of the check |
 
 
 ##### Example
@@ -1040,8 +1040,8 @@ This delegate is useful when adding additional elements through the extension el
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| flow | ---- | The process Flow that is being checked |
-| variables | ---- | The process variables at the time of the check |
+| flow | [T:Org.Reddragonit.BpmEngine.Interfaces.ISequenceFlow](#Org-Reddragonit-BpmEngine-Interfaces-ISequenceFlow- 'T:Org.Reddragonit.BpmEngine.Interfaces.ISequenceFlow') | The process Flow that is being checked |
+| variables | [T:Org.Reddragonit.BpmEngine.Interfaces.IReadonlyVariables](#Org-Reddragonit-BpmEngine-Interfaces-IReadonlyVariables- 'T:Org.Reddragonit.BpmEngine.Interfaces.IReadonlyVariables') | The process variables at the time of the check |
 
 
 ##### Example
@@ -1087,7 +1087,7 @@ Use of the bpmn:extension element to add additional components to the Task is re
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| task | ---- | The Task being processed |
+| task | [T:Org.Reddragonit.BpmEngine.Interfaces.ITask](#Org-Reddragonit-BpmEngine-Interfaces-ITask- 'T:Org.Reddragonit.BpmEngine.Interfaces.ITask') | The Task being processed |
 
 
 ##### Example
@@ -1155,7 +1155,7 @@ Use of the bpmn:extension element to add additional components to the Task is re
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| task | ---- | The Task being started |
+| task | [T:Org.Reddragonit.BpmEngine.Interfaces.IManualTask](#Org-Reddragonit-BpmEngine-Interfaces-IManualTask- 'T:Org.Reddragonit.BpmEngine.Interfaces.IManualTask') | The Task being started |
 
 
 ##### Example
@@ -1203,7 +1203,7 @@ Use of the bpmn:extension element to add additional components to the Task is re
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| task | ---- | The Task being started |
+| task | [T:Org.Reddragonit.BpmEngine.Interfaces.IUserTask](#Org-Reddragonit-BpmEngine-Interfaces-IUserTask- 'T:Org.Reddragonit.BpmEngine.Interfaces.IUserTask') | The Task being started |
 
 
 ##### Example
@@ -1249,13 +1249,13 @@ This delegate is implemented to be called when a Log Line Entry is made by a pro
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| callingElement | ---- | The Process Element Calling the Log Line (may be null) |
-| assembly | ---- | The AssemblyName for the source of the line |
-| fileName | ---- | The source file name for the log entry |
-| lineNumber | ---- | The source line number for the log entry |
-| level | ---- | The log level for the entry |
-| timestamp | ---- | The timestamp of when the log entry occured |
-| message | ---- | The log entry |
+| callingElement | [T:Org.Reddragonit.BpmEngine.Interfaces.IElement](#Org-Reddragonit-BpmEngine-Interfaces-IElement- 'T:Org.Reddragonit.BpmEngine.Interfaces.IElement') | The Process Element Calling the Log Line (may be null) |
+| assembly | [T:System.Reflection.AssemblyName](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Reflection.AssemblyName 'T:System.Reflection.AssemblyName') | The AssemblyName for the source of the line |
+| fileName | [T:System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'T:System.String') | The source file name for the log entry |
+| lineNumber | [T:System.Int32](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Int32 'T:System.Int32') | The source line number for the log entry |
+| level | [T:Org.Reddragonit.BpmEngine.LogLevels](#Org-Reddragonit-BpmEngine-LogLevels- 'T:Org.Reddragonit.BpmEngine.LogLevels') | The log level for the entry |
+| timestamp | [T:System.DateTime](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.DateTime 'T:System.DateTime') | The timestamp of when the log entry occured |
+| message | [T:System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'T:System.String') | The log entry |
 
 
 <a name="Org-Reddragonit-BpmEngine-LogException-"></a>
@@ -1273,12 +1273,12 @@ This delegate is implemented to be called when a Log Exception is made by a proc
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| callingElement | ---- | The Process Element Calling the Log Exception (may be null) |
-| assembly | ---- | The AssemblyName for the source of the exception |
-| fileName | ---- | The source file name for the exception |
-| lineNumber | ---- | The source line number for the exception |
-| timestamp | ---- | The timestamp of when the exception occured |
-| exception | ---- | The exception that occured |
+| callingElement | [T:Org.Reddragonit.BpmEngine.Interfaces.IElement](#Org-Reddragonit-BpmEngine-Interfaces-IElement- 'T:Org.Reddragonit.BpmEngine.Interfaces.IElement') | The Process Element Calling the Log Exception (may be null) |
+| assembly | [T:System.Reflection.AssemblyName](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Reflection.AssemblyName 'T:System.Reflection.AssemblyName') | The AssemblyName for the source of the exception |
+| fileName | [T:System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'T:System.String') | The source file name for the exception |
+| lineNumber | [T:System.Int32](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Int32 'T:System.Int32') | The source line number for the exception |
+| timestamp | [T:System.DateTime](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.DateTime 'T:System.DateTime') | The timestamp of when the exception occured |
+| exception | [T:System.Exception](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Exception 'T:System.Exception') | The exception that occured |
 
 
 <a name="Org-Reddragonit-BpmEngine-LogLevels-"></a>
