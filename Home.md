@@ -2,12 +2,12 @@ Welcome to BPMEngine a library designed to execute BPMN 2.0 compliant diagrams (
 
 ## Contents
 - [BusinessProcess](#Org-Reddragonit-BpmEngine-BusinessProcess- 'Org.Reddragonit.BpmEngine.BusinessProcess')
-  - [#ctor(doc,stateLogLevel,constants,logLine,logException,onEventStarted,onEventCompleted,onEventError,onTaskStarted,onTaskCompleted,onTaskError,onProcessStarted,onProcessCompleted,onProcessError,onSequenceFlowCompleted,onMessageFlowCompleted,onGatewayStarted,onGatewayCompleted,onGatewayError,onSubProcessStarted,onSubProcessCompleted,onSubProcessError,onStateChange,onElementAborted,isEventStartValid,isProcessStartValid,isFlowValid,processBusinessRuleTask,beginManualTask,processRecieveTask,processScriptTask,processSendTask,processServiceTask,processTask)](#Org-Reddragonit-BpmEngine-BusinessProcess-2 'Org.Reddragonit.BpmEngine.BusinessProcess.#ctor(doc,stateLogLevel,constants,logLine,logException,onEventStarted,onEventCompleted,onEventError,onTaskStarted,onTaskCompleted,onTaskError,onProcessStarted,onProcessCompleted,onProcessError,onSequenceFlowCompleted,onMessageFlowCompleted,onGatewayStarted,onGatewayCompleted,onGatewayError,onSubProcessStarted,onSubProcessCompleted,onSubProcessError,onStateChange,onElementAborted,isEventStartValid,isProcessStartValid,isFlowValid,processBusinessRuleTask,beginManualTask,processRecieveTask,processScriptTask,processSendTask,processServiceTask,processTask)')
+  - [#ctor(doc,constants,logLine,logException,onEventStarted,onEventCompleted,onEventError,onTaskStarted,onTaskCompleted,onTaskError,onProcessStarted,onProcessCompleted,onProcessError,onSequenceFlowCompleted,onMessageFlowCompleted,onGatewayStarted,onGatewayCompleted,onGatewayError,onSubProcessStarted,onSubProcessCompleted,onSubProcessError,onStateChange,onElementAborted,isEventStartValid,isProcessStartValid,isFlowValid,processBusinessRuleTask,beginManualTask,processRecieveTask,processScriptTask,processSendTask,processServiceTask,processTask,beginUserTask)](#Org-Reddragonit-BpmEngine-BusinessProcess-2 'Org.Reddragonit.BpmEngine.BusinessProcess.#ctor(doc,constants,logLine,logException,onEventStarted,onEventCompleted,onEventError,onTaskStarted,onTaskCompleted,onTaskError,onProcessStarted,onProcessCompleted,onProcessError,onSequenceFlowCompleted,onMessageFlowCompleted,onGatewayStarted,onGatewayCompleted,onGatewayError,onSubProcessStarted,onSubProcessCompleted,onSubProcessError,onStateChange,onElementAborted,isEventStartValid,isProcessStartValid,isFlowValid,processBusinessRuleTask,beginManualTask,processRecieveTask,processScriptTask,processSendTask,processServiceTask,processTask,beginUserTask)')
   - [Document](#Org-Reddragonit-BpmEngine-BusinessProcess-0 'Org.Reddragonit.BpmEngine.BusinessProcess.Document')
   - [Item](#Org-Reddragonit-BpmEngine-BusinessProcess-1 'Org.Reddragonit.BpmEngine.BusinessProcess.Item')
-  - [LoadState(doc,autoResume,logLine,logException,onEventStarted,onEventCompleted,onEventError,onTaskStarted,onTaskCompleted,onTaskError,onProcessStarted,onProcessCompleted,onProcessError,onSequenceFlowCompleted,onMessageFlowCompleted,onGatewayStarted,onGatewayCompleted,onGatewayError,onSubProcessStarted,onSubProcessCompleted,onSubProcessError,onStateChange,onElementAborted,isEventStartValid,isProcessStartValid,isFlowValid,processBusinessRuleTask,beginManualTask,processRecieveTask,processScriptTask,processSendTask,processServiceTask,processTask,beginUserTask,)](#Org-Reddragonit-BpmEngine-BusinessProcess-3 'Org.Reddragonit.BpmEngine.BusinessProcess.LoadState(doc,autoResume,logLine,logException,onEventStarted,onEventCompleted,onEventError,onTaskStarted,onTaskCompleted,onTaskError,onProcessStarted,onProcessCompleted,onProcessError,onSequenceFlowCompleted,onMessageFlowCompleted,onGatewayStarted,onGatewayCompleted,onGatewayError,onSubProcessStarted,onSubProcessCompleted,onSubProcessError,onStateChange,onElementAborted,isEventStartValid,isProcessStartValid,isFlowValid,processBusinessRuleTask,beginManualTask,processRecieveTask,processScriptTask,processSendTask,processServiceTask,processTask,beginUserTask,)')
-  - [Diagram(outputVariables)](#Org-Reddragonit-BpmEngine-BusinessProcess-4 'Org.Reddragonit.BpmEngine.BusinessProcess.Diagram(outputVariables)')
-  - [BeginProcess(pars,logLine,logException,onEventStarted,onEventCompleted,onEventError,onTaskStarted,onTaskCompleted,onTaskError,onProcessStarted,onProcessCompleted,onProcessError,onSequenceFlowCompleted,onMessageFlowCompleted,onGatewayStarted,onGatewayCompleted,onGatewayError,onSubProcessStarted,onSubProcessCompleted,onSubProcessError,onStateChange,onElementAborted,isEventStartValid,isProcessStartValid,isFlowValid,processBusinessRuleTask,beginManualTask,processRecieveTask,processScriptTask,processSendTask,processServiceTask,processTask,beginUserTask,,)](#Org-Reddragonit-BpmEngine-BusinessProcess-5 'Org.Reddragonit.BpmEngine.BusinessProcess.BeginProcess(pars,logLine,logException,onEventStarted,onEventCompleted,onEventError,onTaskStarted,onTaskCompleted,onTaskError,onProcessStarted,onProcessCompleted,onProcessError,onSequenceFlowCompleted,onMessageFlowCompleted,onGatewayStarted,onGatewayCompleted,onGatewayError,onSubProcessStarted,onSubProcessCompleted,onSubProcessError,onStateChange,onElementAborted,isEventStartValid,isProcessStartValid,isFlowValid,processBusinessRuleTask,beginManualTask,processRecieveTask,processScriptTask,processSendTask,processServiceTask,processTask,beginUserTask,,)')
+  - [LoadState(doc,autoResume,logLine,logException,onEventStarted,onEventCompleted,onEventError,onTaskStarted,onTaskCompleted,onTaskError,onProcessStarted,onProcessCompleted,onProcessError,onSequenceFlowCompleted,onMessageFlowCompleted,onGatewayStarted,onGatewayCompleted,onGatewayError,onSubProcessStarted,onSubProcessCompleted,onSubProcessError,onStateChange,onElementAborted,isEventStartValid,isProcessStartValid,isFlowValid,processBusinessRuleTask,beginManualTask,processRecieveTask,processScriptTask,processSendTask,processServiceTask,processTask,beginUserTask,stateLogLevel)](#Org-Reddragonit-BpmEngine-BusinessProcess-3 'Org.Reddragonit.BpmEngine.BusinessProcess.LoadState(doc,autoResume,logLine,logException,onEventStarted,onEventCompleted,onEventError,onTaskStarted,onTaskCompleted,onTaskError,onProcessStarted,onProcessCompleted,onProcessError,onSequenceFlowCompleted,onMessageFlowCompleted,onGatewayStarted,onGatewayCompleted,onGatewayError,onSubProcessStarted,onSubProcessCompleted,onSubProcessError,onStateChange,onElementAborted,isEventStartValid,isProcessStartValid,isFlowValid,processBusinessRuleTask,beginManualTask,processRecieveTask,processScriptTask,processSendTask,processServiceTask,processTask,beginUserTask,stateLogLevel)')
+  - [Diagram(type)](#Org-Reddragonit-BpmEngine-BusinessProcess-4 'Org.Reddragonit.BpmEngine.BusinessProcess.Diagram(type)')
+  - [BeginProcess(pars,logLine,logException,onEventStarted,onEventCompleted,onEventError,onTaskStarted,onTaskCompleted,onTaskError,onProcessStarted,onProcessCompleted,onProcessError,onSequenceFlowCompleted,onMessageFlowCompleted,onGatewayStarted,onGatewayCompleted,onGatewayError,onSubProcessStarted,onSubProcessCompleted,onSubProcessError,onStateChange,onElementAborted,isEventStartValid,isProcessStartValid,isFlowValid,processBusinessRuleTask,beginManualTask,processRecieveTask,processScriptTask,processSendTask,processServiceTask,processTask,beginUserTask,stateLogLevel,)](#Org-Reddragonit-BpmEngine-BusinessProcess-5 'Org.Reddragonit.BpmEngine.BusinessProcess.BeginProcess(pars,logLine,logException,onEventStarted,onEventCompleted,onEventError,onTaskStarted,onTaskCompleted,onTaskError,onProcessStarted,onProcessCompleted,onProcessError,onSequenceFlowCompleted,onMessageFlowCompleted,onGatewayStarted,onGatewayCompleted,onGatewayError,onSubProcessStarted,onSubProcessCompleted,onSubProcessError,onStateChange,onElementAborted,isEventStartValid,isProcessStartValid,isFlowValid,processBusinessRuleTask,beginManualTask,processRecieveTask,processScriptTask,processSendTask,processServiceTask,processTask,beginUserTask,stateLogLevel,)')
   - [Dispose](#Org-Reddragonit-BpmEngine-BusinessProcess-6 'Org.Reddragonit.BpmEngine.BusinessProcess.Dispose')
   - [Equals(obj)](#Org-Reddragonit-BpmEngine-BusinessProcess-7 'Org.Reddragonit.BpmEngine.BusinessProcess.Equals(obj)')
   - [GetHashCode](#Org-Reddragonit-BpmEngine-BusinessProcess-8 'Org.Reddragonit.BpmEngine.BusinessProcess.GetHashCode')
@@ -39,14 +39,16 @@ Welcome to BPMEngine a library designed to execute BPMN 2.0 compliant diagrams (
   - [Item](#Org-Reddragonit-BpmEngine-Interfaces-IElement-2 'Org.Reddragonit.BpmEngine.Interfaces.IElement.Item')
   - [ExtensionElement](#Org-Reddragonit-BpmEngine-Interfaces-IElement-3 'Org.Reddragonit.BpmEngine.Interfaces.IElement.ExtensionElement')
   - [Debug(message)](#Org-Reddragonit-BpmEngine-Interfaces-IElement-4 'Org.Reddragonit.BpmEngine.Interfaces.IElement.Debug(message)')
-  - [Debug(message,args)](#Org-Reddragonit-BpmEngine-Interfaces-IElement-5 'Org.Reddragonit.BpmEngine.Interfaces.IElement.Debug(message,args)')
+  - [Debug(message,pars)](#Org-Reddragonit-BpmEngine-Interfaces-IElement-5 'Org.Reddragonit.BpmEngine.Interfaces.IElement.Debug(message,pars)')
   - [Info(message)](#Org-Reddragonit-BpmEngine-Interfaces-IElement-6 'Org.Reddragonit.BpmEngine.Interfaces.IElement.Info(message)')
-  - [Info(message,args)](#Org-Reddragonit-BpmEngine-Interfaces-IElement-7 'Org.Reddragonit.BpmEngine.Interfaces.IElement.Info(message,args)')
+  - [Info(message,pars)](#Org-Reddragonit-BpmEngine-Interfaces-IElement-7 'Org.Reddragonit.BpmEngine.Interfaces.IElement.Info(message,pars)')
   - [Error(message)](#Org-Reddragonit-BpmEngine-Interfaces-IElement-8 'Org.Reddragonit.BpmEngine.Interfaces.IElement.Error(message)')
-  - [Error(message,args)](#Org-Reddragonit-BpmEngine-Interfaces-IElement-9 'Org.Reddragonit.BpmEngine.Interfaces.IElement.Error(message,args)')
+  - [Error(message,pars)](#Org-Reddragonit-BpmEngine-Interfaces-IElement-9 'Org.Reddragonit.BpmEngine.Interfaces.IElement.Error(message,pars)')
   - [Fatal(message)](#Org-Reddragonit-BpmEngine-Interfaces-IElement-10 'Org.Reddragonit.BpmEngine.Interfaces.IElement.Fatal(message)')
-  - [Fatal(message,args)](#Org-Reddragonit-BpmEngine-Interfaces-IElement-11 'Org.Reddragonit.BpmEngine.Interfaces.IElement.Fatal(message,args)')
+  - [Fatal(message,pars)](#Org-Reddragonit-BpmEngine-Interfaces-IElement-11 'Org.Reddragonit.BpmEngine.Interfaces.IElement.Fatal(message,pars)')
   - [Exception(exception)](#Org-Reddragonit-BpmEngine-Interfaces-IElement-12 'Org.Reddragonit.BpmEngine.Interfaces.IElement.Exception(exception)')
+- [IManualTask](#Org-Reddragonit-BpmEngine-Interfaces-IManualTask- 'Org.Reddragonit.BpmEngine.Interfaces.IManualTask')
+  - [MarkComplete](#Org-Reddragonit-BpmEngine-Interfaces-IManualTask-0 'Org.Reddragonit.BpmEngine.Interfaces.IManualTask.MarkComplete')
 - [IProcessInstance](#Org-Reddragonit-BpmEngine-Interfaces-IProcessInstance- 'Org.Reddragonit.BpmEngine.Interfaces.IProcessInstance')
   - [Document](#Org-Reddragonit-BpmEngine-Interfaces-IProcessInstance-0 'Org.Reddragonit.BpmEngine.Interfaces.IProcessInstance.Document')
   - [CurrentState](#Org-Reddragonit-BpmEngine-Interfaces-IProcessInstance-1 'Org.Reddragonit.BpmEngine.Interfaces.IProcessInstance.CurrentState')
@@ -67,11 +69,21 @@ Welcome to BPMEngine a library designed to execute BPMN 2.0 compliant diagrams (
 - [IReadonlyVariables](#Org-Reddragonit-BpmEngine-Interfaces-IReadonlyVariables- 'Org.Reddragonit.BpmEngine.Interfaces.IReadonlyVariables')
   - [Item](#Org-Reddragonit-BpmEngine-Interfaces-IReadonlyVariables-0 'Org.Reddragonit.BpmEngine.Interfaces.IReadonlyVariables.Item')
   - [Keys](#Org-Reddragonit-BpmEngine-Interfaces-IReadonlyVariables-1 'Org.Reddragonit.BpmEngine.Interfaces.IReadonlyVariables.Keys')
-  - [Error](#Org-Reddragonit-BpmEngine-Interfaces-IReadonlyVariables-2 'Org.Reddragonit.BpmEngine.Interfaces.IReadonlyVariables.Error')
+  - [FullKeys](#Org-Reddragonit-BpmEngine-Interfaces-IReadonlyVariables-2 'Org.Reddragonit.BpmEngine.Interfaces.IReadonlyVariables.FullKeys')
+  - [Error](#Org-Reddragonit-BpmEngine-Interfaces-IReadonlyVariables-3 'Org.Reddragonit.BpmEngine.Interfaces.IReadonlyVariables.Error')
+- [ISequenceFlow](#Org-Reddragonit-BpmEngine-Interfaces-ISequenceFlow- 'Org.Reddragonit.BpmEngine.Interfaces.ISequenceFlow')
+  - [conditionExpression](#Org-Reddragonit-BpmEngine-Interfaces-ISequenceFlow-0 'Org.Reddragonit.BpmEngine.Interfaces.ISequenceFlow.conditionExpression')
 - [IStepElement](#Org-Reddragonit-BpmEngine-Interfaces-IStepElement- 'Org.Reddragonit.BpmEngine.Interfaces.IStepElement')
   - [Process](#Org-Reddragonit-BpmEngine-Interfaces-IStepElement-0 'Org.Reddragonit.BpmEngine.Interfaces.IStepElement.Process')
   - [SubProcess](#Org-Reddragonit-BpmEngine-Interfaces-IStepElement-1 'Org.Reddragonit.BpmEngine.Interfaces.IStepElement.SubProcess')
   - [Lane](#Org-Reddragonit-BpmEngine-Interfaces-IStepElement-2 'Org.Reddragonit.BpmEngine.Interfaces.IStepElement.Lane')
+- [ITask](#Org-Reddragonit-BpmEngine-Interfaces-ITask- 'Org.Reddragonit.BpmEngine.Interfaces.ITask')
+  - [Signal(signal)](#Org-Reddragonit-BpmEngine-Interfaces-ITask-0 'Org.Reddragonit.BpmEngine.Interfaces.ITask.Signal(signal)')
+  - [Escalate](#Org-Reddragonit-BpmEngine-Interfaces-ITask-1 'Org.Reddragonit.BpmEngine.Interfaces.ITask.Escalate')
+  - [EmitMessage(message)](#Org-Reddragonit-BpmEngine-Interfaces-ITask-2 'Org.Reddragonit.BpmEngine.Interfaces.ITask.EmitMessage(message)')
+  - [EmitError(error)](#Org-Reddragonit-BpmEngine-Interfaces-ITask-3 'Org.Reddragonit.BpmEngine.Interfaces.ITask.EmitError(error)')
+- [IUserTask](#Org-Reddragonit-BpmEngine-Interfaces-IUserTask- 'Org.Reddragonit.BpmEngine.Interfaces.IUserTask')
+  - [UserID](#Org-Reddragonit-BpmEngine-Interfaces-IUserTask-0 'Org.Reddragonit.BpmEngine.Interfaces.IUserTask.UserID')
 - [IVariables](#Org-Reddragonit-BpmEngine-Interfaces-IVariables- 'Org.Reddragonit.BpmEngine.Interfaces.IVariables')
   - [Item](#Org-Reddragonit-BpmEngine-Interfaces-IVariables-0 'Org.Reddragonit.BpmEngine.Interfaces.IVariables.Item')
   - [Keys](#Org-Reddragonit-BpmEngine-Interfaces-IVariables-1 'Org.Reddragonit.BpmEngine.Interfaces.IVariables.Keys')
@@ -104,7 +116,7 @@ This class is the primary class for the library.  It implements a Business Proce
             of the given process executing.
 
 <a name="Org-Reddragonit-BpmEngine-BusinessProcess-2"></a>
-### #ctor(doc,stateLogLevel,constants,logLine,logException,onEventStarted,onEventCompleted,onEventError,onTaskStarted,onTaskCompleted,onTaskError,onProcessStarted,onProcessCompleted,onProcessError,onSequenceFlowCompleted,onMessageFlowCompleted,onGatewayStarted,onGatewayCompleted,onGatewayError,onSubProcessStarted,onSubProcessCompleted,onSubProcessError,onStateChange,onElementAborted,isEventStartValid,isProcessStartValid,isFlowValid,processBusinessRuleTask,beginManualTask,processRecieveTask,processScriptTask,processSendTask,processServiceTask,processTask) `constructor`
+### #ctor(doc,constants,logLine,logException,onEventStarted,onEventCompleted,onEventError,onTaskStarted,onTaskCompleted,onTaskError,onProcessStarted,onProcessCompleted,onProcessError,onSequenceFlowCompleted,onMessageFlowCompleted,onGatewayStarted,onGatewayCompleted,onGatewayError,onSubProcessStarted,onSubProcessCompleted,onSubProcessError,onStateChange,onElementAborted,isEventStartValid,isProcessStartValid,isFlowValid,processBusinessRuleTask,beginManualTask,processRecieveTask,processScriptTask,processSendTask,processServiceTask,processTask,beginUserTask) `constructor`
 
 ##### Summary
 
@@ -115,39 +127,39 @@ Creates a new instance of the BusinessProcess passing it the definition, StateLo
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | doc | [T:System.Xml.XmlDocument](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Xml.XmlDocument 'T:System.Xml.XmlDocument') | The Xml Document containing the BPMN 2.0 definition |
-| stateLogLevel | [T:Org.Reddragonit.BpmEngine.sProcessRuntimeConstant[]](#Org-Reddragonit-BpmEngine-sProcessRuntimeConstant- 'T:Org.Reddragonit.BpmEngine.sProcessRuntimeConstant[]') | The log level to use for logging data into the process state |
-| constants | [T:Org.Reddragonit.BpmEngine.LogLine](#Org-Reddragonit-BpmEngine-LogLine- 'T:Org.Reddragonit.BpmEngine.LogLine') | An array of runtime constants that are set for this particular instance of the process |
-| logLine | [T:Org.Reddragonit.BpmEngine.LogException](#Org-Reddragonit-BpmEngine-LogException- 'T:Org.Reddragonit.BpmEngine.LogException') | The LogLine delegate called to append a log line entry from the process |
-| logException | [T:Org.Reddragonit.BpmEngine.OnElementEvent](#Org-Reddragonit-BpmEngine-OnElementEvent- 'T:Org.Reddragonit.BpmEngine.OnElementEvent') | The LogException delegate called to append a logged exception from the process |
+| constants | [T:Org.Reddragonit.BpmEngine.sProcessRuntimeConstant[]](#Org-Reddragonit-BpmEngine-sProcessRuntimeConstant- 'T:Org.Reddragonit.BpmEngine.sProcessRuntimeConstant[]') | An array of runtime constants that are set for this particular instance of the process |
+| logLine | [T:Org.Reddragonit.BpmEngine.LogLine](#Org-Reddragonit-BpmEngine-LogLine- 'T:Org.Reddragonit.BpmEngine.LogLine') | The LogLine delegate called to append a log line entry from the process |
+| logException | [T:Org.Reddragonit.BpmEngine.LogException](#Org-Reddragonit-BpmEngine-LogException- 'T:Org.Reddragonit.BpmEngine.LogException') | The LogException delegate called to append a logged exception from the process |
 | [onEventStarted](#Org-Reddragonit-BpmEngine-BusinessProcess-2-onEventStarted 'onEventStarted') | [T:Org.Reddragonit.BpmEngine.OnElementEvent](#Org-Reddragonit-BpmEngine-OnElementEvent- 'T:Org.Reddragonit.BpmEngine.OnElementEvent') | The OnEventStarted delegate called when an event starts |
 | [onEventCompleted](#Org-Reddragonit-BpmEngine-BusinessProcess-2-onEventCompleted 'onEventCompleted') | [T:Org.Reddragonit.BpmEngine.OnElementEvent](#Org-Reddragonit-BpmEngine-OnElementEvent- 'T:Org.Reddragonit.BpmEngine.OnElementEvent') | The OnEventCompleted delegate called when an event completes |
 | [onEventError](#Org-Reddragonit-BpmEngine-BusinessProcess-2-onEventError 'onEventError') | [T:Org.Reddragonit.BpmEngine.OnElementEvent](#Org-Reddragonit-BpmEngine-OnElementEvent- 'T:Org.Reddragonit.BpmEngine.OnElementEvent') | The OnEventError delegate called when an Event has an error |
 | [onTaskStarted](#Org-Reddragonit-BpmEngine-BusinessProcess-2-onTaskStarted 'onTaskStarted') | [T:Org.Reddragonit.BpmEngine.OnElementEvent](#Org-Reddragonit-BpmEngine-OnElementEvent- 'T:Org.Reddragonit.BpmEngine.OnElementEvent') | The OnTaskStarted delegate called when an Task starts |
 | [onTaskCompleted](#Org-Reddragonit-BpmEngine-BusinessProcess-2-onTaskCompleted 'onTaskCompleted') | [T:Org.Reddragonit.BpmEngine.OnElementEvent](#Org-Reddragonit-BpmEngine-OnElementEvent- 'T:Org.Reddragonit.BpmEngine.OnElementEvent') | The OnTaskCompleted delegate called when an Task completes |
-| [onTaskError](#Org-Reddragonit-BpmEngine-BusinessProcess-2-onTaskError 'onTaskError') | [T:Org.Reddragonit.BpmEngine.OnProcessEvent](#Org-Reddragonit-BpmEngine-OnProcessEvent- 'T:Org.Reddragonit.BpmEngine.OnProcessEvent') | The OnTaskError delegate called when an Task has an error |
+| [onTaskError](#Org-Reddragonit-BpmEngine-BusinessProcess-2-onTaskError 'onTaskError') | [T:Org.Reddragonit.BpmEngine.OnElementEvent](#Org-Reddragonit-BpmEngine-OnElementEvent- 'T:Org.Reddragonit.BpmEngine.OnElementEvent') | The OnTaskError delegate called when an Task has an error |
 | [onProcessStarted](#Org-Reddragonit-BpmEngine-BusinessProcess-2-onProcessStarted 'onProcessStarted') | [T:Org.Reddragonit.BpmEngine.OnProcessEvent](#Org-Reddragonit-BpmEngine-OnProcessEvent- 'T:Org.Reddragonit.BpmEngine.OnProcessEvent') | The OnProcessStarted delegate called when an Process starts |
-| [onProcessCompleted](#Org-Reddragonit-BpmEngine-BusinessProcess-2-onProcessCompleted 'onProcessCompleted') | [T:Org.Reddragonit.BpmEngine.OnProcessErrorEvent](#Org-Reddragonit-BpmEngine-OnProcessErrorEvent- 'T:Org.Reddragonit.BpmEngine.OnProcessErrorEvent') | The OnProcessCompleted delegate called when an Process completes |
-| [onProcessError](#Org-Reddragonit-BpmEngine-BusinessProcess-2-onProcessError 'onProcessError') | [T:Org.Reddragonit.BpmEngine.OnFlowComplete](#Org-Reddragonit-BpmEngine-OnFlowComplete- 'T:Org.Reddragonit.BpmEngine.OnFlowComplete') | The OnProcessError delegate called when an Process has an error |
+| [onProcessCompleted](#Org-Reddragonit-BpmEngine-BusinessProcess-2-onProcessCompleted 'onProcessCompleted') | [T:Org.Reddragonit.BpmEngine.OnProcessEvent](#Org-Reddragonit-BpmEngine-OnProcessEvent- 'T:Org.Reddragonit.BpmEngine.OnProcessEvent') | The OnProcessCompleted delegate called when an Process completes |
+| [onProcessError](#Org-Reddragonit-BpmEngine-BusinessProcess-2-onProcessError 'onProcessError') | [T:Org.Reddragonit.BpmEngine.OnProcessErrorEvent](#Org-Reddragonit-BpmEngine-OnProcessErrorEvent- 'T:Org.Reddragonit.BpmEngine.OnProcessErrorEvent') | The OnProcessError delegate called when an Process has an error |
 | [onSequenceFlowCompleted](#Org-Reddragonit-BpmEngine-BusinessProcess-2-onSequenceFlowCompleted 'onSequenceFlowCompleted') | [T:Org.Reddragonit.BpmEngine.OnFlowComplete](#Org-Reddragonit-BpmEngine-OnFlowComplete- 'T:Org.Reddragonit.BpmEngine.OnFlowComplete') | The OnSequenceFlowCompleted delegate called when a sequence flow completes |
-| [onMessageFlowCompleted](#Org-Reddragonit-BpmEngine-BusinessProcess-2-onMessageFlowCompleted 'onMessageFlowCompleted') | [T:Org.Reddragonit.BpmEngine.OnElementEvent](#Org-Reddragonit-BpmEngine-OnElementEvent- 'T:Org.Reddragonit.BpmEngine.OnElementEvent') | The OnMessageFlowCompleted delegate called when a message flow completes |
+| [onMessageFlowCompleted](#Org-Reddragonit-BpmEngine-BusinessProcess-2-onMessageFlowCompleted 'onMessageFlowCompleted') | [T:Org.Reddragonit.BpmEngine.OnFlowComplete](#Org-Reddragonit-BpmEngine-OnFlowComplete- 'T:Org.Reddragonit.BpmEngine.OnFlowComplete') | The OnMessageFlowCompleted delegate called when a message flow completes |
 | [onGatewayStarted](#Org-Reddragonit-BpmEngine-BusinessProcess-2-onGatewayStarted 'onGatewayStarted') | [T:Org.Reddragonit.BpmEngine.OnElementEvent](#Org-Reddragonit-BpmEngine-OnElementEvent- 'T:Org.Reddragonit.BpmEngine.OnElementEvent') | The OnGatewayStarted delegate called when an Gateway starts |
 | [onGatewayCompleted](#Org-Reddragonit-BpmEngine-BusinessProcess-2-onGatewayCompleted 'onGatewayCompleted') | [T:Org.Reddragonit.BpmEngine.OnElementEvent](#Org-Reddragonit-BpmEngine-OnElementEvent- 'T:Org.Reddragonit.BpmEngine.OnElementEvent') | The OnGatewayCompleted delegate called when an Gateway completes |
 | [onGatewayError](#Org-Reddragonit-BpmEngine-BusinessProcess-2-onGatewayError 'onGatewayError') | [T:Org.Reddragonit.BpmEngine.OnElementEvent](#Org-Reddragonit-BpmEngine-OnElementEvent- 'T:Org.Reddragonit.BpmEngine.OnElementEvent') | The OnGatewayError delegate called when an Gateway has an error |
 | [onSubProcessStarted](#Org-Reddragonit-BpmEngine-BusinessProcess-2-onSubProcessStarted 'onSubProcessStarted') | [T:Org.Reddragonit.BpmEngine.OnElementEvent](#Org-Reddragonit-BpmEngine-OnElementEvent- 'T:Org.Reddragonit.BpmEngine.OnElementEvent') | The OnSubProcessStarted delegate called when an SubProcess starts |
 | [onSubProcessCompleted](#Org-Reddragonit-BpmEngine-BusinessProcess-2-onSubProcessCompleted 'onSubProcessCompleted') | [T:Org.Reddragonit.BpmEngine.OnElementEvent](#Org-Reddragonit-BpmEngine-OnElementEvent- 'T:Org.Reddragonit.BpmEngine.OnElementEvent') | The OnSubProcessCompleted delegate called when an SubProcess completes |
-| [onSubProcessError](#Org-Reddragonit-BpmEngine-BusinessProcess-2-onSubProcessError 'onSubProcessError') | [T:Org.Reddragonit.BpmEngine.OnStateChange](#Org-Reddragonit-BpmEngine-OnStateChange- 'T:Org.Reddragonit.BpmEngine.OnStateChange') | The OnSubProcessError delegate called when an SubProcess has an error |
-| [onStateChange](#Org-Reddragonit-BpmEngine-BusinessProcess-2-onStateChange 'onStateChange') | [T:Org.Reddragonit.BpmEngine.OnElementAborted](#Org-Reddragonit-BpmEngine-OnElementAborted- 'T:Org.Reddragonit.BpmEngine.OnElementAborted') | The OnStateChange delegate called when the process state document has changed |
-| [onElementAborted](#Org-Reddragonit-BpmEngine-BusinessProcess-2-onElementAborted 'onElementAborted') | [T:Org.Reddragonit.BpmEngine.IsEventStartValid](#Org-Reddragonit-BpmEngine-IsEventStartValid- 'T:Org.Reddragonit.BpmEngine.IsEventStartValid') | The OnElementAborted delegate called when an element is aborted within the process |
-| [isEventStartValid](#Org-Reddragonit-BpmEngine-BusinessProcess-2-isEventStartValid 'isEventStartValid') | [T:Org.Reddragonit.BpmEngine.IsProcessStartValid](#Org-Reddragonit-BpmEngine-IsProcessStartValid- 'T:Org.Reddragonit.BpmEngine.IsProcessStartValid') | The IsEventStartValid delegate called to validate if an event can start |
-| [isProcessStartValid](#Org-Reddragonit-BpmEngine-BusinessProcess-2-isProcessStartValid 'isProcessStartValid') | [T:Org.Reddragonit.BpmEngine.IsFlowValid](#Org-Reddragonit-BpmEngine-IsFlowValid- 'T:Org.Reddragonit.BpmEngine.IsFlowValid') | The IsProcessStartValid delegate called to validate if a process is valid to start |
-| [isFlowValid](#Org-Reddragonit-BpmEngine-BusinessProcess-2-isFlowValid 'isFlowValid') | [T:Org.Reddragonit.BpmEngine.ProcessTask](#Org-Reddragonit-BpmEngine-ProcessTask- 'T:Org.Reddragonit.BpmEngine.ProcessTask') | The IsFlowValid delegate called to validate if a flow is valid to run |
-| [processBusinessRuleTask](#Org-Reddragonit-BpmEngine-BusinessProcess-2-processBusinessRuleTask 'processBusinessRuleTask') | [T:Org.Reddragonit.BpmEngine.StartManualTask](#Org-Reddragonit-BpmEngine-StartManualTask- 'T:Org.Reddragonit.BpmEngine.StartManualTask') | The ProcessBusinessRuleTask delegate called to execute a Business Rule Task |
-| [beginManualTask](#Org-Reddragonit-BpmEngine-BusinessProcess-2-beginManualTask 'beginManualTask') | [T:Org.Reddragonit.BpmEngine.ProcessTask](#Org-Reddragonit-BpmEngine-ProcessTask- 'T:Org.Reddragonit.BpmEngine.ProcessTask') | The BeginManualTask delegate called to start a Manual Task |
+| [onSubProcessError](#Org-Reddragonit-BpmEngine-BusinessProcess-2-onSubProcessError 'onSubProcessError') | [T:Org.Reddragonit.BpmEngine.OnElementEvent](#Org-Reddragonit-BpmEngine-OnElementEvent- 'T:Org.Reddragonit.BpmEngine.OnElementEvent') | The OnSubProcessError delegate called when an SubProcess has an error |
+| [onStateChange](#Org-Reddragonit-BpmEngine-BusinessProcess-2-onStateChange 'onStateChange') | [T:Org.Reddragonit.BpmEngine.OnStateChange](#Org-Reddragonit-BpmEngine-OnStateChange- 'T:Org.Reddragonit.BpmEngine.OnStateChange') | The OnStateChange delegate called when the process state document has changed |
+| [onElementAborted](#Org-Reddragonit-BpmEngine-BusinessProcess-2-onElementAborted 'onElementAborted') | [T:Org.Reddragonit.BpmEngine.OnElementAborted](#Org-Reddragonit-BpmEngine-OnElementAborted- 'T:Org.Reddragonit.BpmEngine.OnElementAborted') | The OnElementAborted delegate called when an element is aborted within the process |
+| [isEventStartValid](#Org-Reddragonit-BpmEngine-BusinessProcess-2-isEventStartValid 'isEventStartValid') | [T:Org.Reddragonit.BpmEngine.IsEventStartValid](#Org-Reddragonit-BpmEngine-IsEventStartValid- 'T:Org.Reddragonit.BpmEngine.IsEventStartValid') | The IsEventStartValid delegate called to validate if an event can start |
+| [isProcessStartValid](#Org-Reddragonit-BpmEngine-BusinessProcess-2-isProcessStartValid 'isProcessStartValid') | [T:Org.Reddragonit.BpmEngine.IsProcessStartValid](#Org-Reddragonit-BpmEngine-IsProcessStartValid- 'T:Org.Reddragonit.BpmEngine.IsProcessStartValid') | The IsProcessStartValid delegate called to validate if a process is valid to start |
+| [isFlowValid](#Org-Reddragonit-BpmEngine-BusinessProcess-2-isFlowValid 'isFlowValid') | [T:Org.Reddragonit.BpmEngine.IsFlowValid](#Org-Reddragonit-BpmEngine-IsFlowValid- 'T:Org.Reddragonit.BpmEngine.IsFlowValid') | The IsFlowValid delegate called to validate if a flow is valid to run |
+| [processBusinessRuleTask](#Org-Reddragonit-BpmEngine-BusinessProcess-2-processBusinessRuleTask 'processBusinessRuleTask') | [T:Org.Reddragonit.BpmEngine.ProcessTask](#Org-Reddragonit-BpmEngine-ProcessTask- 'T:Org.Reddragonit.BpmEngine.ProcessTask') | The ProcessBusinessRuleTask delegate called to execute a Business Rule Task |
+| [beginManualTask](#Org-Reddragonit-BpmEngine-BusinessProcess-2-beginManualTask 'beginManualTask') | [T:Org.Reddragonit.BpmEngine.StartManualTask](#Org-Reddragonit-BpmEngine-StartManualTask- 'T:Org.Reddragonit.BpmEngine.StartManualTask') | The BeginManualTask delegate called to start a Manual Task |
 | processRecieveTask | [T:Org.Reddragonit.BpmEngine.ProcessTask](#Org-Reddragonit-BpmEngine-ProcessTask- 'T:Org.Reddragonit.BpmEngine.ProcessTask') | The ProcessRecieveTask delegate called to execute a Recieve Task |
 | processScriptTask | [T:Org.Reddragonit.BpmEngine.ProcessTask](#Org-Reddragonit-BpmEngine-ProcessTask- 'T:Org.Reddragonit.BpmEngine.ProcessTask') | The ProcessScriptTask delegate called to execute a Script Task.  This is called after any internal script extension elements have been processed. |
 | processSendTask | [T:Org.Reddragonit.BpmEngine.ProcessTask](#Org-Reddragonit-BpmEngine-ProcessTask- 'T:Org.Reddragonit.BpmEngine.ProcessTask') | The ProcessSendTask delegate called to exeucte a Send Task. |
 | processServiceTask | [T:Org.Reddragonit.BpmEngine.ProcessTask](#Org-Reddragonit-BpmEngine-ProcessTask- 'T:Org.Reddragonit.BpmEngine.ProcessTask') | The ProcessServiceTask delegate called to execute a Service Task |
-| processTask | [T:Org.Reddragonit.BpmEngine.StartUserTask](#Org-Reddragonit-BpmEngine-StartUserTask- 'T:Org.Reddragonit.BpmEngine.StartUserTask') | The ProcessTask delegate called to execute a Task |
+| processTask | [T:Org.Reddragonit.BpmEngine.ProcessTask](#Org-Reddragonit-BpmEngine-ProcessTask- 'T:Org.Reddragonit.BpmEngine.ProcessTask') | The ProcessTask delegate called to execute a Task |
+| [beginUserTask](#Org-Reddragonit-BpmEngine-BusinessProcess-2-beginUserTask 'beginUserTask') | [T:Org.Reddragonit.BpmEngine.StartUserTask](#Org-Reddragonit-BpmEngine-StartUserTask- 'T:Org.Reddragonit.BpmEngine.StartUserTask') | The BeginUserTask delegate called to start a User Task |
 
 
 ###### Parameter Code
@@ -515,6 +527,36 @@ XML:
             }
 ```
 
+<a name="Org-Reddragonit-BpmEngine-BusinessProcess-2-beginUserTask"></a>
+###### beginUserTask
+```
+XML:
+            <bpmn:userTask id="UserTask_0ikjhwl">
+             <bpmn:extensionElements>
+               <Question prompt="What is the answer to the life, universe and everything" answer_property="answer"/>
+             </bpmn:extensionElements>
+             <bpmn:outgoing>SequenceFlow_1kh3jxa</bpmn:outgoing>
+            </bpmn:startEvent>
+            
+            
+            public void BeginUserTask(IUserTask task)
+                if (task.ExtensionElement != null){
+                    foreach (XmlNode xn in task.ExtensionElement.SubNodes){
+                        if (xn.NodeType == XmlNodeType.Element)
+                        {
+                            if (xn.Name=="Question"){
+                                Console.WriteLine(string.format("{0}?",xn.Attributes["prompt"].Value));
+                                task[xn.Attributes["answer_property"].Value] = Console.ReadLine();
+                                Console.WriteLine("Who Are You?");
+                                task.UserID = Console.ReadLine();
+                            }
+                        }
+                    }
+                }
+                task.MarkComplete();
+            }
+```
+
 <a name="Org-Reddragonit-BpmEngine-BusinessProcess-0"></a>
 ### Document `property`
 
@@ -537,7 +579,7 @@ This is used to access the values of the process runtime and definition constant
 
 
 <a name="Org-Reddragonit-BpmEngine-BusinessProcess-3"></a>
-### LoadState(doc,autoResume,logLine,logException,onEventStarted,onEventCompleted,onEventError,onTaskStarted,onTaskCompleted,onTaskError,onProcessStarted,onProcessCompleted,onProcessError,onSequenceFlowCompleted,onMessageFlowCompleted,onGatewayStarted,onGatewayCompleted,onGatewayError,onSubProcessStarted,onSubProcessCompleted,onSubProcessError,onStateChange,onElementAborted,isEventStartValid,isProcessStartValid,isFlowValid,processBusinessRuleTask,beginManualTask,processRecieveTask,processScriptTask,processSendTask,processServiceTask,processTask,beginUserTask,) `method`
+### LoadState(doc,autoResume,logLine,logException,onEventStarted,onEventCompleted,onEventError,onTaskStarted,onTaskCompleted,onTaskError,onProcessStarted,onProcessCompleted,onProcessError,onSequenceFlowCompleted,onMessageFlowCompleted,onGatewayStarted,onGatewayCompleted,onGatewayError,onSubProcessStarted,onSubProcessCompleted,onSubProcessError,onStateChange,onElementAborted,isEventStartValid,isProcessStartValid,isFlowValid,processBusinessRuleTask,beginManualTask,processRecieveTask,processScriptTask,processSendTask,processServiceTask,processTask,beginUserTask,stateLogLevel) `method`
 
 ##### Summary
 
@@ -581,11 +623,11 @@ Called to load a Process Instance from a stored State Document
 | processServiceTask | [T:Org.Reddragonit.BpmEngine.ProcessTask](#Org-Reddragonit-BpmEngine-ProcessTask- 'T:Org.Reddragonit.BpmEngine.ProcessTask') | Used to replace existing process delegate specific for this instance |
 | processTask | [T:Org.Reddragonit.BpmEngine.ProcessTask](#Org-Reddragonit-BpmEngine-ProcessTask- 'T:Org.Reddragonit.BpmEngine.ProcessTask') | Used to replace existing process delegate specific for this instance |
 | beginUserTask | [T:Org.Reddragonit.BpmEngine.StartUserTask](#Org-Reddragonit-BpmEngine-StartUserTask- 'T:Org.Reddragonit.BpmEngine.StartUserTask') | Used to replace existing process delegate specific for this instance |
-|  | [T:Org.Reddragonit.BpmEngine.LogLevels](#Org-Reddragonit-BpmEngine-LogLevels- 'T:Org.Reddragonit.BpmEngine.LogLevels') |  |
+| stateLogLevel | [T:Org.Reddragonit.BpmEngine.LogLevels](#Org-Reddragonit-BpmEngine-LogLevels- 'T:Org.Reddragonit.BpmEngine.LogLevels') | Used to set the logging level for the process state document |
 
 
 <a name="Org-Reddragonit-BpmEngine-BusinessProcess-4"></a>
-### Diagram(outputVariables) `method`
+### Diagram(type) `method`
 
 ##### Summary
 
@@ -595,11 +637,11 @@ Called to render a PNG image of the process
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| outputVariables | [T:Org.Reddragonit.BpmEngine.ImageOuputTypes](#Org-Reddragonit-BpmEngine-ImageOuputTypes- 'T:Org.Reddragonit.BpmEngine.ImageOuputTypes') | Set true to include outputting variables into the image |
+| type | [T:Org.Reddragonit.BpmEngine.ImageOuputTypes](#Org-Reddragonit-BpmEngine-ImageOuputTypes- 'T:Org.Reddragonit.BpmEngine.ImageOuputTypes') | The output image format to generate, this being jpeg,png or bmp |
 
 
 <a name="Org-Reddragonit-BpmEngine-BusinessProcess-5"></a>
-### BeginProcess(pars,logLine,logException,onEventStarted,onEventCompleted,onEventError,onTaskStarted,onTaskCompleted,onTaskError,onProcessStarted,onProcessCompleted,onProcessError,onSequenceFlowCompleted,onMessageFlowCompleted,onGatewayStarted,onGatewayCompleted,onGatewayError,onSubProcessStarted,onSubProcessCompleted,onSubProcessError,onStateChange,onElementAborted,isEventStartValid,isProcessStartValid,isFlowValid,processBusinessRuleTask,beginManualTask,processRecieveTask,processScriptTask,processSendTask,processServiceTask,processTask,beginUserTask,,) `method`
+### BeginProcess(pars,logLine,logException,onEventStarted,onEventCompleted,onEventError,onTaskStarted,onTaskCompleted,onTaskError,onProcessStarted,onProcessCompleted,onProcessError,onSequenceFlowCompleted,onMessageFlowCompleted,onGatewayStarted,onGatewayCompleted,onGatewayError,onSubProcessStarted,onSubProcessCompleted,onSubProcessError,onStateChange,onElementAborted,isEventStartValid,isProcessStartValid,isFlowValid,processBusinessRuleTask,beginManualTask,processRecieveTask,processScriptTask,processSendTask,processServiceTask,processTask,beginUserTask,stateLogLevel,) `method`
 
 ##### Summary
 
@@ -642,7 +684,7 @@ Called to start and instance of the defined BusinessProcess
 | processServiceTask | [T:Org.Reddragonit.BpmEngine.ProcessTask](#Org-Reddragonit-BpmEngine-ProcessTask- 'T:Org.Reddragonit.BpmEngine.ProcessTask') | Used to replace existing process delegate specific for this instance |
 | processTask | [T:Org.Reddragonit.BpmEngine.ProcessTask](#Org-Reddragonit-BpmEngine-ProcessTask- 'T:Org.Reddragonit.BpmEngine.ProcessTask') | Used to replace existing process delegate specific for this instance |
 | beginUserTask | [T:Org.Reddragonit.BpmEngine.ProcessTask](#Org-Reddragonit-BpmEngine-ProcessTask- 'T:Org.Reddragonit.BpmEngine.ProcessTask') | Used to replace existing process delegate specific for this instance |
-|  | [T:Org.Reddragonit.BpmEngine.StartUserTask](#Org-Reddragonit-BpmEngine-StartUserTask- 'T:Org.Reddragonit.BpmEngine.StartUserTask') |  |
+| stateLogLevel | [T:Org.Reddragonit.BpmEngine.StartUserTask](#Org-Reddragonit-BpmEngine-StartUserTask- 'T:Org.Reddragonit.BpmEngine.StartUserTask') | Used to set the logging level for the process state document |
 |  | [T:Org.Reddragonit.BpmEngine.LogLevels](#Org-Reddragonit-BpmEngine-LogLevels- 'T:Org.Reddragonit.BpmEngine.LogLevels') |  |
 
 
@@ -1003,7 +1045,7 @@ XML:
              </bpmn:extensionElements>
             </bpmn:outgoing>
 ```
-public bool _FlowValid(IElement flow, IVariables variables){
+public bool _FlowValid(ISequenceFlow flow, IVariables variables){
                 if (flow.ExtensionElement != null){
                     foreach (XmlNode xn in flow.ExtensionElement.SubNodes){
                         if (xn.NodeType == XmlNodeType.Element)
@@ -1378,7 +1420,7 @@ Called to log a debug level message
 
 
 <a name="Org-Reddragonit-BpmEngine-Interfaces-IElement-5"></a>
-### Debug(message,args) `method`
+### Debug(message,pars) `method`
 
 ##### Summary
 
@@ -1389,7 +1431,7 @@ Called to log a debug level message
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | message | [T:System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'T:System.String') | The string formatted message |
-| args | [T:System.Object[]](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Object[] 'T:System.Object[]') | The arguments to be fed into a string format call agains the message |
+| pars | [T:System.Object[]](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Object[] 'T:System.Object[]') | The arguments to be fed into a string format call agains the message |
 
 
 <a name="Org-Reddragonit-BpmEngine-Interfaces-IElement-6"></a>
@@ -1407,7 +1449,7 @@ Called to log an info level message
 
 
 <a name="Org-Reddragonit-BpmEngine-Interfaces-IElement-7"></a>
-### Info(message,args) `method`
+### Info(message,pars) `method`
 
 ##### Summary
 
@@ -1418,7 +1460,7 @@ Called to log an info level message
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | message | [T:System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'T:System.String') | The string formatted message |
-| args | [T:System.Object[]](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Object[] 'T:System.Object[]') | The arguments to be fed into a string format call agains the message |
+| pars | [T:System.Object[]](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Object[] 'T:System.Object[]') | The arguments to be fed into a string format call agains the message |
 
 
 <a name="Org-Reddragonit-BpmEngine-Interfaces-IElement-8"></a>
@@ -1436,7 +1478,7 @@ Called to log an error level message
 
 
 <a name="Org-Reddragonit-BpmEngine-Interfaces-IElement-9"></a>
-### Error(message,args) `method`
+### Error(message,pars) `method`
 
 ##### Summary
 
@@ -1447,7 +1489,7 @@ Called to log an error level message
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | message | [T:System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'T:System.String') | The string formatted message |
-| args | [T:System.Object[]](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Object[] 'T:System.Object[]') | The arguments to be fed into a string format call agains the message |
+| pars | [T:System.Object[]](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Object[] 'T:System.Object[]') | The arguments to be fed into a string format call agains the message |
 
 
 <a name="Org-Reddragonit-BpmEngine-Interfaces-IElement-10"></a>
@@ -1465,7 +1507,7 @@ Called to log a fatal level message
 
 
 <a name="Org-Reddragonit-BpmEngine-Interfaces-IElement-11"></a>
-### Fatal(message,args) `method`
+### Fatal(message,pars) `method`
 
 ##### Summary
 
@@ -1476,7 +1518,7 @@ Called to log a fatal level message
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | message | [T:System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'T:System.String') | The string formatted message |
-| args | [T:System.Object[]](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Object[] 'T:System.Object[]') | The arguments to be fed into a string format call agains the message |
+| pars | [T:System.Object[]](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Object[] 'T:System.Object[]') | The arguments to be fed into a string format call agains the message |
 
 
 <a name="Org-Reddragonit-BpmEngine-Interfaces-IElement-12"></a>
@@ -1492,6 +1534,24 @@ Called to log an exception
 | ---- | ---- | ----------- |
 | exception | [T:System.Exception](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Exception 'T:System.Exception') | The Exception that occured |
 
+
+<a name="Org-Reddragonit-BpmEngine-Interfaces-IManualTask-"></a>
+## IManualTask `type`
+
+##### Namespace
+
+Org.Reddragonit.BpmEngine.Interfaces
+
+##### Summary
+
+This interface is used to define an externally accessible manual task
+
+<a name="Org-Reddragonit-BpmEngine-Interfaces-IManualTask-0"></a>
+### MarkComplete `method`
+
+##### Summary
+
+Called to mark that the manual task has been completed
 
 <a name="Org-Reddragonit-BpmEngine-Interfaces-IProcessInstance-"></a>
 ## IProcessInstance `type`
@@ -1717,11 +1777,36 @@ Called to get the value of a process variable
 Called to get a list of all process variable names available
 
 <a name="Org-Reddragonit-BpmEngine-Interfaces-IReadonlyVariables-2"></a>
+### FullKeys `property`
+
+##### Summary
+
+Called to get a list of all process variable names available, including process definition constants and runtime constants
+
+<a name="Org-Reddragonit-BpmEngine-Interfaces-IReadonlyVariables-3"></a>
 ### Error `property`
 
 ##### Summary
 
 The error that occured, assuming this was passed to an error event delgate this will have a value
+
+<a name="Org-Reddragonit-BpmEngine-Interfaces-ISequenceFlow-"></a>
+## ISequenceFlow `type`
+
+##### Namespace
+
+Org.Reddragonit.BpmEngine.Interfaces
+
+##### Summary
+
+This interface is the extended interface for a sequence flow to provide additional properties that are beyond an IElement
+
+<a name="Org-Reddragonit-BpmEngine-Interfaces-ISequenceFlow-0"></a>
+### conditionExpression `property`
+
+##### Summary
+
+The Condition Expression that was attached to the sequence flow, this may be an attribute or a sub element
 
 <a name="Org-Reddragonit-BpmEngine-Interfaces-IStepElement-"></a>
 ## IStepElement `type`
@@ -1755,6 +1840,87 @@ The SubProcess containing this element, if the element is within a subprocess
 ##### Summary
 
 The Lane within the process containing this element
+
+<a name="Org-Reddragonit-BpmEngine-Interfaces-ITask-"></a>
+## ITask `type`
+
+##### Namespace
+
+Org.Reddragonit.BpmEngine.Interfaces
+
+##### Summary
+
+This interface is used to define an externall accessible task that can have extension items to allow for processing beyond the basic BPMN notation.
+            All emissions from this Task if caught by a brounday event that is flagged to cancelActivity will cause this task to abort and no longer be usable.  
+            In doing so it will not submit the variable changes into the process.
+
+<a name="Org-Reddragonit-BpmEngine-Interfaces-ITask-0"></a>
+### Signal(signal) `method`
+
+##### Summary
+
+Called to issue a signal from the task (this should be caught somewhere within the process by a Signal Recieving Element with a matching signal defined)
+
+##### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| signal | [T:System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'T:System.String') | The signal to emit into the process |
+
+
+<a name="Org-Reddragonit-BpmEngine-Interfaces-ITask-1"></a>
+### Escalate `method`
+
+##### Summary
+
+Called to issue an escalation from the task (this should be caught somewhere within the process by an Escalation Reciving Element)
+
+<a name="Org-Reddragonit-BpmEngine-Interfaces-ITask-2"></a>
+### EmitMessage(message) `method`
+
+##### Summary
+
+Called to issue a message from the task (this should be caught somewhere within the process by a Message Recieving Element with a matching message defined)
+
+##### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| message | [T:System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'T:System.String') | The message to emit into the process |
+
+
+<a name="Org-Reddragonit-BpmEngine-Interfaces-ITask-3"></a>
+### EmitError(error) `method`
+
+##### Summary
+
+Called to issue an exception fromn the task (this should be caught somewhere within the process by an Exception Recieving Element with a matching exception definition)
+
+##### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| error | [T:System.Exception](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Exception 'T:System.Exception') |  |
+
+
+<a name="Org-Reddragonit-BpmEngine-Interfaces-IUserTask-"></a>
+## IUserTask `type`
+
+##### Namespace
+
+Org.Reddragonit.BpmEngine.Interfaces
+
+##### Summary
+
+This interface is used to define an externally accessible User Task.
+
+<a name="Org-Reddragonit-BpmEngine-Interfaces-IUserTask-0"></a>
+### UserID `property`
+
+##### Summary
+
+The User ID of the user that completed the task.  This should be set before calling MarkComplete() if there is a desire
+            to log the user id of the individual completing the task.
 
 <a name="Org-Reddragonit-BpmEngine-Interfaces-IVariables-"></a>
 ## IVariables `type`
@@ -1921,4 +2087,3 @@ The Name of the variable.
 ##### Summary
 
 The Value of the variable.
-
