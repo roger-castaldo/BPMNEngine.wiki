@@ -26,7 +26,15 @@ Welcome to BPMEngine a library designed to execute BPMN 2.0 compliant diagrams (
 - [LogLine](#Org-Reddragonit-BpmEngine-LogLine- 'Org.Reddragonit.BpmEngine.LogLine')
 - [LogException](#Org-Reddragonit-BpmEngine-LogException- 'Org.Reddragonit.BpmEngine.LogException')
 - [LogLevels](#Org-Reddragonit-BpmEngine-LogLevels- 'Org.Reddragonit.BpmEngine.LogLevels')
+  - [None](#Org-Reddragonit-BpmEngine-LogLevels-0 'Org.Reddragonit.BpmEngine.LogLevels.None')
+  - [Fatal](#Org-Reddragonit-BpmEngine-LogLevels-1 'Org.Reddragonit.BpmEngine.LogLevels.Fatal')
+  - [Error](#Org-Reddragonit-BpmEngine-LogLevels-2 'Org.Reddragonit.BpmEngine.LogLevels.Error')
+  - [Info](#Org-Reddragonit-BpmEngine-LogLevels-3 'Org.Reddragonit.BpmEngine.LogLevels.Info')
+  - [Debug](#Org-Reddragonit-BpmEngine-LogLevels-4 'Org.Reddragonit.BpmEngine.LogLevels.Debug')
 - [ImageOuputTypes](#Org-Reddragonit-BpmEngine-ImageOuputTypes- 'Org.Reddragonit.BpmEngine.ImageOuputTypes')
+  - [Jpeg](#Org-Reddragonit-BpmEngine-ImageOuputTypes-0 'Org.Reddragonit.BpmEngine.ImageOuputTypes.Jpeg')
+  - [Png](#Org-Reddragonit-BpmEngine-ImageOuputTypes-1 'Org.Reddragonit.BpmEngine.ImageOuputTypes.Png')
+  - [Bmp](#Org-Reddragonit-BpmEngine-ImageOuputTypes-2 'Org.Reddragonit.BpmEngine.ImageOuputTypes.Bmp')
 - [InvalidProcessDefinitionException](#Org-Reddragonit-BpmEngine-InvalidProcessDefinitionException- 'Org.Reddragonit.BpmEngine.InvalidProcessDefinitionException')
   - [ProcessExceptions](#Org-Reddragonit-BpmEngine-InvalidProcessDefinitionException-0 'Org.Reddragonit.BpmEngine.InvalidProcessDefinitionException.ProcessExceptions')
 - [MissingAttributeException](#Org-Reddragonit-BpmEngine-MissingAttributeException- 'Org.Reddragonit.BpmEngine.MissingAttributeException')
@@ -1284,6 +1292,41 @@ Org.Reddragonit.BpmEngine
 
 This enumartor is used to specify the level of logging a process will log within its state.  It is also used to specify the log level messages recieved through the log line delegate are applied to.
 
+<a name="Org-Reddragonit-BpmEngine-LogLevels-0"></a>
+### None `constants`
+
+##### Summary
+
+No Logging
+
+<a name="Org-Reddragonit-BpmEngine-LogLevels-1"></a>
+### Fatal `constants`
+
+##### Summary
+
+Fatal messages only
+
+<a name="Org-Reddragonit-BpmEngine-LogLevels-2"></a>
+### Error `constants`
+
+##### Summary
+
+Error and Fatal messages only
+
+<a name="Org-Reddragonit-BpmEngine-LogLevels-3"></a>
+### Info `constants`
+
+##### Summary
+
+Informational, Error and Fatal messages
+
+<a name="Org-Reddragonit-BpmEngine-LogLevels-4"></a>
+### Debug `constants`
+
+##### Summary
+
+Debug messages, this will log the most information and will log all other levels.
+
 <a name="Org-Reddragonit-BpmEngine-ImageOuputTypes-"></a>
 ## ImageOuputTypes `type`
 
@@ -1294,6 +1337,27 @@ Org.Reddragonit.BpmEngine
 ##### Summary
 
 This enumartor is used to specify the format of the diagram image to output
+
+<a name="Org-Reddragonit-BpmEngine-ImageOuputTypes-0"></a>
+### Jpeg `constants`
+
+##### Summary
+
+JPEG
+
+<a name="Org-Reddragonit-BpmEngine-ImageOuputTypes-1"></a>
+### Png `constants`
+
+##### Summary
+
+PNG
+
+<a name="Org-Reddragonit-BpmEngine-ImageOuputTypes-2"></a>
+### Bmp `constants`
+
+##### Summary
+
+Bitmap
 
 <a name="Org-Reddragonit-BpmEngine-InvalidProcessDefinitionException-"></a>
 ## InvalidProcessDefinitionException `type`
@@ -2087,3 +2151,4 @@ The Name of the variable.
 ##### Summary
 
 The Value of the variable.
+
