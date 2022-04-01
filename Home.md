@@ -87,10 +87,11 @@ Welcome to BPMEngine a library designed to execute BPMN 2.0 compliant diagrams (
   - [SubProcess](#Org-Reddragonit-BpmEngine-Interfaces-IStepElement-1 'Org.Reddragonit.BpmEngine.Interfaces.IStepElement.SubProcess')
   - [Lane](#Org-Reddragonit-BpmEngine-Interfaces-IStepElement-2 'Org.Reddragonit.BpmEngine.Interfaces.IStepElement.Lane')
 - [ITask](#Org-Reddragonit-BpmEngine-Interfaces-ITask- 'Org.Reddragonit.BpmEngine.Interfaces.ITask')
-  - [Signal(signal)](#Org-Reddragonit-BpmEngine-Interfaces-ITask-0 'Org.Reddragonit.BpmEngine.Interfaces.ITask.Signal(signal)')
-  - [Escalate](#Org-Reddragonit-BpmEngine-Interfaces-ITask-1 'Org.Reddragonit.BpmEngine.Interfaces.ITask.Escalate')
-  - [EmitMessage(message)](#Org-Reddragonit-BpmEngine-Interfaces-ITask-2 'Org.Reddragonit.BpmEngine.Interfaces.ITask.EmitMessage(message)')
-  - [EmitError(error)](#Org-Reddragonit-BpmEngine-Interfaces-ITask-3 'Org.Reddragonit.BpmEngine.Interfaces.ITask.EmitError(error)')
+  - [Variables](#Org-Reddragonit-BpmEngine-Interfaces-ITask-0 'Org.Reddragonit.BpmEngine.Interfaces.ITask.Variables')
+  - [Signal(signal)](#Org-Reddragonit-BpmEngine-Interfaces-ITask-1 'Org.Reddragonit.BpmEngine.Interfaces.ITask.Signal(signal)')
+  - [Escalate](#Org-Reddragonit-BpmEngine-Interfaces-ITask-2 'Org.Reddragonit.BpmEngine.Interfaces.ITask.Escalate')
+  - [EmitMessage(message)](#Org-Reddragonit-BpmEngine-Interfaces-ITask-3 'Org.Reddragonit.BpmEngine.Interfaces.ITask.EmitMessage(message)')
+  - [EmitError(error)](#Org-Reddragonit-BpmEngine-Interfaces-ITask-4 'Org.Reddragonit.BpmEngine.Interfaces.ITask.EmitError(error)')
 - [IUserTask](#Org-Reddragonit-BpmEngine-Interfaces-IUserTask- 'Org.Reddragonit.BpmEngine.Interfaces.IUserTask')
   - [UserID](#Org-Reddragonit-BpmEngine-Interfaces-IUserTask-0 'Org.Reddragonit.BpmEngine.Interfaces.IUserTask.UserID')
 - [IVariables](#Org-Reddragonit-BpmEngine-Interfaces-IVariables- 'Org.Reddragonit.BpmEngine.Interfaces.IVariables')
@@ -1112,22 +1113,22 @@ public void _ProcessBusinessRuleTask(ITask task)
                                     case "Average":
                                         decimal avgSum=0;
                                         decimal avgCount=0;
-                                        foreach (Hashtable item in task["Items"]){
+                                        foreach (Hashtable item in task.Variables["Items"]){
                                             if (item.ContainsKey(xn.Attributes["inputs"].Value)){
                                                 avgSum+=(decimal)item[xn.Attributes["inputs"].Value];
                                                 avgCount++;
                                             }
                                         }
-                                        task[xn.Attriubtes["outputVariable"].Value] = avgSum/avgCount;
+                                        task.Variables[xn.Attriubtes["outputVariable"].Value] = avgSum/avgCount;
                                         break;
                                     case "Sum":
                                         decimal sum=0;
-                                        foreach (Hashtable item in task["Items"]){
+                                        foreach (Hashtable item in task.Variables["Items"]){
                                             if (item.ContainsKey(xn.Attributes["inputs"].Value)){
                                                 sum+=(decimal)item[xn.Attributes["inputs"].Value];
                                             }
                                         }
-                                        task[xn.Attriubtes["outputVariable"].Value] = sum;
+                                        task.Variables[xn.Attriubtes["outputVariable"].Value] = sum;
                                         break;
                                 }
                             }
@@ -1176,7 +1177,7 @@ public void _ProcessManualTask(IManualTask task)
                         {
                             if (xn.Name=="Question"){
                                 Console.WriteLine(string.format("{0}?",xn.Attributes["prompt"].Value));
-                                task[xn.Attributes["answer_property"].Value] = Console.ReadLine();
+                                task.Variables[xn.Attributes["answer_property"].Value] = Console.ReadLine();
                             }
                         }
                     }
@@ -1224,7 +1225,7 @@ public void _ProcessUserTask(IUserTask task)
                         {
                             if (xn.Name=="Question"){
                                 Console.WriteLine(string.format("{0}?",xn.Attributes["prompt"].Value));
-                                task[xn.Attributes["answer_property"].Value] = Console.ReadLine();
+                                task.Variables[xn.Attributes["answer_property"].Value] = Console.ReadLine();
                                 Console.WriteLine("Who Are You?");
                                 task.UserID = Console.ReadLine();
                             }
@@ -1931,6 +1932,13 @@ This interface is used to define an externall accessible task that can have exte
             In doing so it will not submit the variable changes into the process.
 
 <a name="Org-Reddragonit-BpmEngine-Interfaces-ITask-0"></a>
+### Variables `property`
+
+##### Summary
+
+The variables container for this task which allows you to both obtain and modify process variables.
+
+<a name="Org-Reddragonit-BpmEngine-Interfaces-ITask-1"></a>
 ### Signal(signal) `method`
 
 ##### Summary
@@ -1944,14 +1952,14 @@ Called to issue a signal from the task (this should be caught somewhere within t
 | signal | [T:System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'T:System.String') | The signal to emit into the process |
 
 
-<a name="Org-Reddragonit-BpmEngine-Interfaces-ITask-1"></a>
+<a name="Org-Reddragonit-BpmEngine-Interfaces-ITask-2"></a>
 ### Escalate `method`
 
 ##### Summary
 
 Called to issue an escalation from the task (this should be caught somewhere within the process by an Escalation Reciving Element)
 
-<a name="Org-Reddragonit-BpmEngine-Interfaces-ITask-2"></a>
+<a name="Org-Reddragonit-BpmEngine-Interfaces-ITask-3"></a>
 ### EmitMessage(message) `method`
 
 ##### Summary
@@ -1965,7 +1973,7 @@ Called to issue a message from the task (this should be caught somewhere within 
 | message | [T:System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'T:System.String') | The message to emit into the process |
 
 
-<a name="Org-Reddragonit-BpmEngine-Interfaces-ITask-3"></a>
+<a name="Org-Reddragonit-BpmEngine-Interfaces-ITask-4"></a>
 ### EmitError(error) `method`
 
 ##### Summary
